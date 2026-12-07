@@ -1,0 +1,24 @@
+# Test log
+
+Release, fuzzing and corpus runs, newest last. Entries are appended, never edited. Times are local
+(Europe/Warsaw).
+
+## Unreleased (code moved from goxsltgo, working tree on top of `1e9918c`)
+
+### Test runs
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-07 | working tree on `1e9918c` | unit tests of the package, with the race detector | pass | `go test -race ./...` |
+| 2026-12-07 | working tree on `1e9918c` | 577 inputs from the local fuzz cache of goxsltgo's `FuzzCompileEval` (short run of 2026-12-07), replayed as seeds of the moved fuzzer; the inputs are not in the repository, so this run **cannot be repeated from outside** | 577 / 577 without failure | copied to `xpath/testdata/fuzz/FuzzCompileEval`, `go test -run '^FuzzCompileEval$' ./xpath`, removed |
+
+### Fuzzing
+
+Short local checks only (owner's Mac, Apple M-series, on AC power, `-parallel 2`); the release campaign will run
+on the fuzzing stations.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompileEval` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 283 445 | 448 | 0 |
+| `FuzzPattern` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 856 577 | 362 | 0 |
+| `FuzzParse` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 693 710 | 226 | 0 |

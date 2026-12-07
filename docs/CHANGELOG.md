@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to goxpathgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
+the API (with an ADR).
+
+## Unreleased
+
+- Package `github.com/polestorm/goxpathgo/xpath`, moved from goxsltgo (`internal/xpath`, `internal/tree`;
+  history in docs/provenance.md).
+- The XPath 1.0 data model as one node type read through methods; `Parse` and `ReadDocument` build it directly
+  from the token stream of goxmlgo, `Builder` node by node, `FromTree` from a goxmlgo tree with a link back to
+  the source node.
+- XPath 1.0: the full grammar, all 27 core functions, all 13 axes; `Compile` and `Evaluate` with functions and
+  variables of the caller; XSLT 1.0 patterns with `CompilePattern`, `Matches` and default priorities.
+- Limits that are on by default: expression nesting, evaluation steps, node-set size, string length, document
+  nodes and depth, and the limits of the XML reader; `context.Context` stops an evaluation. The default values
+  are deliberately low and provisional (docs/adr/0002-api-and-provisional-limits.md).
+- `BuildOptions.Opaque` for XSLT result tree fragments: usable as a whole, not as a node-set (XSLT 1.0, 11.1).
+- Stable error codes `xpath-*`: docs/errors.md.
+- Two results differ from the code as it was in goxsltgo, both towards the recommendation: `round()` just
+  below a half, and `number()` of a very long string of digits (docs/provenance.md).
