@@ -45,6 +45,7 @@ których szkic nie zawiera. Zapisujemy je tutaj, żeby przegląd API miał jeden
    | zagnieżdżenie elementów | `ParseOptions.MaxDepth`, `BuildOptions.MaxDepth` | 512 | `xpath-limit-tree-depth` |
    | czytnik XML | `ParseOptions.Reader` | wartości goxmlgo | `xpath-document` (opakowany) |
 
+   *(2026-12-07: wartości i ich uzasadnienie zastępuje ADR 0004; kroki 20 000 000.)*
    **Wartości są tymczasowe i celowo niewysokie** (decyzja właściciela z 2026-12-07: „ustaw nie za duże wartości graniczne, lub później zmierz na korpusie”): nie pochodzą z pomiaru. Węzły dokumentu, głębokość i napis mają wartości goxmlgo (`xmltree.DefaultMaxNodes`, głębokość czytnika 512, token tekstu 16 MiB). ADR 0001 wymaga ustalenia ich pomiarem na korpusie;
    ten ADR zostanie wtedy zastąpiony. Krok to: węzeł odwiedzony na osi, predykat zastosowany do węzła,
    wywołanie funkcji, porównanie pary węzłów, węzeł odwiedzony przy liczeniu wartości tekstowej. Kontekst jest

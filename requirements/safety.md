@@ -2,7 +2,7 @@
 
 Status: przyjęte
 
-Źródło: ADR 0001, pkt 7. Przyjęte 2026-12-07. Wartości domyślne limitów są celowo niewysokie i tymczasowe do pomiaru (ADR 0002).
+Źródło: ADR 0001, pkt 7. Przyjęte 2026-12-07. Wartości domyślne limitów pochodzą z budżetu ok. 1 s i 64 MB na jedno obliczenie (ADR 0004); do kroków liczy się też długość tekstu.
 
 | Id | Wymaganie |
 |---|---|

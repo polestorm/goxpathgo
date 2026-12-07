@@ -173,7 +173,11 @@ func fnID(c *Context, a []Value) (Value, error) {
 			ids = append(ids, strings.Fields(s)...)
 		}
 	} else {
-		ids = strings.Fields(ToString(a[0]))
+		s, err := c.r.toString(a[0])
+		if err != nil {
+			return nil, err
+		}
+		ids = strings.Fields(s)
 	}
 	if err := c.r.tick(len(ids)); err != nil {
 		return nil, err
@@ -276,28 +280,44 @@ func fnTranslate(c *Context, a []Value) (Value, error) {
 		return nil, err
 	}
 	to := []rune(toStr)
-	m := map[rune]rune{}
-	drop := map[rune]bool{}
+	// znaki ASCII idą przez tablicę (0: bez zmiany, -1: usunięcie, inaczej znak docelowy plus jeden), pozostałe
+	// przez mapę z tym samym kodowaniem
+	var ascii [128]rune
+	var other map[rune]rune
 	i := 0
 	for _, r := range fromStr {
-		if _, seen := m[r]; !seen && !drop[r] {
-			if i < len(to) {
-				m[r] = to[i]
-			} else {
-				drop[r] = true
-			}
+		v := rune(-1)
+		if i < len(to) {
+			v = to[i] + 1
 		}
 		i++
-	}
-	var b strings.Builder
-	for _, r := range s {
-		if drop[r] {
+		if r < 128 {
+			if ascii[r] == 0 {
+				ascii[r] = v
+			}
 			continue
 		}
-		if t, ok := m[r]; ok {
-			b.WriteRune(t)
-		} else {
+		if other == nil {
+			other = map[rune]rune{}
+		}
+		if _, seen := other[r]; !seen {
+			other[r] = v
+		}
+	}
+	var b strings.Builder
+	b.Grow(len(s))
+	for _, r := range s {
+		v := rune(0)
+		if r < 128 {
+			v = ascii[r]
+		} else if other != nil {
+			v = other[r]
+		}
+		switch {
+		case v == 0:
 			b.WriteRune(r)
+		case v > 0:
+			b.WriteRune(v - 1)
 		}
 	}
 	return b.String(), nil

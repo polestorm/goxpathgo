@@ -10,6 +10,7 @@
    *(2026-12-07, właściciel: wariant b. Zrobione: `BuildOptions.Opaque`, ADR 0002 pkt 12. Zamknięte.)*
 2. **Wartości domyślne limitów** z pomiaru na korpusie (ADR 0001 pkt 7, ADR 0002 pkt 9): jaki korpus wyrażeń
    i dokumentów, jaki zapas.
+   *(2026-12-07, właściciel: z budżetu zasobów, 1 s i 64 MB, korpus jako sprawdzian. Zrobione: ADR 0004. Zamknięte.)*
 3. **`xsl:strip-space`** w goxsltgo (dziś nieobsługiwane) będzie wymagać pomijania węzłów białych znaków przy
    budowie: opcja `Parse` z funkcją decydującą po elemencie rodzica, czy filtr tokenów po stronie goxsltgo
    przez `ReadDocument`?
@@ -23,3 +24,4 @@
    dziś najkrótszy zapis, który jednoznacznie wskazuje liczbę IEEE 754, dopełniony zerami
    (`12345678901234567890` → `12345678901234567000`), tak jak dla części ułamkowej. Dokładne rozwinięcie wartości
    dałoby `12345678901234567168`. `xsltproc` pisze `1.23456789012346e+19` (ADR 0003, `number-format`).
+   *(2026-12-07, właściciel: dokładna wartość. Zrobione w `NumberToString`; ADR 0003. Zamknięte.)*

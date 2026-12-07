@@ -20,7 +20,8 @@ przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/b
 - **czysty rodowód**: piszemy z rekomendacji W3C (XPath 1.0, XSLT 1.0 §5 dla wzorców); cudzych implementacji nie
   czytamy (lista w `docs/provenance.md`, gdy powstanie: libxml2, Saxon, Xalan, `antchfx/xpath`, `ChrisTrenkamp/goxpath`,
   `knroy/go-xml`, `go-nokogiri`, `speedata/goxpath` i podobne), wolno je uruchamiać jako czarną skrzynkę.
-- wartości domyślne limitów są tymczasowe (ADR 0002 pkt 9); zmiana po pomiarze, nie „na oko”;
+- wartości domyślne limitów pochodzą z budżetu 1 s i 64 MB na obliczenie (ADR 0004, pomiar `TestLimitBudget`);
+  zmiana tylko po powtórzeniu pomiaru, nie „na oko”;
 - fuzzery: `FuzzCompileEval`, `FuzzPattern`, `FuzzParse` w `./xpath`.
 
 ## Odstępstwa od reguł wspólnych

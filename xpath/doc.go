@@ -42,7 +42,8 @@
 // that is on by default: the nesting of an expression (CompileOptions.MaxDepth), the steps of an evaluation,
 // the size of a node-set and of a string built by concat() (EvalOptions), the nodes and the depth of
 // a document (ParseOptions, BuildOptions), and the limits of the XML reader. A limit can be raised but not
-// turned off: zero and negative values mean the default. The context.Context passed to Evaluate and Matches
+// turned off: zero and negative values mean the default. The defaults keep one evaluation within about one
+// second and 64 MB on a current machine. The context.Context passed to Evaluate and Matches
 // stops a running evaluation.
 //
 // The package opens no files and makes no network connections. Other documents reach an expression only

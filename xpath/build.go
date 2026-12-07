@@ -9,7 +9,8 @@ import (
 	"github.com/polestorm/goxmlgo/xmltree"
 )
 
-// Default limits of a document. They are provisional until they are set from measurements (ADR 0001, point 7).
+// Default limits of a document. A document takes about 200 bytes of memory per node plus its text
+// (docs/adr/0004-limits-from-budget.md).
 const (
 	// DefaultMaxNodes is the default limit on the number of nodes of one document.
 	DefaultMaxNodes = 2_000_000

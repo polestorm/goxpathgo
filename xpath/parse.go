@@ -6,8 +6,8 @@ import (
 	"strings"
 )
 
-// DefaultMaxExprDepth is the default limit on the nesting of an expression. It is provisional until it is
-// set from measurements (ADR 0001, point 7).
+// DefaultMaxExprDepth is the default limit on the nesting of an expression. It protects the stacks of
+// the compiler and of the evaluator (docs/adr/0004-limits-from-budget.md).
 const DefaultMaxExprDepth = 256
 
 // NamespaceResolver gives the namespace bound to a prefix used in an expression. A Namespaces map is one;

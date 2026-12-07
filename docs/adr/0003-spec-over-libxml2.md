@@ -22,7 +22,7 @@ węzłów tożsamość każdego węzła. Przebieg z 2026-12-07: 1486 wyników r�
 
 | Klucz | Przypadków | Rekomendacja | `xsltproc` | goxpathgo |
 |---|---|---|---|---|
-| `number-format` | 48 | XPath 4.2: liczba jako napis w zapisie dziesiętnym bez wykładnika, z tyloma cyframi, ile trzeba do odróżnienia od sąsiednich liczb IEEE 754 | wykładnik dla dużych i małych liczb (`1e+20`, `1e-06`), najwyżej 15 cyfr (`0.333333333333333`, `0.1 + 0.2` jako `0.3`) | zapis dziesiętny, najkrótszy jednoznaczny (`100000000000000000000`, `0.000001`, `0.3333333333333333`, `0.30000000000000004`) |
+| `number-format` | 48 | XPath 4.2: liczba jako napis w zapisie dziesiętnym bez wykładnika, z tyloma cyframi, ile trzeba do odróżnienia od sąsiednich liczb IEEE 754 | wykładnik dla dużych i małych liczb (`1e+20`, `1e-06`), najwyżej 15 cyfr (`0.333333333333333`, `0.1 + 0.2` jako `0.3`) | zapis dziesiętny, liczba całkowita dokładnie, ułamek najkrócej jednoznacznie (`100000000000000000000`, `0.000001`, `0.3333333333333333`, `0.30000000000000004`) |
 | `exponent` | 15 | XPath 3.7: `Number` to cyfry z opcjonalną kropką; 4.4: napis, który nie jest taką liczbą, daje NaN | przyjmuje wykładnik: `1e3` w wyrażeniu i `number('1e3')` dają 1000 | `1e3` to błąd składni, `number('1e3')` to NaN |
 | `lone-minus` | 1 | XPath 4.4: napis bez cyfr daje NaN | `number('-')` daje 0 | NaN |
 | `operator-name` | 4 | XPath 3.7: najdłuższy token, więc `div2` to jedna nazwa, a nazwa po liczbie albo po `]` nie jest operatorem | `4div2`, `4 div2`, `4 mod2` liczy jak `4 div 2` | błąd składni |
@@ -38,5 +38,7 @@ węzłów tożsamość każdego węzła. Przebieg z 2026-12-07: 1486 wyników r�
 - Wyrocznia jest odtwarzalna: `go -C tools/oracle run . -repo ../..` (wymaga `xsltproc`); wersję zapisuje
   `testdata/oracle/README.md`. Inna wersja libxml2 może dać inne wyniki; wtedy różnice trafiają tutaj.
 - Nowy przypadek w `cases.txt` wymaga uruchomienia narzędzia (`TestExpectedInSync` w `tools/oracle`).
-- Zapis liczby całkowitej większej niż 2^53 jest pytaniem otwartym (nr 7): dziś najkrótszy jednoznaczny zapis
-  dopełniony zerami (`12345678901234567000`), a nie dokładne rozwinięcie wartości (`12345678901234567168`).
+- Liczba całkowita jest zapisywana dokładnie, także powyżej 2^53 (decyzja właściciela z 2026-12-07, pytanie
+  otwarte nr 7): `12345678901234567890` daje `12345678901234567168`, a `1000000000000000000000000` daje
+  `999999999999999983222784`, bo taką wartość ma najbliższa liczba IEEE 754. Najkrótszy jednoznaczny zapis
+  dotyczy tylko części ułamkowej, jak mówi XPath 4.2.

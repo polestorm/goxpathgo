@@ -280,3 +280,42 @@ func TestDocumentLimits(t *testing.T) {
 		t.Errorf("Builder after a limit error: %v", err)
 	}
 }
+
+// TestStepsCountText: długość tekstu, który wyrażenie czyta albo buduje, liczy się do kroków (8 bajtów na
+// krok), więc limit kroków ogranicza czas także na dokumencie z długim tekstem (ADR 0004).
+// REQ: SAFE-002
+func TestStepsCountText(t *testing.T) {
+	long := strings.Repeat("lorem ipsum ", 8000) // 96 kB
+	d := doc(t, "<r><a>"+long+"</a><a>"+long+"</a></r>")
+	vars := VariableMap{{Local: "s"}: long}
+	for _, expr := range []string{
+		"string(/)",
+		"string(/r/a)",
+		"translate(/r/a, 'l', 'L')",
+		"normalize-space(/r/a)",
+		"contains(/r/a, 'zzz')",
+		"string-length(/r/a)",
+		"/r/a[1] = /r/a[2]",
+		"/r/a = $s",
+		"$s = /r/a",
+		"$s = $s",
+		"$s < 1",
+		"number($s)",
+		"translate($s, 'l', 'L')",
+		"concat($s, 'x')",
+		"id($s)",
+		"/r/a/text() = $s",
+	} {
+		e, err := Compile(expr, CompileOptions{})
+		if err != nil {
+			t.Fatalf("%s: %v", expr, err)
+		}
+		// 96 kB to 12 000 kroków: limit 10 000 musi zadziałać, 100 000 wystarcza
+		if _, err := e.Evaluate(context.Background(), d.Root(), EvalOptions{Variables: vars, MaxSteps: 10_000}); codeOf(err) != CodeLimitSteps {
+			t.Errorf("%s with 10 000 steps: %v, want %s", expr, err, CodeLimitSteps)
+		}
+		if _, err := e.Evaluate(context.Background(), d.Root(), EvalOptions{Variables: vars, MaxSteps: 100_000}); err != nil {
+			t.Errorf("%s with 100 000 steps: %v", expr, err)
+		}
+	}
+}

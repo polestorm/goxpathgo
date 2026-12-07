@@ -56,7 +56,8 @@ func ToString(v Value) string {
 }
 
 // NumberToString writes a number as the function string() does (XPath 4.2): no exponent, an integer without
-// a decimal point, as many digits as it takes to tell the number from its neighbours, NaN, Infinity,
+// a decimal point and with its exact value, a fraction with as many digits as it takes to tell the number from
+// its neighbours, NaN, Infinity,
 // -Infinity, and both zeros as 0.
 func NumberToString(f float64) string {
 	switch {
@@ -68,6 +69,11 @@ func NumberToString(f float64) string {
 		return "-Infinity"
 	case f == 0:
 		return "0"
+	}
+	if f == math.Trunc(f) {
+		// liczba całkowita: dokładna wartość w zapisie dziesiętnym (XPath 4.2), także powyżej 2^53, gdzie
+		// najkrótszy jednoznaczny zapis miałby zera w miejscu cyfr
+		return strconv.FormatFloat(f, 'f', 0, 64)
 	}
 	return strconv.FormatFloat(f, 'f', -1, 64)
 }

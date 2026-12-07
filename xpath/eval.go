@@ -7,11 +7,11 @@ import (
 	"strings"
 )
 
-// Default limits of one evaluation. They are provisional until they are set from measurements (ADR 0001,
-// point 7).
+// Default limits of one evaluation. They are set from a budget of about one second and 64 MB for one
+// evaluation, measured on hostile expressions (docs/adr/0004-limits-from-budget.md).
 const (
 	// DefaultMaxSteps is the default limit on the steps of one evaluation.
-	DefaultMaxSteps = 10_000_000
+	DefaultMaxSteps = 20_000_000
 	// DefaultMaxNodeSet is the default limit on the number of nodes in one node-set.
 	DefaultMaxNodeSet = 1_000_000
 	// DefaultMaxStringLength is the default limit on the length of a string built by an expression, in bytes.
@@ -45,8 +45,8 @@ type EvalOptions struct {
 	// the context node. Zero means 1.
 	Position, Size int
 	// MaxSteps limits the work of the evaluation, counted in steps: a node visited on an axis, a predicate
-	// applied to a node, a function called, a pair of nodes compared. Zero or a negative value means
-	// DefaultMaxSteps. Exceeding it is CodeLimitSteps.
+	// applied to a node, a function called, a pair of nodes compared, and every 8 bytes of a string that the
+	// expression reads or builds. Zero or a negative value means DefaultMaxSteps. Exceeding it is CodeLimitSteps.
 	MaxSteps int
 	// MaxNodeSet limits the number of nodes in any node-set the evaluation makes. Zero or a negative value
 	// means DefaultMaxNodeSet. Exceeding it is CodeLimitNodeSet.
@@ -112,35 +112,55 @@ func (r *run) tick(n int) error {
 	return nil
 }
 
-// stringValue to wartość tekstowa węzła z doliczeniem odwiedzonych potomków do kroków.
+// bytesPerStep: tyle bajtów napisu, który wyrażenie czyta albo buduje, liczy się jako jeden krok. Bez tego
+// czas kroku rósłby z długością tekstu w dokumencie (pomiar: docs/testing.md, ADR 0004).
+const bytesPerStep = 8
+
+// textCost to liczba kroków za napis o długości n bajtów.
+func textCost(n int) int { return n / bytesPerStep }
+
+// stringValue to wartość tekstowa węzła z doliczeniem odwiedzonych potomków i długości napisu do kroków.
 func (r *run) stringValue(n *Node) (string, error) {
 	if n.kind != KindRoot && n.kind != KindElement {
-		return n.value, nil
+		if len(n.value) < bytesPerStep {
+			return n.value, nil
+		}
+		return n.value, r.tick(textCost(len(n.value)))
 	}
 	if len(n.children) == 1 && n.children[0].kind == KindText {
-		return n.children[0].value, r.tick(1)
+		s := n.children[0].value
+		return s, r.tick(1 + textCost(len(s)))
 	}
 	var b strings.Builder
 	visited := 1
 	n.appendText(&b, &visited)
-	return b.String(), r.tick(visited)
+	return b.String(), r.tick(visited + textCost(b.Len()))
 }
 
 // toString to ToString z doliczeniem kroków.
 func (r *run) toString(v Value) (string, error) {
-	if ns, ok := v.(NodeSet); ok {
-		if len(ns) == 0 {
+	switch x := v.(type) {
+	case NodeSet:
+		if len(x) == 0 {
 			return "", nil
 		}
-		return r.stringValue(ns[0])
+		return r.stringValue(x[0])
+	case string:
+		if len(x) < bytesPerStep {
+			return x, nil
+		}
+		return x, r.tick(textCost(len(x)))
 	}
 	return ToString(v), nil
 }
 
 func (r *run) toNumber(v Value) (float64, error) {
-	if ns, ok := v.(NodeSet); ok {
-		s, err := r.toString(ns)
+	switch x := v.(type) {
+	case NodeSet:
+		s, err := r.toString(x)
 		return StringToNumber(s), err
+	case string:
+		return StringToNumber(x), r.tick(textCost(len(x)))
 	}
 	return ToNumber(v), nil
 }
@@ -324,12 +344,40 @@ func (r *run) compare(op string, lv, rv Value) (Value, error) {
 		if err != nil {
 			return nil, err
 		}
+		if op != "=" && op != "!=" {
+			// porównanie liczbowe: każdą wartość zamieniamy na liczbę raz, nie przy każdej parze
+			lf, rf := make([]float64, len(ls)), make([]float64, len(rs))
+			for i, s := range ls {
+				lf[i] = StringToNumber(s)
+			}
+			for i, s := range rs {
+				rf[i] = StringToNumber(s)
+			}
+			for _, a := range lf {
+				if err := r.tick(len(rf)); err != nil {
+					return nil, err
+				}
+				for _, b := range rf {
+					if compareAtoms(op, a, b) {
+						return true, nil
+					}
+				}
+			}
+			return false, nil
+		}
 		for _, a := range ls {
-			if err := r.tick(len(rs)); err != nil {
+			// napisy tej samej długości porównują się bajt po bajcie, więc ich długość liczy się do kroków
+			same := 0
+			for _, b := range rs {
+				if len(b) == len(a) {
+					same++
+				}
+			}
+			if err := r.tick(len(rs) + same*textCost(len(a))); err != nil {
 				return nil, err
 			}
 			for _, b := range rs {
-				if compareAtoms(op, a, b) {
+				if (a == b) == (op == "=") {
 					return true, nil
 				}
 			}
@@ -339,6 +387,19 @@ func (r *run) compare(op string, lv, rv Value) (Value, error) {
 		return r.compareSetAtom(op, ln, rv, false)
 	case rok:
 		return r.compareSetAtom(op, rn, lv, true)
+	}
+	// dwie wartości proste: napisy czytamy w całości (porównanie albo zamiana na liczbę)
+	cost := 0
+	if s, ok := lv.(string); ok {
+		cost += textCost(len(s))
+	}
+	if s, ok := rv.(string); ok {
+		cost += textCost(len(s))
+	}
+	if cost > 0 {
+		if err := r.tick(cost); err != nil {
+			return nil, err
+		}
 	}
 	return compareAtoms(op, lv, rv), nil
 }
@@ -351,10 +412,25 @@ func (r *run) compareSetAtom(op string, set NodeSet, atom Value, swapped bool) (
 		return compareAtoms(op, ToBool(set), b), nil
 	}
 	_, num := atom.(float64)
+	str, isString := atom.(string)
+	if isString {
+		if err := r.tick(textCost(len(str))); err != nil {
+			return nil, err
+		}
+		if op != "=" && op != "!=" {
+			// porównanie liczbowe z napisem: napis zamieniamy na liczbę raz
+			atom, num = StringToNumber(str), true
+		}
+	}
 	for _, n := range set {
 		s, err := r.stringValue(n)
 		if err != nil {
 			return nil, err
+		}
+		if isString && !num && len(s) == len(str) && len(s) >= bytesPerStep {
+			if err := r.tick(textCost(len(s))); err != nil {
+				return nil, err
+			}
 		}
 		var v Value = s
 		if num {

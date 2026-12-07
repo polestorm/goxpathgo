@@ -21,9 +21,9 @@ method and raw results.
   default priorities. Functions and variables come from the caller.
 - **Stable error codes** (`xpath-*`) with the offset in the expression.
 
-Where it is weaker: XPath 2.0 and later are out of scope; a document is held in memory as a whole; the default
-limits are provisional until they are measured; the results have not yet been compared with another
-implementation on a corpus.
+Where it is weaker: XPath 2.0 and later are out of scope; a document is held in memory as a whole (about
+200 bytes per node plus its text); the limit on node-sets is per set, not on their sum; speed has not yet been
+compared with other XPath libraries.
 
 ## Contents
 

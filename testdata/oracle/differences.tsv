@@ -7,11 +7,11 @@ chapters.xml	/doc/namespace::p	following::*[1]	node-set /doc[1]/chapter[1]	follo
 mixed.xml	/	/m/d:n/o/namespace::*	node-set /m[1]/n[6]/o[1]/namespace::xml	undeclared-default-namespace
 mixed.xml	/	count(/m/d:n/o/namespace::*)	number 1	undeclared-default-namespace
 numbers.xml	/	number(/nums/v[5])	number NaN	exponent
-numbers.xml	/	number(/nums/big)	number 123456789012345680000000000000	number-format
+numbers.xml	/	number(/nums/big)	number 123456789012345677877719597056	number-format
 numbers.xml	/	number(/nums/small)	number 0.000000001	number-format
-numbers.xml	/	string(number(/nums/big))	string "123456789012345680000000000000"	number-format
+numbers.xml	/	string(number(/nums/big))	string "123456789012345677877719597056"	number-format
 numbers.xml	/	string(number(/nums/small))	string "0.000000001"	number-format
-numbers.xml	/	/nums/big + 1	number 123456789012345680000000000000	number-format
+numbers.xml	/	/nums/big + 1	number 123456789012345677877719597056	number-format
 numbers.xml	/	/nums/small * 2	number 0.000000002	number-format
 numbers.xml	/	/nums/v = 1000	boolean false	exponent
 numbers.xml	/	/nums/v > 999	boolean false	exponent
@@ -33,8 +33,8 @@ numbers.xml	/	1 div 1000000	number 0.000001	number-format
 numbers.xml	/	1 div 10000000	number 0.0000001	number-format
 numbers.xml	/	1 div 3000000	number 0.00000033333333333333335	number-format
 numbers.xml	/	1234567890123	number 1234567890123	number-format
-numbers.xml	/	12345678901234567890	number 12345678901234567000	number-format
-numbers.xml	/	123456789012345678901234567890	number 123456789012345680000000000000	number-format
+numbers.xml	/	12345678901234567890	number 12345678901234567168	number-format
+numbers.xml	/	123456789012345678901234567890	number 123456789012345677877719597056	number-format
 numbers.xml	/	0.000001	number 0.000001	number-format
 numbers.xml	/	0.0000001	number 0.0000001	number-format
 numbers.xml	/	0.00000001	number 0.00000001	number-format
@@ -45,7 +45,7 @@ numbers.xml	/	3.3 div 1.1	number 2.9999999999999996	number-format
 numbers.xml	/	0.30000000000000004	number 0.30000000000000004	number-format
 numbers.xml	/	100000000000000000000	number 100000000000000000000	number-format
 numbers.xml	/	1000000000000000000000	number 1000000000000000000000	number-format
-numbers.xml	/	1000000000000000000000000	number 1000000000000000000000000	number-format
+numbers.xml	/	1000000000000000000000000	number 999999999999999983222784	number-format
 numbers.xml	/	1e3	error	exponent
 numbers.xml	/	1E3	error	exponent
 numbers.xml	/	1.e3	error	exponent
@@ -57,8 +57,8 @@ numbers.xml	/	string(2 div 3)	string "0.6666666666666666"	number-format
 numbers.xml	/	string(1 div 7)	string "0.14285714285714285"	number-format
 numbers.xml	/	string(123456789012)	string "123456789012"	number-format
 numbers.xml	/	string(1234567890123456)	string "1234567890123456"	number-format
-numbers.xml	/	string(12345678901234567890)	string "12345678901234567000"	number-format
-numbers.xml	/	string(123456789012345678901234567890)	string "123456789012345680000000000000"	number-format
+numbers.xml	/	string(12345678901234567890)	string "12345678901234567168"	number-format
+numbers.xml	/	string(123456789012345678901234567890)	string "123456789012345677877719597056"	number-format
 numbers.xml	/	string(0.000001)	string "0.000001"	number-format
 numbers.xml	/	string(0.0000001)	string "0.0000001"	number-format
 numbers.xml	/	string(0.00000000001)	string "0.00000000001"	number-format

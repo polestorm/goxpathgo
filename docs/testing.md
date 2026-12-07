@@ -3,7 +3,7 @@
 Datowane pomiary szybkości i limitów. Każda liczba ma datę, commit i sposób pomiaru.
 
 Wcześniejszy pomiar kodu przed przeniesieniem leży w goxsltgo ADR 0004 (kompilacja arkusza FA(3), 2026-12-07,
-`e91b752`). Wartości domyślne limitów nie są jeszcze ustawione z pomiaru (pytanie otwarte nr 2).
+`e91b752`). Wartości domyślne limitów pochodzą z pomiaru `TestLimitBudget` (wyniki i sposób: ADR 0004).
 
 ## Benchmarki pakietu (2026-12-07)
 

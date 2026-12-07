@@ -23,10 +23,11 @@ error (of the XML reader, of the context, of a function or variable of the calle
 | `xpath-usage` | `CodeUsage` | a call the API does not allow: `Evaluate` or `Matches` without a node |
 | `xpath-canceled` | `CodeCanceled` | the context passed to `Evaluate` or `Matches` was canceled or its deadline passed; `Err` holds the error of the context |
 | `xpath-limit-expr-depth` | `CodeLimitExprDepth` | the expression is nested deeper than `CompileOptions.MaxDepth` (default 256), or a pattern has more steps |
-| `xpath-limit-steps` | `CodeLimitSteps` | an evaluation took more steps than `EvalOptions.MaxSteps` (default 10 000 000) |
+| `xpath-limit-steps` | `CodeLimitSteps` | an evaluation took more steps than `EvalOptions.MaxSteps` (default 20 000 000; every 8 bytes of text read or built count as a step) |
 | `xpath-limit-node-set` | `CodeLimitNodeSet` | a node-set grew beyond `EvalOptions.MaxNodeSet` (default 1 000 000) |
 | `xpath-limit-string` | `CodeLimitString` | `concat()` gives a string longer than `EvalOptions.MaxStringLength` (default 16 MiB) |
 | `xpath-limit-nodes` | `CodeLimitNodes` | a document has more nodes than `MaxNodes` (default 2 000 000) |
 | `xpath-limit-tree-depth` | `CodeLimitTreeDepth` | the elements of a document are nested deeper than `MaxDepth` (default 512, the same as the reader used by `Parse`) |
 
-The default limits are deliberately low and provisional: they will be set from measurements on a corpus (docs/adr/0002-api-and-provisional-limits.md).
+The default limits keep one evaluation within about one second and 64 MB on a current machine
+(docs/adr/0004-limits-from-budget.md).
