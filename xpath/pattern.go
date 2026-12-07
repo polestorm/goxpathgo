@@ -184,11 +184,12 @@ func isPositional(n node) bool {
 	return true
 }
 
-// usesPosition: czy wyrażenie woła position() albo last() dla kontekstu predykatu.
+// usesPosition: czy wyrażenie może zależeć od pozycji albo rozmiaru kontekstu predykatu: woła position() albo
+// last(), albo funkcję wywołującego (która dostaje kontekst), poza zagnieżdżonymi predykatami.
 func usesPosition(n node) bool {
 	switch x := n.(type) {
 	case *callNode:
-		if x.f.core && (x.name == "position" || x.name == "last") {
+		if !x.f.core || x.name == "position" || x.name == "last" {
 			return true
 		}
 		for _, a := range x.args {
@@ -325,6 +326,17 @@ func (p *Pattern) predicatesHold(r *run, i int, n *Node) (bool, error) {
 			}
 		}
 		return true, r.tick(len(s.preds))
+	}
+	// [k] na osi child: pozycja to liczba pasujących poprzednich braci plus jeden, bez zbierania rodzeństwa
+	if num, ok := s.preds[0].(*numberNode); ok && len(s.preds) == 1 && s.axis == axisChild {
+		pos, visited := 1.0, 1
+		for x := n.PrevSibling(); x != nil && pos <= num.v; x = x.PrevSibling() {
+			visited++
+			if s.test.matches(x, KindElement) {
+				pos++
+			}
+		}
+		return pos == num.v, r.tick(visited)
 	}
 	w := walker{r: r, test: s.test, principal: s.axis.principal()}
 	if err := s.apply(&Context{node: n.parent, pos: 1, size: 1, r: r}, &w, n.parent); err != nil {

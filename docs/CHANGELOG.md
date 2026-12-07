@@ -17,8 +17,12 @@ the API (with an ADR).
   are deliberately low and provisional (docs/adr/0002-api-and-provisional-limits.md).
 - `BuildOptions.Opaque` for XSLT result tree fragments: usable as a whole, not as a node-set (XSLT 1.0, 11.1).
 - Stable error codes `xpath-*`: docs/errors.md.
-- Comparison with xsltproc used as a black box (`tools/oracle`, `testdata/oracle`): 1489 expressions, 1412 with
-  the same result; the 77 differences are places where xsltproc departs from XPath 1.0
+- Comparison with xsltproc used as a black box (`tools/oracle`, `testdata/oracle`): 1564 expressions, 1486 with
+  the same result; the 78 differences are places where xsltproc departs from XPath 1.0
   (docs/adr/0003-spec-over-libxml2.md).
+- Faster: `//T[predicate]` with a predicate that does not depend on the position is one step over the descendants
+  (about 4 to 7 times faster on a document of 5000 items), and a pattern `T[k]` no longer collects all siblings
+  for every node (docs/testing.md).
+- Benchmarks of building, compiling, evaluating and pattern matching (`xpath/bench_test.go`).
 - Two results differ from the code as it was in goxsltgo, both towards the recommendation: `round()` just
   below a half, and `number()` of a very long string of digits (docs/provenance.md).

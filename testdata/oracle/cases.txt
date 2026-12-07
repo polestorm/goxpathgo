@@ -1536,3 +1536,86 @@ comment('a')
 (//*[not(*)])[last()]
 //*[*]
 //*[text()][last()]
+
+# predicates that depend on the position in less obvious ways, and // with predicates
+@doc numbers.xml
+@ctx /
+/nums/v[-position() = -2]
+//v[-position() = -2]
+//w[-position() = -1]
+//v[-(position()) = -2]
+//v[position() = 2]
+//v[not(position() = 2)]
+//v[last()]
+//v[. = 9]
+//v[. = 9 or position() = 1]
+//v[string-length() = last() - 14]
+//v[count(preceding-sibling::*) = 1]
+//v[boolean(position() - 1)]
+//v[number(.)]
+//v[$n]
+//v[$t]
+//v[$s]
+//v[string(.)]
+//v[concat('', position() - 1)]
+//v[(position() = 2)]
+//v[(2)]
+//v[(.)[1]]
+//v[(. | ../w)[position() = 1]]
+//v[../w[position() = 2]]
+//v[../w[2]/@a = 3][2]
+//w[@a = 2]
+//w[@a = 2][1]
+//w[@a][2]
+//w[2][@a]
+//w[@a][@b = 3]
+//*[@a]
+//*[@a][1]
+//*[self::w]
+//*[self::w][2]
+//text()[. = 'abc']
+//text()[2]
+//text()[last()]
+//node()[self::text()][3]
+//@a[. = 3]
+//@*[. = 3]
+//@*[1]
+/nums//v[. = 9]/following-sibling::v
+/nums//w[@a = 3]/@b
+//nums//v[. = 10]
+//v[. = 10]//text()
+//v[. = 10]/..//w[@a = 2]
+(//v[. = 10])[1]
+count(//v[. > 0])
+count(//v[position() = 1])
+count(//w[1])
+count(//*[1])
+count(//*[last()])
+count(//*[position() > 1])
+
+@doc chapters.xml
+@ctx /
+//para[@type]
+//para[@type = 'warning']/..
+//para[. = 'c2']/preceding-sibling::para
+//chapter[title = 'B']/para
+//chapter[para[2]]
+//chapter[para[2]][2]
+//chapter[para][last()]
+//*[title][1]
+//*[title][@n > 1]
+//*[@n > 1][title]
+//para[lang('pl')]
+//para[1][lang('en')]
+//para[lang('en')][1]
+//p:x[@p:a = 7]
+//p:*[@a]
+//d:z[not(*)]
+//*[namespace-uri() = 'urn:d'][1]
+//*[name() = 'para'][3]
+//*[name() = 'para'][position() = last()]
+//comment()[. = 'c']
+//processing-instruction()[name() = 'pi']
+//chapter[2]//para[. = 'b1']
+//chapter//para[. = 'b1']
+//chapter[.//para = 'b1']/@n

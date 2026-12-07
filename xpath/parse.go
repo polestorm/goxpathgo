@@ -1,6 +1,7 @@
 package xpath
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -294,15 +295,16 @@ func (p *parser) pathExpr() (node, error) {
 
 // fuseDescendant zamienia parę kroków descendant-or-self::node()/child::T, czyli zapis //T, na jeden krok
 // descendant::T. Zbiór jest ten sam (dzieci wszystkich potomków i samego węzła to wszyscy potomkowie), a nie
-// powstaje zbiór pośredni ze wszystkimi węzłami. Krok z predykatem zostaje, bo predykat liczy pozycję wśród
-// dzieci jednego rodzica.
+// powstaje zbiór pośredni ze wszystkimi węzłami. Krok z predykatem, którego wynik może zależeć od pozycji
+// (isPositional), zostaje, bo pozycja liczy się wśród dzieci jednego rodzica; predykaty niezależne od pozycji
+// (//item[@id = 'x']) przechodzą na nowy krok.
 func fuseDescendant(steps []*step) []*step {
 	out := steps[:0]
 	for i := 0; i < len(steps); i++ {
 		s := steps[i]
 		if i+1 < len(steps) && s.axis == axisDescendantOrSelf && s.test.kind == testNode && len(s.preds) == 0 {
-			if next := steps[i+1]; next.axis == axisChild && len(next.preds) == 0 {
-				out = append(out, &step{axis: axisDescendant, test: next.test})
+			if next := steps[i+1]; next.axis == axisChild && !slices.ContainsFunc(next.preds, isPositional) {
+				out = append(out, &step{axis: axisDescendant, test: next.test, preds: next.preds})
 				i++
 				continue
 			}

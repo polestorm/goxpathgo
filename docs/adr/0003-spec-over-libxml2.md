@@ -7,9 +7,9 @@ różnic znalezionych przez wyrocznię.
 ## Kontekst
 
 Krok 3 planu: `tools/oracle` uruchamia `xsltproc` (libxslt 1.1.35 z XPath biblioteki libxml2 2.9.13, jako czarna
-skrzynka) na korpusie `testdata/oracle/cases.txt` (1489 wyrażeń na czterech dokumentach) i zapisuje wyniki
+skrzynka) na korpusie `testdata/oracle/cases.txt` (1564 wyrażenia na czterech dokumentach) i zapisuje wyniki
 w `testdata/oracle/expected.tsv`. Test `TestOracle` porównuje z nimi wynik goxpathgo: typ, wartość, a dla zbioru
-węzłów tożsamość każdego węzła. Pierwszy przebieg (2026-12-07): 1412 wyników równych, 77 różnych.
+węzłów tożsamość każdego węzła. Przebieg z 2026-12-07: 1486 wyników równych, 78 różnych.
 
 ## Decyzja
 
@@ -24,7 +24,7 @@ węzłów tożsamość każdego węzła. Pierwszy przebieg (2026-12-07): 1412 wy
 | Klucz | Przypadków | Rekomendacja | `xsltproc` | goxpathgo |
 |---|---|---|---|---|
 | `number-format` | 48 | XPath 4.2: liczba jako napis w zapisie dziesiętnym bez wykładnika, z tyloma cyframi, ile trzeba do odróżnienia od sąsiednich liczb IEEE 754 | wykładnik dla dużych i małych liczb (`1e+20`, `1e-06`), najwyżej 15 cyfr (`0.333333333333333`, `0.1 + 0.2` jako `0.3`) | zapis dziesiętny, najkrótszy jednoznaczny (`100000000000000000000`, `0.000001`, `0.3333333333333333`, `0.30000000000000004`) |
-| `exponent` | 14 | XPath 3.7: `Number` to cyfry z opcjonalną kropką; 4.4: napis, który nie jest taką liczbą, daje NaN | przyjmuje wykładnik: `1e3` w wyrażeniu i `number('1e3')` dają 1000 | `1e3` to błąd składni, `number('1e3')` to NaN |
+| `exponent` | 15 | XPath 3.7: `Number` to cyfry z opcjonalną kropką; 4.4: napis, który nie jest taką liczbą, daje NaN | przyjmuje wykładnik: `1e3` w wyrażeniu i `number('1e3')` dają 1000 | `1e3` to błąd składni, `number('1e3')` to NaN |
 | `lone-minus` | 1 | XPath 4.4: napis bez cyfr daje NaN | `number('-')` daje 0 | NaN |
 | `operator-name` | 4 | XPath 3.7: najdłuższy token, więc `div2` to jedna nazwa, a nazwa po liczbie albo po `]` nie jest operatorem | `4div2`, `4 div2`, `4 mod2` liczy jak `4 div 2` | błąd składni |
 | `qname-whitespace` | 1 | XML Names: w `QName` nie ma odstępów | `/nums/p :v` czyta jak `p:v` | błąd składni |

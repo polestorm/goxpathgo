@@ -77,3 +77,4 @@ numbers.xml	/	4 div2	error	operator-name
 numbers.xml	/	4 mod2	error	operator-name
 numbers.xml	/	/nums/v[1] div2	error	operator-name
 numbers.xml	/	/nums/p :v	error	qname-whitespace
+numbers.xml	/	count(//v[. > 0])	number 7	exponent

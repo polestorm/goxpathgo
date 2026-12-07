@@ -11,8 +11,8 @@ Release, fuzzing and corpus runs, newest last. Entries are appended, never edite
 |---|---|---|---|---|
 | 2026-12-07 | working tree on `1e9918c` | unit tests of the package, with the race detector | pass | `go test -race ./...` |
 | 2026-12-07 | working tree on `1e9918c` | 577 inputs from the local fuzz cache of goxsltgo's `FuzzCompileEval` (short run of 2026-12-07), replayed as seeds of the moved fuzzer; the inputs are not in the repository, so this run **cannot be repeated from outside** | 577 / 577 without failure | copied to `xpath/testdata/fuzz/FuzzCompileEval`, `go test -run '^FuzzCompileEval$' ./xpath`, removed |
-
 | 2026-12-07 | working tree on `550dc86` | comparison with xsltproc (libxslt 1.1.35, libxml2 2.9.13) on `testdata/oracle/cases.txt`: 1489 expressions on 4 documents | 1412 equal; 77 different on purpose in 9 groups (docs/adr/0003-spec-over-libxml2.md, `testdata/oracle/differences.tsv`) | `go -C tools/oracle run . -repo ../..`, then `go test -run TestOracle -v ./xpath` |
+| 2026-12-07 | working tree on `5cdb158` | the same comparison after 75 more cases (`//` with predicates, position in predicates) and the two speed changes | 1564 expressions: 1486 equal, 78 different on purpose (one more in the group `exponent`) | as above |
 
 ### Fuzzing
 
