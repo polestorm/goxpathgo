@@ -1,0 +1,79 @@
+# Cases where goxpathgo gives another result than xsltproc on purpose (docs/adr/0003).
+# document, context, expression, the result of goxpathgo, reason.
+chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	node-set /doc[1]/chapter[2]/title[1]	following-of-attribute
+chapters.xml	/	/doc/namespace::p/following::*[1]	node-set /doc[1]/chapter[1]	following-of-attribute
+chapters.xml	//p:x/@p:a	following::node()[1]	node-set /doc[1]/chapter[3]/p:x[1]/text()[1]	following-of-attribute
+chapters.xml	/doc/namespace::p	following::*[1]	node-set /doc[1]/chapter[1]	following-of-attribute
+mixed.xml	/	/m/d:n/o/namespace::*	node-set /m[1]/n[6]/o[1]/namespace::xml	undeclared-default-namespace
+mixed.xml	/	count(/m/d:n/o/namespace::*)	number 1	undeclared-default-namespace
+numbers.xml	/	number(/nums/v[5])	number NaN	exponent
+numbers.xml	/	number(/nums/big)	number 123456789012345680000000000000	number-format
+numbers.xml	/	number(/nums/small)	number 0.000000001	number-format
+numbers.xml	/	string(number(/nums/big))	string "123456789012345680000000000000"	number-format
+numbers.xml	/	string(number(/nums/small))	string "0.000000001"	number-format
+numbers.xml	/	/nums/big + 1	number 123456789012345680000000000000	number-format
+numbers.xml	/	/nums/small * 2	number 0.000000002	number-format
+numbers.xml	/	/nums/v = 1000	boolean false	exponent
+numbers.xml	/	/nums/v > 999	boolean false	exponent
+numbers.xml	/	/nums/v[. > 2]	node-set /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14]	exponent
+numbers.xml	/	/nums/v[. >= 9]	node-set /nums[1]/v[13] /nums[1]/v[14]	exponent
+numbers.xml	/	/nums/v[number(.) = number(.)]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14]	exponent
+numbers.xml	/	/nums/v[number(.) != number(.)]	node-set /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[15] /nums[1]/v[16]	exponent
+numbers.xml	/	/nums/v[not(number(.) = number(.))]	node-set /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[15] /nums[1]/v[16]	exponent
+numbers.xml	/	/nums/v[2] div /nums/v[3]	number -0.8333333333333334	number-format
+ids.xml	/	id(' a   c ')	node-set /list[1]/item[1] /list[1]/item[3]	id-whitespace
+ids.xml	/	id('c a')[1]	node-set /list[1]/item[1]	id-order
+ids.xml	/	id('c a')[last()]	node-set /list[1]/item[3]	id-order
+numbers.xml	/	1 div 3	number 0.3333333333333333	number-format
+numbers.xml	/	2 div 3	number 0.6666666666666666	number-format
+numbers.xml	/	10 div 3	number 3.3333333333333335	number-format
+numbers.xml	/	1 div 7	number 0.14285714285714285	number-format
+numbers.xml	/	100 div 7	number 14.285714285714286	number-format
+numbers.xml	/	1 div 1000000	number 0.000001	number-format
+numbers.xml	/	1 div 10000000	number 0.0000001	number-format
+numbers.xml	/	1 div 3000000	number 0.00000033333333333333335	number-format
+numbers.xml	/	1234567890123	number 1234567890123	number-format
+numbers.xml	/	12345678901234567890	number 12345678901234567000	number-format
+numbers.xml	/	123456789012345678901234567890	number 123456789012345680000000000000	number-format
+numbers.xml	/	0.000001	number 0.000001	number-format
+numbers.xml	/	0.0000001	number 0.0000001	number-format
+numbers.xml	/	0.00000001	number 0.00000001	number-format
+numbers.xml	/	0.1 + 0.2	number 0.30000000000000004	number-format
+numbers.xml	/	0.1 * 3	number 0.30000000000000004	number-format
+numbers.xml	/	1.1 * 1.1	number 1.2100000000000002	number-format
+numbers.xml	/	3.3 div 1.1	number 2.9999999999999996	number-format
+numbers.xml	/	0.30000000000000004	number 0.30000000000000004	number-format
+numbers.xml	/	100000000000000000000	number 100000000000000000000	number-format
+numbers.xml	/	1000000000000000000000	number 1000000000000000000000	number-format
+numbers.xml	/	1000000000000000000000000	number 1000000000000000000000000	number-format
+numbers.xml	/	1e3	error	exponent
+numbers.xml	/	1E3	error	exponent
+numbers.xml	/	1.e3	error	exponent
+numbers.xml	/	number('1e3')	number NaN	exponent
+numbers.xml	/	number('1E3')	number NaN	exponent
+numbers.xml	/	number('-')	number NaN	lone-minus
+numbers.xml	/	string(1 div 3)	string "0.3333333333333333"	number-format
+numbers.xml	/	string(2 div 3)	string "0.6666666666666666"	number-format
+numbers.xml	/	string(1 div 7)	string "0.14285714285714285"	number-format
+numbers.xml	/	string(123456789012)	string "123456789012"	number-format
+numbers.xml	/	string(1234567890123456)	string "1234567890123456"	number-format
+numbers.xml	/	string(12345678901234567890)	string "12345678901234567000"	number-format
+numbers.xml	/	string(123456789012345678901234567890)	string "123456789012345680000000000000"	number-format
+numbers.xml	/	string(0.000001)	string "0.000001"	number-format
+numbers.xml	/	string(0.0000001)	string "0.0000001"	number-format
+numbers.xml	/	string(0.00000000001)	string "0.00000000001"	number-format
+numbers.xml	/	string(0.1 + 0.2)	string "0.30000000000000004"	number-format
+numbers.xml	/	string(1.1 * 1.1)	string "1.2100000000000002"	number-format
+numbers.xml	/	string(1e3)	error	exponent
+numbers.xml	/	string(100000000000000000000)	string "100000000000000000000"	number-format
+numbers.xml	/	string(1000000000000000000000)	string "1000000000000000000000"	number-format
+numbers.xml	/	string(1 div 1000000000)	string "0.000000001"	number-format
+numbers.xml	/	string(999999999999999)	string "999999999999999"	number-format
+numbers.xml	/	string(9999999999999999)	string "10000000000000000"	number-format
+numbers.xml	/	round(4503599627370497)	number 4503599627370497	number-format
+numbers.xml	/	round(-4503599627370497)	number -4503599627370497	number-format
+numbers.xml	/	4div2	error	operator-name
+numbers.xml	/	4 div2	error	operator-name
+numbers.xml	/	4 mod2	error	operator-name
+numbers.xml	/	/nums/v[1] div2	error	operator-name
+numbers.xml	/	/nums/p :v	error	qname-whitespace

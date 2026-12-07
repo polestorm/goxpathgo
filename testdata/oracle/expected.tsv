@@ -1,0 +1,1489 @@
+chapters.xml	/	/	node-set /
+chapters.xml	/	/doc	node-set /doc[1]
+chapters.xml	/	/doc/chapter	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2]/title	node-set /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter/para	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]
+chapters.xml	/	//para	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/para[3]
+chapters.xml	/	//para[1]	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/appendix[4]/para[3]
+chapters.xml	/	(//para)[1]	node-set /doc[1]/chapter[1]/para[2]
+chapters.xml	/	(//para)[last()]	node-set /doc[1]/appendix[4]/para[3]
+chapters.xml	/	//chapter[last()]/para[last()]	node-set /doc[1]/chapter[3]/para[4]
+chapters.xml	/	/doc/*	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3] /doc[1]/appendix[4]
+chapters.xml	/	/doc/*/*	node-set /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/p:x[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/q:y[2] /doc[1]/appendix[4]/para[3]
+chapters.xml	/	/*	node-set /doc[1]
+chapters.xml	/	/*/*[2]	node-set /doc[1]/chapter[2]
+chapters.xml	/	//title	node-set /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1] /doc[1]/appendix[4]/title[1]
+chapters.xml	/	//@n	node-set /doc[1]/chapter[1]/@n /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/appendix[4]/@n
+chapters.xml	/	//@*	node-set /doc[1]/@xml:lang /doc[1]/@id /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/@xml:lang /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/p:x[1]/@p:a /doc[1]/chapter[3]/p:x[1]/@a /doc[1]/appendix[4]/@n
+chapters.xml	/	/doc/@*	node-set /doc[1]/@xml:lang /doc[1]/@id
+chapters.xml	/	//p:x	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/	//p:*	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/	//p:x/@p:a	node-set /doc[1]/chapter[3]/p:x[1]/@p:a
+chapters.xml	/	//p:x/@a	node-set /doc[1]/chapter[3]/p:x[1]/@a
+chapters.xml	/	//p:x/@*	node-set /doc[1]/chapter[3]/p:x[1]/@p:a /doc[1]/chapter[3]/p:x[1]/@a
+chapters.xml	/	//@p:*	node-set /doc[1]/chapter[3]/p:x[1]/@p:a
+chapters.xml	/	//q:y	node-set /doc[1]/appendix[4]/q:y[2]
+chapters.xml	/	//q:*	node-set /doc[1]/appendix[4]/q:y[2]
+chapters.xml	/	//d:z	node-set /doc[1]/appendix[4]/q:y[2]/z[1]
+chapters.xml	/	//z	node-set
+chapters.xml	/	//*[local-name()='z']	node-set /doc[1]/appendix[4]/q:y[2]/z[1]
+chapters.xml	/	.	node-set /
+chapters.xml	/	./doc	node-set /doc[1]
+chapters.xml	/	..	node-set
+chapters.xml	/	/..	node-set
+chapters.xml	/	/doc/..	node-set /
+chapters.xml	/	/doc/chapter/..	node-set /doc[1]
+chapters.xml	/	//para/../title	node-set /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1] /doc[1]/appendix[4]/title[1]
+chapters.xml	/	//title/..	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/appendix[4]
+chapters.xml	/	/doc/chapter[1]/para[2]/@type	node-set /doc[1]/chapter[1]/para[3]/@type
+chapters.xml	/	/doc/chapter[@n]	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[@n=2]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[@n='2']	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[@n>1]	node-set /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[para]	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[not(para[3])]	node-set /doc[1]/chapter[1] /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[para='b1']	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[title='A' or title='B']	node-set /doc[1]/chapter[1] /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[title='A' and @n=1]	node-set /doc[1]/chapter[1]
+chapters.xml	/	/doc/chapter[position()=2]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[position()>1]	node-set /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[position() mod 2 = 1]	node-set /doc[1]/chapter[1] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2][1]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[1][2]	node-set
+chapters.xml	/	/doc/chapter[last()]	node-set /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[last()-1]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[$n]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[$n]/para[.=$s]	node-set /doc[1]/chapter[2]/para[2]
+chapters.xml	/	/doc/chapter[true()]	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[false()]	node-set
+chapters.xml	/	/doc/chapter['x']	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter['']	node-set
+chapters.xml	/	/doc/chapter[0]	node-set
+chapters.xml	/	/doc/chapter[1.5]	node-set
+chapters.xml	/	/doc/chapter[-1]	node-set
+chapters.xml	/	/doc/chapter[1 div 0]	node-set
+chapters.xml	/	/doc/chapter[para][2]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2][para]	node-set /doc[1]/chapter[2]
+chapters.xml	/	//chapter/para[2]	node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]
+chapters.xml	/	//chapter//para[2]	node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]
+chapters.xml	/	/doc//para[@type]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter/para[@type='warning']/preceding-sibling::para	node-set /doc[1]/chapter[1]/para[2]
+chapters.xml	/	/doc//comment()	node-set /doc[1]/chapter[2]/comment()[1]
+chapters.xml	/	/doc//processing-instruction()	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc//processing-instruction('pi')	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc//processing-instruction('none')	node-set
+chapters.xml	/	//text()[normalize-space()]	node-set /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[2]/title[1]/text()[1] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[3]/p:x[1]/text()[1] /doc[1]/chapter[3]/para[2]/text()[1] /doc[1]/chapter[3]/para[3]/text()[1] /doc[1]/chapter[3]/para[4]/text()[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/para[3]/text()[1]
+chapters.xml	/	/doc/chapter[2]/node()	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc/chapter[2]/text()	node-set
+chapters.xml	/	//node()[self::comment()]	node-set /comment()[1] /doc[1]/chapter[2]/comment()[1] /comment()[2]
+chapters.xml	/	/comment()	node-set /comment()[1] /comment()[2]
+chapters.xml	/	/processing-instruction()	node-set /processing-instruction()[1]
+chapters.xml	/	/node()	node-set /comment()[1] /processing-instruction()[1] /doc[1] /comment()[2]
+chapters.xml	/	/doc/node()[1]	node-set /doc[1]/text()[1]
+chapters.xml	/	/doc/chapter | /doc/appendix	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3] /doc[1]/appendix[4]
+chapters.xml	/	/doc/appendix | /doc/chapter	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3] /doc[1]/appendix[4]
+chapters.xml	/	//title | //title	node-set /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1] /doc[1]/appendix[4]/title[1]
+chapters.xml	/	//para | //@n	node-set /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/@n /doc[1]/appendix[4]/para[3]
+chapters.xml	/	//@n | //para	node-set /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/@n /doc[1]/appendix[4]/para[3]
+chapters.xml	/	(//para | //title)[1]	node-set /doc[1]/chapter[1]/title[1]
+chapters.xml	/	(//para | //title)[last()]	node-set /doc[1]/appendix[4]/para[3]
+chapters.xml	/	(//chapter)[2]/para | (//chapter)[1]/para	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2]
+chapters.xml	/	/doc/chapter[1]/title | / | /doc/@id	node-set / /doc[1]/@id /doc[1]/chapter[1]/title[1]
+chapters.xml	/	$first	node-set /doc[1]
+chapters.xml	/	$first/chapter[1]	node-set /doc[1]/chapter[1]
+chapters.xml	/	$first | //title	node-set /doc[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1] /doc[1]/appendix[4]/title[1]
+chapters.xml	/	($first)[1]	node-set /doc[1]
+chapters.xml	/	$first/@id	node-set /doc[1]/@id
+chapters.xml	/	/doc/chapter[2]/child::*	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/	/doc/chapter[2]/child::node()	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc/chapter[2]/child::title	node-set /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter[2]/descendant::*	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/	/doc/chapter[2]/descendant::node()	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/title[1]/text()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc/chapter[2]/descendant-or-self::*	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/	/doc/chapter[2]/descendant-or-self::node()	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/title[1]/text()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/	/doc/chapter[2]/parent::*	node-set /doc[1]
+chapters.xml	/	/doc/chapter[2]/parent::node()	node-set /doc[1]
+chapters.xml	/	/doc/chapter[2]/parent::doc	node-set /doc[1]
+chapters.xml	/	/doc/chapter[2]/parent::chapter	node-set
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*	node-set /doc[1] /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/title/ancestor::node()	node-set / /doc[1] /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*	node-set /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::node()	node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*[1]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*[2]	node-set /doc[1]
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[1]	node-set /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[last()]	node-set /doc[1]
+chapters.xml	/	/doc/chapter[2]/following-sibling::*	node-set /doc[1]/chapter[3] /doc[1]/appendix[4]
+chapters.xml	/	/doc/chapter[2]/following-sibling::*[1]	node-set /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2]/following-sibling::node()	node-set /doc[1]/text()[3] /doc[1]/chapter[3] /doc[1]/text()[4] /doc[1]/appendix[4] /doc[1]/text()[5]
+chapters.xml	/	/doc/chapter[2]/following-sibling::chapter	node-set /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::*	node-set /doc[1]/chapter[1]
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::*[1]	node-set /doc[1]/chapter[1]
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[1]	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[2]	node-set /doc[1]/chapter[1]
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[last()]	node-set /doc[1]/chapter[1]
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::node()	node-set /doc[1]/text()[1] /doc[1]/chapter[1] /doc[1]/text()[2]
+chapters.xml	/	/doc/chapter[2]/following::*	node-set /doc[1]/chapter[3] /doc[1]/chapter[3]/p:x[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/q:y[2] /doc[1]/appendix[4]/q:y[2]/z[1] /doc[1]/appendix[4]/para[3]
+chapters.xml	/	/doc/chapter[2]/following::node()	node-set /doc[1]/text()[3] /doc[1]/chapter[3] /doc[1]/chapter[3]/p:x[1] /doc[1]/chapter[3]/p:x[1]/text()[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[2]/text()[1] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[3]/text()[1] /doc[1]/chapter[3]/para[4] /doc[1]/chapter[3]/para[4]/text()[1] /doc[1]/text()[4] /doc[1]/appendix[4] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/q:y[2] /doc[1]/appendix[4]/q:y[2]/z[1] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/text()[5] /comment()[2]
+chapters.xml	/	/doc/chapter[2]/following::para	node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/para[3]
+chapters.xml	/	/doc/chapter[2]/following::para[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/	/doc/chapter[2]/following::para[last()]	node-set /doc[1]/appendix[4]/para[3]
+chapters.xml	/	/doc/chapter[2]/para/following::*[1]	node-set /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2]/preceding::*	node-set /doc[1]/chapter[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/preceding::node()	node-set /comment()[1] /processing-instruction()[1] /doc[1]/text()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/text()[2] /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/preceding::para	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/preceding::para[1]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/preceding::para[last()]	node-set /doc[1]/chapter[1]/para[2]
+chapters.xml	/	/doc/chapter[2]/para/preceding::*[1]	node-set /doc[1]/chapter[2]/title[1]
+chapters.xml	/	/doc/chapter[2]/para/preceding::*[2]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/attribute::*	node-set /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/@xml:lang
+chapters.xml	/	/doc/chapter[2]/attribute::n	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/	/doc/chapter[2]/attribute::node()	node-set /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/@xml:lang
+chapters.xml	/	/doc/chapter[2]/attribute::text()	node-set
+chapters.xml	/	/doc/chapter[2]/@xml:lang	node-set /doc[1]/chapter[2]/@xml:lang
+chapters.xml	/	/doc/chapter[2]/self::*	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/self::chapter	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/self::para	node-set
+chapters.xml	/	/doc/chapter[2]/self::node()	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/@n/self::node()	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/	/doc/chapter[2]/@n/self::*	node-set
+chapters.xml	/	/doc/chapter[2]/@n/self::n	node-set
+chapters.xml	/	/doc/chapter[2]/@n/parent::*	node-set /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/@n/ancestor::*	node-set /doc[1] /doc[1]/chapter[2]
+chapters.xml	/	/doc/chapter[2]/@n/ancestor-or-self::node()	node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/@n
+chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	node-set /doc[1]/chapter[3]
+chapters.xml	/	/doc/chapter[2]/@n/preceding::*[1]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/doc/chapter[2]/@n/following-sibling::node()	node-set
+chapters.xml	/	/doc/chapter[2]/@n/preceding-sibling::node()	node-set
+chapters.xml	/	/doc/chapter[2]/@n/descendant-or-self::node()	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/	/doc/chapter[2]/@n/child::node()	node-set
+chapters.xml	/	/doc/@*/..	node-set /doc[1]
+chapters.xml	/	/doc/namespace::*	node-set /doc[1]/namespace::xml /doc[1]/namespace::p
+chapters.xml	/	/doc/namespace::p	node-set /doc[1]/namespace::p
+chapters.xml	/	/doc/namespace::xml	node-set /doc[1]/namespace::xml
+chapters.xml	/	/doc/namespace::none	node-set
+chapters.xml	/	/doc/chapter[1]/namespace::*	node-set /doc[1]/chapter[1]/namespace::xml /doc[1]/chapter[1]/namespace::p
+chapters.xml	/	//q:y/namespace::*	node-set /doc[1]/appendix[4]/q:y[2]/namespace::xml /doc[1]/appendix[4]/q:y[2]/namespace::p /doc[1]/appendix[4]/q:y[2]/namespace:: /doc[1]/appendix[4]/q:y[2]/namespace::q
+chapters.xml	/	//d:z/namespace::*	node-set /doc[1]/appendix[4]/q:y[2]/z[1]/namespace::xml /doc[1]/appendix[4]/q:y[2]/z[1]/namespace::p /doc[1]/appendix[4]/q:y[2]/z[1]/namespace:: /doc[1]/appendix[4]/q:y[2]/z[1]/namespace::q
+chapters.xml	/	/doc/appendix/para/namespace::*	node-set /doc[1]/appendix[4]/para[3]/namespace::xml /doc[1]/appendix[4]/para[3]/namespace::p
+chapters.xml	/	/doc/appendix/para/namespace::p	node-set /doc[1]/appendix[4]/para[3]/namespace::p
+chapters.xml	/	/doc/namespace::p/parent::*	node-set /doc[1]
+chapters.xml	/	/doc/namespace::p/..	node-set /doc[1]
+chapters.xml	/	/doc/namespace::p/self::node()	node-set /doc[1]/namespace::p
+chapters.xml	/	/doc/namespace::*/ancestor-or-self::node()	node-set / /doc[1]/namespace::xml /doc[1] /doc[1]/namespace::p
+chapters.xml	/	/doc/namespace::p/following::*[1]	node-set
+chapters.xml	/	/doc/namespace::p/preceding::node()	node-set /comment()[1] /processing-instruction()[1]
+chapters.xml	/	/doc/namespace::p/following-sibling::node()	node-set
+chapters.xml	/	/doc/chapter[1]/namespace::p | /doc/namespace::p	node-set /doc[1]/chapter[1]/namespace::p /doc[1]/namespace::p
+chapters.xml	/	/doc/namespace::p | /doc/@id | /doc/chapter[1]	node-set /doc[1]/namespace::p /doc[1]/@id /doc[1]/chapter[1]
+chapters.xml	/	/descendant::para[2]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/	/descendant-or-self::node()/para[2]	node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]
+chapters.xml	/	/descendant::*[3]	node-set /doc[1]/chapter[1]/title[1]
+chapters.xml	/	/doc/descendant::para[last()]	node-set /doc[1]/appendix[4]/para[3]
+chapters.xml	/	/doc/chapter[3]/para[2]/preceding-sibling::para[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/	/doc/chapter[3]/para[2]/following-sibling::para[1]	node-set /doc[1]/chapter[3]/para[4]
+chapters.xml	/	/doc/chapter[3]/para/preceding-sibling::*[1]	node-set /doc[1]/chapter[3]/p:x[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3]
+chapters.xml	/	/doc/chapter[3]/*[self::para][2]	node-set /doc[1]/chapter[3]/para[3]
+chapters.xml	/	/doc/chapter[3]/*[2][self::para]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/	//para[../@n=3][2]	node-set /doc[1]/chapter[3]/para[3]
+chapters.xml	/	//*[@n][2]	node-set /doc[1]/chapter[2]
+chapters.xml	/	//*[title][position()=last()]	node-set /doc[1]/appendix[4]
+chapters.xml	/	//comment()/following-sibling::node()	node-set /processing-instruction()[1] /doc[1] /doc[1]/chapter[2]/processing-instruction()[1] /comment()[2]
+chapters.xml	/	//comment()/preceding::text()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]
+chapters.xml	/	//processing-instruction()/parent::*	node-set /doc[1]/chapter[2]
+chapters.xml	/	/following::*	node-set
+chapters.xml	/	/preceding::*	node-set
+chapters.xml	/	/ancestor::*	node-set
+chapters.xml	/	/ancestor-or-self::node()	node-set /
+chapters.xml	/	/self::node()	node-set /
+chapters.xml	/	/attribute::*	node-set
+chapters.xml	/	/namespace::*	node-set
+chapters.xml	/	/parent::node()	node-set
+chapters.xml	/	count(//para)	number 7
+chapters.xml	/	count(/doc/chapter/@n)	number 3
+chapters.xml	/	count(//node())	number 39
+chapters.xml	/	count(//*)	number 18
+chapters.xml	/	count(//@*)	number 10
+chapters.xml	/	count(//text())	number 16
+chapters.xml	/	count(/)	number 1
+chapters.xml	/	count(//none)	number 0
+chapters.xml	/	count(/doc/namespace::*)	number 2
+chapters.xml	/	count(//namespace::*)	number 40
+chapters.xml	/	last()	number 1
+chapters.xml	/	position()	number 1
+chapters.xml	/	count(//para[last()])	number 4
+chapters.xml	/	name(/doc)	string "doc"
+chapters.xml	/	name(//p:x)	string "p:x"
+chapters.xml	/	name(//p:x/@p:a)	string "p:a"
+chapters.xml	/	name(//q:y)	string "q:y"
+chapters.xml	/	name(//d:z)	string "z"
+chapters.xml	/	name(/)	string ""
+chapters.xml	/	name(//comment())	string ""
+chapters.xml	/	name(//processing-instruction())	string "top"
+chapters.xml	/	name(/doc/namespace::p)	string "p"
+chapters.xml	/	name(//text())	string ""
+chapters.xml	/	name(//none)	string ""
+chapters.xml	/	name(//para)	string "para"
+chapters.xml	/	name()	string ""
+chapters.xml	/	local-name(/doc)	string "doc"
+chapters.xml	/	local-name(//p:x)	string "x"
+chapters.xml	/	local-name(//p:x/@p:a)	string "a"
+chapters.xml	/	local-name(//q:y)	string "y"
+chapters.xml	/	local-name(//processing-instruction())	string "top"
+chapters.xml	/	local-name(/doc/namespace::p)	string "p"
+chapters.xml	/	local-name(/doc/namespace::xml)	string "xml"
+chapters.xml	/	local-name(/)	string ""
+chapters.xml	/	local-name()	string ""
+chapters.xml	/	namespace-uri(/doc)	string ""
+chapters.xml	/	namespace-uri(//p:x)	string "urn:p"
+chapters.xml	/	namespace-uri(//p:x/@p:a)	string "urn:p"
+chapters.xml	/	namespace-uri(//p:x/@a)	string ""
+chapters.xml	/	namespace-uri(//q:y)	string "urn:q"
+chapters.xml	/	namespace-uri(//d:z)	string "urn:d"
+chapters.xml	/	namespace-uri(/doc/namespace::p)	string ""
+chapters.xml	/	namespace-uri(//processing-instruction())	string ""
+chapters.xml	/	namespace-uri(/doc/@xml:lang)	string "http://www.w3.org/XML/1998/namespace"
+chapters.xml	/	namespace-uri()	string ""
+chapters.xml	/	string(/doc/namespace::p)	string "urn:p"
+chapters.xml	/	string(/doc/namespace::xml)	string "http://www.w3.org/XML/1998/namespace"
+chapters.xml	/	string(//q:y/namespace::*[name()=''])	string "urn:d"
+chapters.xml	/	string(/doc/chapter[1])	string "Aa1a2"
+chapters.xml	/	string(/doc/chapter[1]/title)	string "A"
+chapters.xml	/	string(/doc/chapter/title)	string "A"
+chapters.xml	/	string(/doc/chapter[2]/@n)	string "2"
+chapters.xml	/	string(//comment())	string " before "
+chapters.xml	/	string(//processing-instruction())	string "level"
+chapters.xml	/	string(/processing-instruction())	string "level"
+chapters.xml	/	string(/comment()[2])	string " after "
+chapters.xml	/	string(//none)	string ""
+chapters.xml	/	string(/)	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+chapters.xml	/	string()	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+chapters.xml	/	string(/doc/chapter[2])	string "Bb1"
+chapters.xml	/	string-length(/)	number 24
+chapters.xml	/	string-length()	number 24
+chapters.xml	/	normalize-space(/doc/chapter[2])	string "Bb1"
+chapters.xml	/	normalize-space(/)	string "Aa1a2 Bb1 pxc1c2c3 Zd1"
+chapters.xml	/	normalize-space()	string "Aa1a2 Bb1 pxc1c2c3 Zd1"
+chapters.xml	/	number(/doc/chapter[2]/@n)	number 2
+chapters.xml	/	number(/doc/chapter/@n)	number 1
+chapters.xml	/	number(/doc/chapter[2])	number NaN
+chapters.xml	/	number(//none)	number NaN
+chapters.xml	/	number()	number NaN
+chapters.xml	/	boolean(//para)	boolean true
+chapters.xml	/	boolean(//none)	boolean false
+chapters.xml	/	boolean(/doc/@id)	boolean true
+chapters.xml	/	sum(/doc/chapter/@n)	number 6
+chapters.xml	/	sum(//@n)	number 16
+chapters.xml	/	sum(//none)	number 0
+chapters.xml	/	sum(//title)	number NaN
+chapters.xml	/	lang('en')	boolean false
+chapters.xml	/	lang('en-GB')	boolean false
+chapters.xml	/	lang('EN')	boolean false
+chapters.xml	/	lang('pl')	boolean false
+chapters.xml	/	lang('e')	boolean false
+chapters.xml	/	lang('')	boolean false
+chapters.xml	/	//para = 'b1'	boolean true
+chapters.xml	/	//para != 'b1'	boolean true
+chapters.xml	/	//para = 'zz'	boolean false
+chapters.xml	/	//para != 'zz'	boolean true
+chapters.xml	/	//none = 'x'	boolean false
+chapters.xml	/	//none != 'x'	boolean false
+chapters.xml	/	//none = //none	boolean false
+chapters.xml	/	//none != //none	boolean false
+chapters.xml	/	//title = //title	boolean true
+chapters.xml	/	//title != //title	boolean true
+chapters.xml	/	//title = //para	boolean false
+chapters.xml	/	//title != //para	boolean true
+chapters.xml	/	//@n = 2	boolean true
+chapters.xml	/	//@n != 2	boolean true
+chapters.xml	/	//@n > 5	boolean true
+chapters.xml	/	//@n < 1	boolean false
+chapters.xml	/	//@n >= 10	boolean true
+chapters.xml	/	//@n <= 1	boolean true
+chapters.xml	/	5 < //@n	boolean true
+chapters.xml	/	1 > //@n	boolean false
+chapters.xml	/	//@n = //@n	boolean true
+chapters.xml	/	//@n > //@n	boolean true
+chapters.xml	/	//@n < //@n	boolean true
+chapters.xml	/	//@n = '10'	boolean true
+chapters.xml	/	//@n = '10.0'	boolean false
+chapters.xml	/	//@n = 10.0	boolean true
+chapters.xml	/	//para = true()	boolean true
+chapters.xml	/	//none = true()	boolean false
+chapters.xml	/	//none = false()	boolean true
+chapters.xml	/	//none != false()	boolean false
+chapters.xml	/	//para != true()	boolean false
+chapters.xml	/	//para = false()	boolean false
+chapters.xml	/	//title > //@n	boolean false
+chapters.xml	/	//title < 'B'	boolean false
+chapters.xml	/	//title = $s	boolean false
+chapters.xml	/	//para = $s	boolean true
+chapters.xml	/	//para = $n	boolean false
+chapters.xml	/	/doc/chapter[2]/@n = $n	boolean true
+chapters.xml	/	$first = $first	boolean true
+chapters.xml	/	$first = ''	boolean false
+chapters.xml	/	$first != ''	boolean true
+chapters.xml	/	//@n = //p:x/@a	boolean false
+chapters.xml	/	//@n < //p:x/@a	boolean true
+chapters.xml	/	//@n > //p:x/@a	boolean true
+chapters.xml	/	/doc/chapter[title = 'B']/@n	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/	/doc/chapter[title != 'B']/@n	node-set /doc[1]/chapter[1]/@n
+chapters.xml	/	/doc/chapter[para = //para[@type]/preceding-sibling::para]/@n	node-set /doc[1]/chapter[1]/@n
+chapters.xml	/doc/chapter[2]	.	node-set /doc[1]/chapter[2]
+chapters.xml	/doc/chapter[2]	..	node-set /doc[1]
+chapters.xml	/doc/chapter[2]	*	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[2]	para	node-set /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[2]	title | para	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[2]	.//text()	node-set /doc[1]/chapter[2]/title[1]/text()[1] /doc[1]/chapter[2]/para[2]/text()[1]
+chapters.xml	/doc/chapter[2]	../chapter	node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]
+chapters.xml	/doc/chapter[2]	../*[1]	node-set /doc[1]/chapter[1]
+chapters.xml	/doc/chapter[2]	./@n	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/doc/chapter[2]	@n	node-set /doc[1]/chapter[2]/@n
+chapters.xml	/doc/chapter[2]	@*	node-set /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/@xml:lang
+chapters.xml	/doc/chapter[2]	self::chapter	node-set /doc[1]/chapter[2]
+chapters.xml	/doc/chapter[2]	position()	number 1
+chapters.xml	/doc/chapter[2]	last()	number 1
+chapters.xml	/doc/chapter[2]	string()	string "Bb1"
+chapters.xml	/doc/chapter[2]	string(.)	string "Bb1"
+chapters.xml	/doc/chapter[2]	string(..)	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+chapters.xml	/doc/chapter[2]	name()	string "chapter"
+chapters.xml	/doc/chapter[2]	name(..)	string "doc"
+chapters.xml	/doc/chapter[2]	local-name(@n)	string "n"
+chapters.xml	/doc/chapter[2]	count(*)	number 2
+chapters.xml	/doc/chapter[2]	count(.//node())	number 6
+chapters.xml	/doc/chapter[2]	count(preceding::*)	number 4
+chapters.xml	/doc/chapter[2]	count(following::*)	number 10
+chapters.xml	/doc/chapter[2]	count(ancestor::*)	number 1
+chapters.xml	/doc/chapter[2]	count(preceding-sibling::node())	number 3
+chapters.xml	/doc/chapter[2]	count(following-sibling::node())	number 5
+chapters.xml	/doc/chapter[2]	normalize-space()	string "Bb1"
+chapters.xml	/doc/chapter[2]	string-length()	number 3
+chapters.xml	/doc/chapter[2]	number(@n) + 1	number 3
+chapters.xml	/doc/chapter[2]	@n + 1	number 3
+chapters.xml	/doc/chapter[2]	@n * @n	number 4
+chapters.xml	/doc/chapter[2]	-@n	number -2
+chapters.xml	/doc/chapter[2]	@n - 1	number 1
+chapters.xml	/doc/chapter[2]	@n -1	number 1
+chapters.xml	/doc/chapter[2]	@n div 0	number Infinity
+chapters.xml	/doc/chapter[2]	@n mod 2	number 0
+chapters.xml	/doc/chapter[2]	lang('pl')	boolean true
+chapters.xml	/doc/chapter[2]	lang('en')	boolean false
+chapters.xml	/doc/chapter[2]	lang('PL')	boolean true
+chapters.xml	/doc/chapter[2]	para/text()	node-set /doc[1]/chapter[2]/para[2]/text()[1]
+chapters.xml	/doc/chapter[2]	para[lang('pl')]	node-set /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[2]	//para[lang('en')]	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/para[3]
+chapters.xml	/doc/chapter[2]	//*[lang('pl')]	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[2]	count(//*[lang('en')])	number 15
+chapters.xml	/doc/chapter[2]	following-sibling::*[1]/p:x	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/doc/chapter[2]	preceding-sibling::*[1]/para[2]	node-set /doc[1]/chapter[1]/para[3]
+chapters.xml	/doc/chapter[2]	/doc/chapter[.//p:x]/@n	node-set /doc[1]/chapter[3]/@n
+chapters.xml	/doc/chapter[2]	../chapter[@n > current-n]	node-set
+chapters.xml	/doc/chapter[2]	id('d')	node-set
+chapters.xml	/doc/chapter[2]	key	node-set
+chapters.xml	/doc/chapter[2]	.//comment() | .//processing-instruction()	node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	/doc/chapter[2]	comment	node-set
+chapters.xml	/doc/chapter[2]	text	node-set
+chapters.xml	/doc/chapter[2]	node	node-set
+chapters.xml	/doc/chapter[2]	processing-instruction	node-set
+chapters.xml	/doc/chapter[2]	div	node-set
+chapters.xml	/doc/chapter[2]	mod	node-set
+chapters.xml	/doc/chapter[2]	and	node-set
+chapters.xml	/doc/chapter[2]	or	node-set
+chapters.xml	/doc/chapter[2]	div div div	number NaN
+chapters.xml	/doc/chapter[2]	mod mod mod	number NaN
+chapters.xml	/doc/chapter[2]	and and and	boolean false
+chapters.xml	/doc/chapter[2]	or or or	boolean false
+chapters.xml	/doc/chapter[2]	* * *	number NaN
+chapters.xml	/doc/chapter[2]	*[1] * 2	number NaN
+chapters.xml	/doc/chapter[2]	count(*) * count(*)	number 4
+chapters.xml	/doc/chapter[2]	. = 'Bb1'	boolean true
+chapters.xml	/doc/chapter[2]	. = 'B'	boolean false
+chapters.xml	/doc/chapter[2]	title = 'B'	boolean true
+chapters.xml	/doc/chapter[2]	title != 'B'	boolean false
+chapters.xml	/doc/chapter[2]	title = para	boolean false
+chapters.xml	/doc/chapter[2]	. = .	boolean true
+chapters.xml	/doc/chapter[2]	.. = .	boolean false
+chapters.xml	/doc/chapter[2]	not(. = .)	boolean false
+chapters.xml	/doc/chapter[2]	. != .	boolean false
+chapters.xml	/doc/chapter[3]/para[2]	.	node-set /doc[1]/chapter[3]/para[3]
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*	node-set /doc[1]/chapter[3]/p:x[1] /doc[1]/chapter[3]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*[last()]	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/doc/chapter[3]/para[2]	following-sibling::*	node-set /doc[1]/chapter[3]/para[4]
+chapters.xml	/doc/chapter[3]/para[2]	preceding::*[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[2]	node-set /doc[1]/chapter[2]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[last()]	node-set /doc[1]/chapter[1]/para[2]
+chapters.xml	/doc/chapter[3]/para[2]	following::*[1]	node-set /doc[1]/chapter[3]/para[4]
+chapters.xml	/doc/chapter[3]/para[2]	following::para	node-set /doc[1]/chapter[3]/para[4] /doc[1]/appendix[4]/para[3]
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[1]/@n	node-set /doc[1]/chapter[3]/@n
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[last()]/@id	node-set /doc[1]/@id
+chapters.xml	/doc/chapter[3]/para[2]	ancestor-or-self::*[1]	node-set /doc[1]/chapter[3]/para[3]
+chapters.xml	/doc/chapter[3]/para[2]	ancestor-or-self::*[2]	node-set /doc[1]/chapter[3]
+chapters.xml	/doc/chapter[3]/para[2]	../para[position() = 2]	node-set /doc[1]/chapter[3]/para[3]
+chapters.xml	/doc/chapter[3]/para[2]	../para[. = current]	node-set
+chapters.xml	/doc/chapter[3]/para[2]	count(../para[. > 'c1'])	number 0
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[1]	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[last()]	node-set /doc[1]/chapter[3]/para[4]
+chapters.xml	/doc/chapter[3]/para[2]	(ancestor::* | preceding::*)[1]	node-set /doc[1]
+chapters.xml	/doc/chapter[3]/para[2]	(ancestor::*)[1]	node-set /doc[1]
+chapters.xml	/doc/chapter[3]/para[2]	(preceding::*)[1]	node-set /doc[1]/chapter[1]
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::*)[1]	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	/doc/chapter[3]/para[2]	(following::*)[last()]	node-set /doc[1]/appendix[4]/para[3]
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[1]	node-set /doc[1]/chapter[3]
+chapters.xml	/doc/chapter[3]/para[2]	string(preceding::text()[1])	string "c1"
+chapters.xml	/doc/chapter[3]/para[2]	string(following::text()[1])	string "c3"
+chapters.xml	//p:x/@p:a	.	node-set /doc[1]/chapter[3]/p:x[1]/@p:a
+chapters.xml	//p:x/@p:a	..	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	//p:x/@p:a	name()	string "p:a"
+chapters.xml	//p:x/@p:a	local-name()	string "a"
+chapters.xml	//p:x/@p:a	namespace-uri()	string "urn:p"
+chapters.xml	//p:x/@p:a	string()	string "7"
+chapters.xml	//p:x/@p:a	. + 1	number 8
+chapters.xml	//p:x/@p:a	../@*	node-set /doc[1]/chapter[3]/p:x[1]/@p:a /doc[1]/chapter[3]/p:x[1]/@a
+chapters.xml	//p:x/@p:a	../@a | .	node-set /doc[1]/chapter[3]/p:x[1]/@p:a /doc[1]/chapter[3]/p:x[1]/@a
+chapters.xml	//p:x/@p:a	count(../@* | .)	number 2
+chapters.xml	//p:x/@p:a	following::node()[1]	node-set /doc[1]/chapter[3]/para[2]
+chapters.xml	//p:x/@p:a	preceding::node()[1]	node-set /doc[1]/text()[3]
+chapters.xml	//p:x/@p:a	ancestor::*	node-set /doc[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/p:x[1]
+chapters.xml	//p:x/@p:a	position()	number 1
+chapters.xml	//p:x/@p:a	last()	number 1
+chapters.xml	//p:x/@p:a	self::node()	node-set /doc[1]/chapter[3]/p:x[1]/@p:a
+chapters.xml	//p:x/@p:a	self::p:a	node-set
+chapters.xml	//p:x/@p:a	self::*	node-set
+chapters.xml	//p:x/@p:a	self::text()	node-set
+chapters.xml	//p:x/@p:a	parent::p:x	node-set /doc[1]/chapter[3]/p:x[1]
+chapters.xml	//p:x/@p:a	parent::x	node-set
+chapters.xml	//p:x/@p:a	namespace::*	node-set
+chapters.xml	//p:x/@p:a	child::node()	node-set
+chapters.xml	//p:x/@p:a	descendant-or-self::node()	node-set /doc[1]/chapter[3]/p:x[1]/@p:a
+chapters.xml	/doc/namespace::p	.	node-set /doc[1]/namespace::p
+chapters.xml	/doc/namespace::p	..	node-set /doc[1]
+chapters.xml	/doc/namespace::p	name()	string "p"
+chapters.xml	/doc/namespace::p	local-name()	string "p"
+chapters.xml	/doc/namespace::p	namespace-uri()	string ""
+chapters.xml	/doc/namespace::p	string()	string "urn:p"
+chapters.xml	/doc/namespace::p	self::node()	node-set /doc[1]/namespace::p
+chapters.xml	/doc/namespace::p	self::*	node-set
+chapters.xml	/doc/namespace::p	self::p	node-set
+chapters.xml	/doc/namespace::p	parent::*	node-set /doc[1]
+chapters.xml	/doc/namespace::p	parent::doc	node-set /doc[1]
+chapters.xml	/doc/namespace::p	ancestor::node()	node-set / /doc[1]
+chapters.xml	/doc/namespace::p	ancestor-or-self::node()	node-set / /doc[1]/namespace::p /doc[1]
+chapters.xml	/doc/namespace::p	count(../namespace::*)	number 2
+chapters.xml	/doc/namespace::p	count(. | ../namespace::p)	number 1
+chapters.xml	/doc/namespace::p	count(. | ../chapter[1]/namespace::p)	number 2
+chapters.xml	/doc/namespace::p	following::*[1]	node-set
+chapters.xml	/doc/namespace::p	child::node()	node-set
+chapters.xml	/doc/namespace::p	attribute::*	node-set
+chapters.xml	/doc/namespace::p	namespace::*	node-set
+chapters.xml	/doc/namespace::p	descendant-or-self::node()	node-set /doc[1]/namespace::p
+chapters.xml	//comment()[.='c']	.	node-set /doc[1]/chapter[2]/comment()[1]
+chapters.xml	//comment()[.='c']	..	node-set /doc[1]/chapter[2]
+chapters.xml	//comment()[.='c']	string()	string "c"
+chapters.xml	//comment()[.='c']	name()	string ""
+chapters.xml	//comment()[.='c']	self::comment()	node-set /doc[1]/chapter[2]/comment()[1]
+chapters.xml	//comment()[.='c']	self::node()	node-set /doc[1]/chapter[2]/comment()[1]
+chapters.xml	//comment()[.='c']	self::*	node-set
+chapters.xml	//comment()[.='c']	following-sibling::node()	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//comment()[.='c']	preceding-sibling::node()	node-set /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/para[2]
+chapters.xml	//comment()[.='c']	following::node()[1]	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//comment()[.='c']	preceding::node()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1]
+chapters.xml	//comment()[.='c']	ancestor::*	node-set /doc[1] /doc[1]/chapter[2]
+chapters.xml	//comment()[.='c']	count(../node())	number 4
+chapters.xml	//processing-instruction('pi')	.	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//processing-instruction('pi')	name()	string "pi"
+chapters.xml	//processing-instruction('pi')	local-name()	string "pi"
+chapters.xml	//processing-instruction('pi')	string()	string "data"
+chapters.xml	//processing-instruction('pi')	self::processing-instruction()	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//processing-instruction('pi')	self::processing-instruction('pi')	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//processing-instruction('pi')	self::processing-instruction('x')	node-set
+chapters.xml	//processing-instruction('pi')	self::pi	node-set
+chapters.xml	//processing-instruction('pi')	self::node()	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+chapters.xml	//processing-instruction('pi')	preceding-sibling::node()[1]	node-set /doc[1]/chapter[2]/comment()[1]
+chapters.xml	//processing-instruction('pi')	ancestor-or-self::node()	node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/processing-instruction()[1]
+mixed.xml	/	string(/m)	string "  lead bold mid <cd> tail & Aitdeep  \n"
+mixed.xml	/	string(/m/b)	string "bold"
+mixed.xml	/	string(/m/i)	string "itdeep"
+mixed.xml	/	string(/m/s)	string " "
+mixed.xml	/	string(/m/e)	string ""
+mixed.xml	/	count(/m/text())	number 4
+mixed.xml	/	count(/m/node())	number 10
+mixed.xml	/	count(//text())	number 8
+mixed.xml	/	/m/text()	node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4]
+mixed.xml	/	/m/text()[1]	node-set /m[1]/text()[1]
+mixed.xml	/	/m/text()[2]	node-set /m[1]/text()[2]
+mixed.xml	/	/m/text()[3]	node-set /m[1]/text()[3]
+mixed.xml	/	/m/text()[last()]	node-set /m[1]/text()[4]
+mixed.xml	/	string(/m/text()[1])	string "  lead "
+mixed.xml	/	string(/m/text()[2])	string " mid <cd> tail & A"
+mixed.xml	/	string(/m/text()[3])	string " "
+mixed.xml	/	string-length(/m/text()[2])	number 18
+mixed.xml	/	normalize-space(/m)	string "lead bold mid <cd> tail & Aitdeep"
+mixed.xml	/	normalize-space(/m/text()[2])	string "mid <cd> tail & A"
+mixed.xml	/	normalize-space(/m/s)	string ""
+mixed.xml	/	//b	node-set /m[1]/b[1] /m[1]/i[2]/b[1]
+mixed.xml	/	//b[1]	node-set /m[1]/b[1] /m[1]/i[2]/b[1]
+mixed.xml	/	(//b)[2]	node-set /m[1]/i[2]/b[1]
+mixed.xml	/	//i/b	node-set /m[1]/i[2]/b[1]
+mixed.xml	/	/m/i/node()	node-set /m[1]/i[2]/text()[1] /m[1]/i[2]/b[1]
+mixed.xml	/	/m/e	node-set /m[1]/e[3] /m[1]/e[4]
+mixed.xml	/	/m/e[1] = /m/e[2]	boolean true
+mixed.xml	/	/m/e = ''	boolean true
+mixed.xml	/	/m/e != ''	boolean false
+mixed.xml	/	string(/m/e[1]) = string(/m/e[2])	boolean true
+mixed.xml	/	/m/s = ' '	boolean true
+mixed.xml	/	/m/s/text()	node-set /m[1]/s[5]/text()[1]
+mixed.xml	/	//text()[not(normalize-space())]	node-set /m[1]/text()[3] /m[1]/s[5]/text()[1] /m[1]/text()[4]
+mixed.xml	/	count(//text()[not(normalize-space())])	number 3
+mixed.xml	/	/m/n	node-set
+mixed.xml	/	/m/d:n	node-set /m[1]/n[6]
+mixed.xml	/	/m/d:n/o	node-set /m[1]/n[6]/o[1]
+mixed.xml	/	/m/d:n/d:o	node-set
+mixed.xml	/	/m/d:n/p:r	node-set /m[1]/n[6]/p:r[2]
+mixed.xml	/	/m/d:n/*	node-set /m[1]/n[6]/o[1] /m[1]/n[6]/p:r[2]
+mixed.xml	/	/m/*	node-set /m[1]/b[1] /m[1]/i[2] /m[1]/e[3] /m[1]/e[4] /m[1]/s[5] /m[1]/n[6]
+mixed.xml	/	/m/d:n/@a	node-set /m[1]/n[6]/@a
+mixed.xml	/	/m/d:n/o/@b	node-set /m[1]/n[6]/o[1]/@b
+mixed.xml	/	/m/d:n/p:r/@p:b	node-set /m[1]/n[6]/p:r[2]/@p:b
+mixed.xml	/	/m/d:n/p:r/@b	node-set /m[1]/n[6]/p:r[2]/@b
+mixed.xml	/	/m/d:n/p:r/@*	node-set /m[1]/n[6]/p:r[2]/@p:b /m[1]/n[6]/p:r[2]/@b
+mixed.xml	/	namespace-uri(/m/*[last()])	string "urn:d"
+mixed.xml	/	namespace-uri(/m/*[last()]/*[1])	string ""
+mixed.xml	/	namespace-uri(/m/*[last()]/*[2])	string "urn:p"
+mixed.xml	/	namespace-uri(/m/*[last()]/@a)	string ""
+mixed.xml	/	name(/m/*[last()])	string "n"
+mixed.xml	/	name(/m/*[last()]/*[2])	string "p:r"
+mixed.xml	/	name(/m/*[last()]/*[2]/@*[1])	string "p:b"
+mixed.xml	/	name(/m/*[last()]/*[2]/@*[2])	string "b"
+mixed.xml	/	local-name(/m/*[last()]/*[2])	string "r"
+mixed.xml	/	/m/d:n/namespace::*	node-set /m[1]/n[6]/namespace::xml /m[1]/n[6]/namespace::
+mixed.xml	/	/m/d:n/o/namespace::*	node-set /m[1]/n[6]/o[1]/namespace::xml /m[1]/n[6]/o[1]/namespace::
+mixed.xml	/	/m/d:n/p:r/namespace::*	node-set /m[1]/n[6]/p:r[2]/namespace::xml /m[1]/n[6]/p:r[2]/namespace:: /m[1]/n[6]/p:r[2]/namespace::p
+mixed.xml	/	count(/m/d:n/namespace::*)	number 2
+mixed.xml	/	count(/m/d:n/o/namespace::*)	number 2
+mixed.xml	/	count(/m/d:n/p:r/namespace::*)	number 3
+mixed.xml	/	count(/m/namespace::*)	number 1
+mixed.xml	/	name(/m/d:n/namespace::*[. = 'urn:d'])	string ""
+mixed.xml	/	string(/m/d:n/namespace::*[name() = ''])	string "urn:d"
+mixed.xml	/	/m/d:n/p:r/namespace::p/..	node-set /m[1]/n[6]/p:r[2]
+mixed.xml	/	//*[namespace-uri() = 'urn:d']	node-set /m[1]/n[6]
+mixed.xml	/	//*[namespace-uri() = '']	node-set /m[1] /m[1]/b[1] /m[1]/i[2] /m[1]/i[2]/b[1] /m[1]/e[3] /m[1]/e[4] /m[1]/s[5] /m[1]/n[6]/o[1]
+mixed.xml	/	//@*[namespace-uri() != '']	node-set /m[1]/n[6]/p:r[2]/@p:b
+mixed.xml	/	//*[name() = 'p:r']	node-set /m[1]/n[6]/p:r[2]
+mixed.xml	/	//*[local-name() = 'r']	node-set /m[1]/n[6]/p:r[2]
+mixed.xml	/	contains(/m, 'tail & A')	boolean true
+mixed.xml	/	contains(/m, '<cd>')	boolean true
+mixed.xml	/	substring-before(/m, '<')	string "  lead bold mid "
+mixed.xml	/	substring-after(/m, '>')	string " tail & Aitdeep  \n"
+mixed.xml	/	starts-with(/m, '  lead')	boolean true
+mixed.xml	/	translate(/m/b, 'bold', 'BOLD')	string "BOLD"
+mixed.xml	/	concat(/m/b, '-', /m/i/b)	string "bold-deep"
+mixed.xml	/	string-length(/m)	number 38
+mixed.xml	/	string-length(/m/b)	number 4
+mixed.xml	/	/m/b = 'bold'	boolean true
+mixed.xml	/	/m/b/text() = 'bold'	boolean true
+mixed.xml	/	/m/i = 'itdeep'	boolean true
+mixed.xml	/	//b = 'deep'	boolean true
+mixed.xml	/	//b != 'deep'	boolean true
+mixed.xml	/	/m/i/text() = 'it'	boolean true
+numbers.xml	/	sum(/nums/v[1] | /nums/v[2])	number 3.5
+numbers.xml	/	sum(/nums/v[position() < 4])	number 0.5
+numbers.xml	/	sum(/nums/v[position() < 5])	number 4.5
+numbers.xml	/	sum(/nums/v)	number NaN
+numbers.xml	/	sum(/nums/w/@a)	number 5
+numbers.xml	/	sum(/nums/w/@*)	number 18
+numbers.xml	/	number(/nums/v[1])	number 1
+numbers.xml	/	number(/nums/v[2])	number 2.5
+numbers.xml	/	number(/nums/v[3])	number -3
+numbers.xml	/	number(/nums/v[4])	number 4
+numbers.xml	/	number(/nums/v[5])	number 1000
+numbers.xml	/	number(/nums/v[6])	number NaN
+numbers.xml	/	number(/nums/v[7])	number NaN
+numbers.xml	/	number(/nums/v[8])	number NaN
+numbers.xml	/	number(/nums/v[9])	number 0.5
+numbers.xml	/	number(/nums/v[10])	number 5
+numbers.xml	/	number(/nums/v[11])	number 0
+numbers.xml	/	number(/nums/v[12])	number 0
+numbers.xml	/	number(/nums/v[15])	number NaN
+numbers.xml	/	number(/nums/v[16])	number NaN
+numbers.xml	/	number(/nums/big)	number 1.23456789012346e+29
+numbers.xml	/	number(/nums/small)	number 1e-09
+numbers.xml	/	string(number(/nums/big))	string "1.23456789012346e+29"
+numbers.xml	/	string(number(/nums/small))	string "1e-09"
+numbers.xml	/	/nums/big + 1	number 1.23456789012346e+29
+numbers.xml	/	/nums/small * 2	number 2e-09
+numbers.xml	/	/nums/v[11] = 0	boolean true
+numbers.xml	/	/nums/v[11] = /nums/v[12]	boolean false
+numbers.xml	/	1 div /nums/v[11]	number -Infinity
+numbers.xml	/	1 div /nums/v[12]	number Infinity
+numbers.xml	/	1 div number(/nums/v[11])	number -Infinity
+numbers.xml	/	string(1 div number(/nums/v[11]))	string "-Infinity"
+numbers.xml	/	/nums/v = 1	boolean true
+numbers.xml	/	/nums/v = 1000	boolean true
+numbers.xml	/	/nums/v = 4	boolean true
+numbers.xml	/	/nums/v = ' 4 '	boolean true
+numbers.xml	/	/nums/v = '4'	boolean false
+numbers.xml	/	/nums/v > 999	boolean true
+numbers.xml	/	/nums/v < -2	boolean true
+numbers.xml	/	/nums/v >= 10	boolean true
+numbers.xml	/	/nums/v <= -3	boolean true
+numbers.xml	/	/nums/v[. > 2]	node-set /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14]
+numbers.xml	/	/nums/v[. < 2]	node-set /nums[1]/v[1] /nums[1]/v[3] /nums[1]/v[9] /nums[1]/v[11] /nums[1]/v[12]
+numbers.xml	/	/nums/v[. >= 9]	node-set /nums[1]/v[5] /nums[1]/v[13] /nums[1]/v[14]
+numbers.xml	/	/nums/v[. = 0]	node-set /nums[1]/v[11] /nums[1]/v[12]
+numbers.xml	/	/nums/v[number(.) = number(.)]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14]
+numbers.xml	/	/nums/v[number(.) != number(.)]	node-set /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[not(number(.) = number(.))]	node-set /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	count(/nums/v[. = .])	number 16
+numbers.xml	/	/nums/v[13] > /nums/v[14]	boolean true
+numbers.xml	/	/nums/v[13] < /nums/v[14]	boolean false
+numbers.xml	/	string(/nums/v[13]) > string(/nums/v[14])	boolean true
+numbers.xml	/	/nums/v[13] = 10	boolean true
+numbers.xml	/	/nums/w[@a < @b]	node-set /nums[1]/w[17]
+numbers.xml	/	/nums/w[@a = @b]	node-set /nums[1]/w[18]
+numbers.xml	/	/nums/w[@a > @b]	node-set
+numbers.xml	/	/nums/w[@a <= @b]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w/@a < /nums/w/@b	boolean true
+numbers.xml	/	/nums/w/@a > /nums/w/@b	boolean false
+numbers.xml	/	/nums/w/@a = /nums/w/@b	boolean true
+numbers.xml	/	/nums/w[1]/@a + /nums/w[1]/@b	number 12
+numbers.xml	/	/nums/w/@a + /nums/w/@b	number 12
+numbers.xml	/	/nums/v[2] + /nums/v[3]	number -0.5
+numbers.xml	/	/nums/v[2] * /nums/v[3]	number -7.5
+numbers.xml	/	/nums/v[2] div /nums/v[3]	number -0.833333333333333
+numbers.xml	/	/nums/v[2] mod /nums/v[3]	number 2.5
+numbers.xml	/	/nums/v[3] mod /nums/v[2]	number -0.5
+numbers.xml	/	-/nums/v[3]	number 3
+numbers.xml	/	- /nums/v[2]	number -2.5
+numbers.xml	/	/nums/v[6] + 1	number NaN
+numbers.xml	/	/nums/v[7] + 1	number NaN
+numbers.xml	/	/nums/v[4] + 1	number 5
+numbers.xml	/	floor(/nums/v[2])	number 2
+numbers.xml	/	ceiling(/nums/v[2])	number 3
+numbers.xml	/	round(/nums/v[2])	number 3
+numbers.xml	/	round(/nums/v[3])	number -3
+numbers.xml	/	floor(/nums/v[6])	number NaN
+numbers.xml	/	round(/nums/v[9])	number 1
+numbers.xml	/	round(/nums/v[11])	number 0
+numbers.xml	/	1 div round(/nums/v[11])	number -Infinity
+numbers.xml	/	/nums/v[/nums/w[1]/@a]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[number(/nums/w[1]/@a)]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[/nums/w/@a]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[position() = /nums/w/@a]	node-set /nums[1]/v[2] /nums[1]/v[3]
+numbers.xml	/	/nums/v[last() - 1]	node-set /nums[1]/v[15]
+numbers.xml	/	/nums/v[last() div 2]	node-set /nums[1]/v[8]
+numbers.xml	/	/nums/v[floor(last() div 2)]	node-set /nums[1]/v[8]
+numbers.xml	/	/nums/v[position() = last() or position() = 1]	node-set /nums[1]/v[1] /nums[1]/v[16]
+numbers.xml	/	/nums/v[position() > 2][position() < 3]	node-set /nums[1]/v[3] /nums[1]/v[4]
+numbers.xml	/	/nums/v[position() < 3][position() > 1]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[position() > 2 and position() < 5]	node-set /nums[1]/v[3] /nums[1]/v[4]
+numbers.xml	/	(/nums/v)[position() > 14]	node-set /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[. = 1 or . = 9][2]	node-set /nums[1]/v[14]
+numbers.xml	/	/nums/v[.= /nums/w/@a + 7]	node-set /nums[1]/v[14]
+ids.xml	/	id('a')	node-set /list[1]/item[1]
+ids.xml	/	id('b')	node-set /list[1]/item[2]
+ids.xml	/	id('c')	node-set /list[1]/item[3]
+ids.xml	/	id('x')	node-set
+ids.xml	/	id('zz')	node-set
+ids.xml	/	id('')	node-set
+ids.xml	/	id('a b')	node-set /list[1]/item[1] /list[1]/item[2]
+ids.xml	/	id('b a')	node-set /list[1]/item[1] /list[1]/item[2]
+ids.xml	/	id(' a   c ')	node-set /list[1]/item[3]
+ids.xml	/	id('a a a')	node-set /list[1]/item[1]
+ids.xml	/	id('a zz c')	node-set /list[1]/item[1] /list[1]/item[3]
+ids.xml	/	id(/list/refs)	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+ids.xml	/	id(/list/refs[1])	node-set /list[1]/item[1] /list[1]/item[3]
+ids.xml	/	id(/list/refs[2])	node-set /list[1]/item[2]
+ids.xml	/	id(/list/item/@ref)	node-set /list[1]/item[1]
+ids.xml	/	id(/list/item)	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+ids.xml	/	id(/list/item[1])	node-set /list[1]/item[2]
+ids.xml	/	id(1)	node-set
+ids.xml	/	id(true())	node-set
+ids.xml	/	id('a')/@id	node-set /list[1]/item[1]/@id
+ids.xml	/	id('b')/@ref	node-set /list[1]/item[2]/@ref
+ids.xml	/	id(id('b')/@ref)	node-set /list[1]/item[1]
+ids.xml	/	id('a') | id('c')	node-set /list[1]/item[1] /list[1]/item[3]
+ids.xml	/	id('c a')[1]	node-set /list[1]/item[3]
+ids.xml	/	id('c a')[last()]	node-set /list[1]/item[1]
+ids.xml	/	count(id('a b c'))	number 3
+ids.xml	/	id('b')/preceding-sibling::*	node-set /list[1]/item[1]
+ids.xml	/	id('a')/following-sibling::item	node-set /list[1]/item[2] /list[1]/item[3]
+ids.xml	/	string(id('c'))	string "a  c"
+ids.xml	/	id('A')	node-set
+ids.xml	/	id(/list/other/@id)	node-set
+ids.xml	/	//item[@id = 'b']	node-set /list[1]/item[2]
+ids.xml	/	//*[@id][last()]	node-set /list[1]/other[4]
+ids.xml	/	id(/none)	node-set
+ids.xml	/	id('a', 'b')	error
+ids.xml	/	id()	error
+numbers.xml	/	1	number 1
+numbers.xml	/	1.0	number 1
+numbers.xml	/	1.5	number 1.5
+numbers.xml	/	.5	number 0.5
+numbers.xml	/	5.	number 5
+numbers.xml	/	0.5	number 0.5
+numbers.xml	/	00.5	number 0.5
+numbers.xml	/	-1	number -1
+numbers.xml	/	--1	number 1
+numbers.xml	/	---1	number -1
+numbers.xml	/	- 1	number -1
+numbers.xml	/	-0	number 0
+numbers.xml	/	0	number 0
+numbers.xml	/	-0.0	number 0
+numbers.xml	/	1 + 1	number 2
+numbers.xml	/	1 - 1	number 0
+numbers.xml	/	1 -1	number 0
+numbers.xml	/	1- 1	number 0
+numbers.xml	/	1-1	number 0
+numbers.xml	/	2 * 3	number 6
+numbers.xml	/	6 div 4	number 1.5
+numbers.xml	/	6 div 3	number 2
+numbers.xml	/	7 mod 3	number 1
+numbers.xml	/	-7 mod 3	number -1
+numbers.xml	/	7 mod -3	number 1
+numbers.xml	/	-7 mod -3	number -1
+numbers.xml	/	7.5 mod 2	number 1.5
+numbers.xml	/	7 mod 2.5	number 2
+numbers.xml	/	5 mod 0	number NaN
+numbers.xml	/	0 mod 5	number 0
+numbers.xml	/	-0 mod 5	number 0
+numbers.xml	/	1 div 0	number Infinity
+numbers.xml	/	-1 div 0	number -Infinity
+numbers.xml	/	0 div 0	number NaN
+numbers.xml	/	1 div -0	number -Infinity
+numbers.xml	/	-1 div -0	number Infinity
+numbers.xml	/	1 div 3	number 0.333333333333333
+numbers.xml	/	2 div 3	number 0.666666666666667
+numbers.xml	/	10 div 3	number 3.333333333333333
+numbers.xml	/	1 div 7	number 0.142857142857143
+numbers.xml	/	100 div 7	number 14.2857142857143
+numbers.xml	/	1 div 1000	number 0.001
+numbers.xml	/	1 div 1000000	number 1e-06
+numbers.xml	/	1 div 10000000	number 1e-07
+numbers.xml	/	1 div 3000000	number 3.33333333333333e-07
+numbers.xml	/	123456789	number 123456789
+numbers.xml	/	1234567890123	number 1.234567890123e+12
+numbers.xml	/	12345678901234567890	number 1.23456789012346e+19
+numbers.xml	/	123456789012345678901234567890	number 1.23456789012346e+29
+numbers.xml	/	0.000001	number 1e-06
+numbers.xml	/	0.0000001	number 1e-07
+numbers.xml	/	0.00000001	number 1e-08
+numbers.xml	/	0.1 + 0.2	number 0.3
+numbers.xml	/	0.1 * 3	number 0.3
+numbers.xml	/	1.1 * 1.1	number 1.21
+numbers.xml	/	3.3 div 1.1	number 3
+numbers.xml	/	1 div 3 * 3	number 1
+numbers.xml	/	0.30000000000000004	number 0.3
+numbers.xml	/	100000000000000000000	number 1e+20
+numbers.xml	/	1000000000000000000000	number 1e+21
+numbers.xml	/	1000000000000000000000000	number 1e+24
+numbers.xml	/	123456.789	number 123456.789
+numbers.xml	/	1e3	number 1000
+numbers.xml	/	1E3	number 1000
+numbers.xml	/	1.e3	number 1000
+numbers.xml	/	0x10	error
+numbers.xml	/	1 + 2 * 3	number 7
+numbers.xml	/	(1 + 2) * 3	number 9
+numbers.xml	/	1 - 2 - 3	number -4
+numbers.xml	/	1 - (2 - 3)	number 2
+numbers.xml	/	8 div 2 div 2	number 2
+numbers.xml	/	8 div (2 div 2)	number 8
+numbers.xml	/	2 * 3 mod 4	number 2
+numbers.xml	/	2 * (3 mod 4)	number 6
+numbers.xml	/	-2 * 3	number -6
+numbers.xml	/	- 2 * - 3	number 6
+numbers.xml	/	1 + -1	number 0
+numbers.xml	/	1 --1	number 2
+numbers.xml	/	4 div 2 * 3	number 6
+numbers.xml	/	7 mod 4 mod 2	number 1
+numbers.xml	/	2 + 3 = 5	boolean true
+numbers.xml	/	1 = 1	boolean true
+numbers.xml	/	1 = 2	boolean false
+numbers.xml	/	1 != 1	boolean false
+numbers.xml	/	1 != 2	boolean true
+numbers.xml	/	1 < 2	boolean true
+numbers.xml	/	2 < 1	boolean false
+numbers.xml	/	1 <= 1	boolean true
+numbers.xml	/	1 >= 2	boolean false
+numbers.xml	/	2 > 1	boolean true
+numbers.xml	/	1 < 2 < 3	boolean true
+numbers.xml	/	3 > 2 > 1	boolean false
+numbers.xml	/	3 > 2 > 0	boolean true
+numbers.xml	/	1 = 1 = 1	boolean true
+numbers.xml	/	2 = 2 = 1	boolean true
+numbers.xml	/	1 < 2 = true()	boolean true
+numbers.xml	/	(1 < 2) = true()	boolean true
+numbers.xml	/	1 = true()	boolean true
+numbers.xml	/	0 = false()	boolean true
+numbers.xml	/	2 = true()	boolean true
+numbers.xml	/	'a' = 'a'	boolean true
+numbers.xml	/	'a' = 'b'	boolean false
+numbers.xml	/	'a' != 'a'	boolean false
+numbers.xml	/	'a' < 'b'	boolean false
+numbers.xml	/	'1' < '2'	boolean true
+numbers.xml	/	'2' > '10'	boolean false
+numbers.xml	/	'a' = true()	boolean true
+numbers.xml	/	'' = false()	boolean true
+numbers.xml	/	'' = true()	boolean false
+numbers.xml	/	'false' = false()	boolean false
+numbers.xml	/	'1' = 1	boolean true
+numbers.xml	/	'1.0' = 1	boolean true
+numbers.xml	/	' 1 ' = 1	boolean true
+numbers.xml	/	'1' = '1.0'	boolean false
+numbers.xml	/	'x' = 1	boolean false
+numbers.xml	/	'x' != 1	boolean true
+numbers.xml	/	'x' < 1	boolean false
+numbers.xml	/	'x' > 1	boolean false
+numbers.xml	/	'x' <= 'x'	boolean false
+numbers.xml	/	'x' >= 'x'	boolean false
+numbers.xml	/	0 div 0 = 0 div 0	boolean false
+numbers.xml	/	0 div 0 != 0 div 0	boolean true
+numbers.xml	/	0 div 0 < 1	boolean false
+numbers.xml	/	0 div 0 > 1	boolean false
+numbers.xml	/	1 div 0 = 1 div 0	boolean true
+numbers.xml	/	1 div 0 > 1000000	boolean true
+numbers.xml	/	-1 div 0 < -1000000	boolean true
+numbers.xml	/	1 div 0 = -1 div 0	boolean false
+numbers.xml	/	0 = -0	boolean true
+numbers.xml	/	true() = 1	boolean true
+numbers.xml	/	true() > false()	boolean true
+numbers.xml	/	true() < false()	boolean false
+numbers.xml	/	true() >= true()	boolean true
+numbers.xml	/	false() < 1	boolean true
+numbers.xml	/	true() and false()	boolean false
+numbers.xml	/	true() or false()	boolean true
+numbers.xml	/	false() or false()	boolean false
+numbers.xml	/	true() and true()	boolean true
+numbers.xml	/	1 and 0	boolean false
+numbers.xml	/	1 or 0	boolean true
+numbers.xml	/	'a' and ''	boolean false
+numbers.xml	/	'a' or ''	boolean true
+numbers.xml	/	0 or ''	boolean false
+numbers.xml	/	0 div 0 or 0	boolean false
+numbers.xml	/	1 or 1 div 0	boolean true
+numbers.xml	/	true() or unknown-element	boolean true
+numbers.xml	/	false() and unknown-element	boolean false
+numbers.xml	/	true() and false() or true()	boolean true
+numbers.xml	/	true() or false() and false()	boolean true
+numbers.xml	/	(true() or false()) and false()	boolean false
+numbers.xml	/	1 = 1 and 2 = 2	boolean true
+numbers.xml	/	1 = 2 or 2 = 2	boolean true
+numbers.xml	/	not(true())	boolean false
+numbers.xml	/	not(false())	boolean true
+numbers.xml	/	not(0)	boolean true
+numbers.xml	/	not('')	boolean true
+numbers.xml	/	not('0')	boolean false
+numbers.xml	/	not('false')	boolean false
+numbers.xml	/	not(0 div 0)	boolean true
+numbers.xml	/	not(1 div 0)	boolean false
+numbers.xml	/	not(-0)	boolean true
+numbers.xml	/	boolean(0)	boolean false
+numbers.xml	/	boolean(1)	boolean true
+numbers.xml	/	boolean(-1)	boolean true
+numbers.xml	/	boolean(0.0001)	boolean true
+numbers.xml	/	boolean(0 div 0)	boolean false
+numbers.xml	/	boolean(1 div 0)	boolean true
+numbers.xml	/	boolean('')	boolean false
+numbers.xml	/	boolean(' ')	boolean true
+numbers.xml	/	boolean('0')	boolean true
+numbers.xml	/	boolean('false')	boolean true
+numbers.xml	/	boolean(true())	boolean true
+numbers.xml	/	boolean(false())	boolean false
+numbers.xml	/	true()	boolean true
+numbers.xml	/	false()	boolean false
+numbers.xml	/	number('1')	number 1
+numbers.xml	/	number(' 1 ')	number 1
+numbers.xml	/	number('1.5')	number 1.5
+numbers.xml	/	number('-1.5')	number -1.5
+numbers.xml	/	number('- 1.5')	number NaN
+numbers.xml	/	number('+1')	number NaN
+numbers.xml	/	number('1e3')	number 1000
+numbers.xml	/	number('1E3')	number 1000
+numbers.xml	/	number('.5')	number 0.5
+numbers.xml	/	number('5.')	number 5
+numbers.xml	/	number('.')	number NaN
+numbers.xml	/	number('-.5')	number -0.5
+numbers.xml	/	number('-')	number 0
+numbers.xml	/	number('')	number NaN
+numbers.xml	/	number(' ')	number NaN
+numbers.xml	/	number('abc')	number NaN
+numbers.xml	/	number('1abc')	number NaN
+numbers.xml	/	number('1 2')	number NaN
+numbers.xml	/	number('0x10')	number NaN
+numbers.xml	/	number('Infinity')	number NaN
+numbers.xml	/	number('-Infinity')	number NaN
+numbers.xml	/	number('NaN')	number NaN
+numbers.xml	/	number('00012')	number 12
+numbers.xml	/	number('12.00')	number 12
+numbers.xml	/	number('1,5')	number NaN
+numbers.xml	/	number('１')	number NaN
+numbers.xml	/	number(true())	number 1
+numbers.xml	/	number(false())	number 0
+numbers.xml	/	number(1)	number 1
+numbers.xml	/	number('-0')	number 0
+numbers.xml	/	1 div number('-0')	number -Infinity
+numbers.xml	/	string(1)	string "1"
+numbers.xml	/	string(1.0)	string "1"
+numbers.xml	/	string(1.5)	string "1.5"
+numbers.xml	/	string(-1.5)	string "-1.5"
+numbers.xml	/	string(0)	string "0"
+numbers.xml	/	string(-0)	string "0"
+numbers.xml	/	string(0.5)	string "0.5"
+numbers.xml	/	string(-0.5)	string "-0.5"
+numbers.xml	/	string(100)	string "100"
+numbers.xml	/	string(1 div 0)	string "Infinity"
+numbers.xml	/	string(-1 div 0)	string "-Infinity"
+numbers.xml	/	string(0 div 0)	string "NaN"
+numbers.xml	/	string(1 div 3)	string "0.333333333333333"
+numbers.xml	/	string(2 div 3)	string "0.666666666666667"
+numbers.xml	/	string(1 div 7)	string "0.142857142857143"
+numbers.xml	/	string(123456789012)	string "1.23456789012e+11"
+numbers.xml	/	string(1234567890123456)	string "1.23456789012346e+15"
+numbers.xml	/	string(12345678901234567890)	string "1.23456789012346e+19"
+numbers.xml	/	string(123456789012345678901234567890)	string "1.23456789012346e+29"
+numbers.xml	/	string(0.1)	string "0.1"
+numbers.xml	/	string(0.01)	string "0.01"
+numbers.xml	/	string(0.001)	string "0.001"
+numbers.xml	/	string(0.0001)	string "0.0001"
+numbers.xml	/	string(0.00001)	string "0.00001"
+numbers.xml	/	string(0.000001)	string "1e-06"
+numbers.xml	/	string(0.0000001)	string "1e-07"
+numbers.xml	/	string(0.00000000001)	string "1e-11"
+numbers.xml	/	string(0.1 + 0.2)	string "0.3"
+numbers.xml	/	string(1.1 * 1.1)	string "1.21"
+numbers.xml	/	string(1e3)	string "1000"
+numbers.xml	/	string(1000000)	string "1000000"
+numbers.xml	/	string(10000000)	string "10000000"
+numbers.xml	/	string(100000000000000000000)	string "1e+20"
+numbers.xml	/	string(1000000000000000000000)	string "1e+21"
+numbers.xml	/	string(1 div 1000000000)	string "1e-09"
+numbers.xml	/	string(999999999999999)	string "9.99999999999999e+14"
+numbers.xml	/	string(9999999999999999)	string "1e+16"
+numbers.xml	/	string(0.3)	string "0.3"
+numbers.xml	/	string(2.5)	string "2.5"
+numbers.xml	/	string(1.25)	string "1.25"
+numbers.xml	/	string(3.14159265358979)	string "3.14159265358979"
+numbers.xml	/	string(3.141592653589793)	string "3.141592653589793"
+numbers.xml	/	string(true())	string "true"
+numbers.xml	/	string(false())	string "false"
+numbers.xml	/	string('x')	string "x"
+numbers.xml	/	string('')	string ""
+numbers.xml	/	string(1 = 1)	string "true"
+numbers.xml	/	floor(1.5)	number 1
+numbers.xml	/	floor(-1.5)	number -2
+numbers.xml	/	floor(1)	number 1
+numbers.xml	/	floor(-0.5)	number -1
+numbers.xml	/	floor(0.5)	number 0
+numbers.xml	/	floor(0 div 0)	number NaN
+numbers.xml	/	floor(1 div 0)	number Infinity
+numbers.xml	/	floor(-1 div 0)	number -Infinity
+numbers.xml	/	floor('1.9')	number 1
+numbers.xml	/	floor('x')	number NaN
+numbers.xml	/	ceiling(1.5)	number 2
+numbers.xml	/	ceiling(-1.5)	number -1
+numbers.xml	/	ceiling(1)	number 1
+numbers.xml	/	ceiling(-0.5)	number 0
+numbers.xml	/	1 div ceiling(-0.5)	number -Infinity
+numbers.xml	/	ceiling(0.5)	number 1
+numbers.xml	/	ceiling(0 div 0)	number NaN
+numbers.xml	/	ceiling(1 div 0)	number Infinity
+numbers.xml	/	round(1.5)	number 2
+numbers.xml	/	round(2.5)	number 3
+numbers.xml	/	round(-1.5)	number -1
+numbers.xml	/	round(-2.5)	number -2
+numbers.xml	/	round(1.4)	number 1
+numbers.xml	/	round(1.6)	number 2
+numbers.xml	/	round(-1.4)	number -1
+numbers.xml	/	round(-1.6)	number -2
+numbers.xml	/	round(0.5)	number 1
+numbers.xml	/	round(-0.5)	number 0
+numbers.xml	/	1 div round(-0.5)	number -Infinity
+numbers.xml	/	round(-0.4)	number 0
+numbers.xml	/	1 div round(-0.4)	number -Infinity
+numbers.xml	/	round(-0.6)	number -1
+numbers.xml	/	round(0.4)	number 0
+numbers.xml	/	1 div round(0.4)	number Infinity
+numbers.xml	/	round(0)	number 0
+numbers.xml	/	round(-0)	number 0
+numbers.xml	/	1 div round(-0)	number -Infinity
+numbers.xml	/	round(0 div 0)	number NaN
+numbers.xml	/	round(1 div 0)	number Infinity
+numbers.xml	/	round(-1 div 0)	number -Infinity
+numbers.xml	/	round(0.49999999999999994)	number 0
+numbers.xml	/	round(4503599627370497)	number 4.5035996273705e+15
+numbers.xml	/	round(-4503599627370497)	number -4.5035996273705e+15
+numbers.xml	/	round(1234567.5)	number 1234568
+numbers.xml	/	round('2.5')	number 3
+numbers.xml	/	round('x')	number NaN
+numbers.xml	/	round(true())	number 1
+numbers.xml	/	concat('a', 'b')	string "ab"
+numbers.xml	/	concat('a', 'b', 'c')	string "abc"
+numbers.xml	/	concat('a', 1, true())	string "a1true"
+numbers.xml	/	concat('', '')	string ""
+numbers.xml	/	concat(1 div 0, 0 div 0)	string "InfinityNaN"
+numbers.xml	/	concat('a')	error
+numbers.xml	/	concat()	error
+numbers.xml	/	starts-with('abc', 'ab')	boolean true
+numbers.xml	/	starts-with('abc', 'bc')	boolean false
+numbers.xml	/	starts-with('abc', '')	boolean true
+numbers.xml	/	starts-with('', '')	boolean true
+numbers.xml	/	starts-with('', 'a')	boolean false
+numbers.xml	/	starts-with(123, 12)	boolean true
+numbers.xml	/	contains('abc', 'b')	boolean true
+numbers.xml	/	contains('abc', 'd')	boolean false
+numbers.xml	/	contains('abc', '')	boolean true
+numbers.xml	/	contains('', '')	boolean true
+numbers.xml	/	contains('', 'a')	boolean false
+numbers.xml	/	contains('abc', 'abc')	boolean true
+numbers.xml	/	contains('abc', 'abcd')	boolean false
+numbers.xml	/	contains(123, 2)	boolean true
+numbers.xml	/	substring-before('1999/04/01', '/')	string "1999"
+numbers.xml	/	substring-before('abc', 'c')	string "ab"
+numbers.xml	/	substring-before('abc', 'a')	string ""
+numbers.xml	/	substring-before('abc', 'd')	string ""
+numbers.xml	/	substring-before('abc', '')	string ""
+numbers.xml	/	substring-before('', 'a')	string ""
+numbers.xml	/	substring-before('aXbXc', 'X')	string "a"
+numbers.xml	/	substring-after('1999/04/01', '/')	string "04/01"
+numbers.xml	/	substring-after('1999/04/01', '19')	string "99/04/01"
+numbers.xml	/	substring-after('abc', 'a')	string "bc"
+numbers.xml	/	substring-after('abc', 'c')	string ""
+numbers.xml	/	substring-after('abc', 'd')	string ""
+numbers.xml	/	substring-after('abc', '')	string "abc"
+numbers.xml	/	substring-after('', 'a')	string ""
+numbers.xml	/	substring-after('aXbXc', 'X')	string "bXc"
+numbers.xml	/	substring('12345', 2, 3)	string "234"
+numbers.xml	/	substring('12345', 2)	string "2345"
+numbers.xml	/	substring('12345', 1.5, 2.6)	string "234"
+numbers.xml	/	substring('12345', 0, 3)	string "12"
+numbers.xml	/	substring('12345', 0 div 0, 3)	string ""
+numbers.xml	/	substring('12345', 1, 0 div 0)	string ""
+numbers.xml	/	substring('12345', -42, 1 div 0)	string "12345"
+numbers.xml	/	substring('12345', -1 div 0, 1 div 0)	string ""
+numbers.xml	/	substring('12345', 1 div 0)	string ""
+numbers.xml	/	substring('12345', -1 div 0)	string "12345"
+numbers.xml	/	substring('12345', 0)	string "12345"
+numbers.xml	/	substring('12345', 1)	string "12345"
+numbers.xml	/	substring('12345', 5)	string "5"
+numbers.xml	/	substring('12345', 6)	string ""
+numbers.xml	/	substring('12345', 5, 1)	string "5"
+numbers.xml	/	substring('12345', 5, 0)	string ""
+numbers.xml	/	substring('12345', 5, -1)	string ""
+numbers.xml	/	substring('12345', 1, 5)	string "12345"
+numbers.xml	/	substring('12345', 1, 6)	string "12345"
+numbers.xml	/	substring('12345', -1)	string "12345"
+numbers.xml	/	substring('12345', -1, 3)	string "1"
+numbers.xml	/	substring('12345', -1, 2)	string ""
+numbers.xml	/	substring('12345', 2.5)	string "345"
+numbers.xml	/	substring('12345', 2.4)	string "2345"
+numbers.xml	/	substring('12345', 2.5, 1)	string "3"
+numbers.xml	/	substring('12345', 1.5)	string "2345"
+numbers.xml	/	substring('12345', 0.5)	string "12345"
+numbers.xml	/	substring('12345', 0.5, 1)	string "1"
+numbers.xml	/	substring('12345', 0.4, 1)	string ""
+numbers.xml	/	substring('12345', 2, 1.5)	string "23"
+numbers.xml	/	substring('12345', 2, 1.4)	string "2"
+numbers.xml	/	substring('12345', 2, 0.5)	string "2"
+numbers.xml	/	substring('12345', 2, 0.4)	string ""
+numbers.xml	/	substring('12345', '2', '3')	string "234"
+numbers.xml	/	substring('', 1)	string ""
+numbers.xml	/	substring('', 1, 1)	string ""
+numbers.xml	/	substring('żółw', 2, 2)	string "ół"
+numbers.xml	/	substring('żółw', 4)	string "w"
+numbers.xml	/	substring('a😀b', 2, 1)	string "😀"
+numbers.xml	/	substring('a😀b', 3)	string "b"
+numbers.xml	/	string-length('')	number 0
+numbers.xml	/	string-length('abc')	number 3
+numbers.xml	/	string-length('żółw')	number 4
+numbers.xml	/	string-length('a😀b')	number 3
+numbers.xml	/	string-length(12345)	number 5
+numbers.xml	/	string-length(true())	number 4
+numbers.xml	/	string-length(1 div 0)	number 8
+numbers.xml	/	normalize-space('  a  b  ')	string "a b"
+numbers.xml	/	normalize-space('a')	string "a"
+numbers.xml	/	normalize-space('')	string ""
+numbers.xml	/	normalize-space('   ')	string ""
+numbers.xml	/	normalize-space('a b')	string "a b"
+numbers.xml	/	normalize-space(' a b ')	string "a b"
+numbers.xml	/	normalize-space(12)	string "12"
+numbers.xml	/	translate('bar', 'abc', 'ABC')	string "BAr"
+numbers.xml	/	translate('--aaa--', 'abc-', 'ABC')	string "AAA"
+numbers.xml	/	translate('abc', '', 'x')	string "abc"
+numbers.xml	/	translate('abc', 'abc', '')	string ""
+numbers.xml	/	translate('abc', 'aa', 'xy')	string "xbc"
+numbers.xml	/	translate('abc', 'ab', 'xyz')	string "xyc"
+numbers.xml	/	translate('abc', 'cba', 'abc')	string "cba"
+numbers.xml	/	translate('', 'a', 'b')	string ""
+numbers.xml	/	translate('żółw', 'żół', 'zol')	string "zolw"
+numbers.xml	/	translate('abc', 'b', 'ż')	string "ażc"
+numbers.xml	/	translate('a😀b', '😀', '!')	string "a!b"
+numbers.xml	/	translate(123, 2, 5)	string "153"
+numbers.xml	/	translate('aaa', 'a', 'aa')	string "aaa"
+numbers.xml	/	1+1	number 2
+numbers.xml	/	1 +1	number 2
+numbers.xml	/	1+ 1	number 2
+numbers.xml	/	2*3	number 6
+numbers.xml	/	2 *3	number 6
+numbers.xml	/	4div2	number 2
+numbers.xml	/	4 div2	number 2
+numbers.xml	/	4 div 2	number 2
+numbers.xml	/	4 mod2	number 0
+numbers.xml	/	(1)	number 1
+numbers.xml	/	((1))	number 1
+numbers.xml	/	(((1 + 2)))	number 3
+numbers.xml	/	( 1 )	number 1
+numbers.xml	/	'a'	string "a"
+numbers.xml	/	"a"	string "a"
+numbers.xml	/	'a"b'	string "a\"b"
+numbers.xml	/	"a'b"	string "a'b"
+numbers.xml	/	''	string ""
+numbers.xml	/	""	string ""
+numbers.xml	/	'unterminated	error
+numbers.xml	/	"unterminated	error
+numbers.xml	/	1 +	error
+numbers.xml	/	+ 1	error
+numbers.xml	/	* 1	error
+numbers.xml	/	1 *	error
+numbers.xml	/	1 div	error
+numbers.xml	/	div 1	error
+numbers.xml	/	1 =	error
+numbers.xml	/	= 1	error
+numbers.xml	/	1 !	error
+numbers.xml	/	1 ! = 1	error
+numbers.xml	/	1 == 1	error
+numbers.xml	/	1 <> 2	error
+numbers.xml	/	1 && 2	error
+numbers.xml	/	1 || 2	error
+numbers.xml	/	!1	error
+numbers.xml	/	()	error
+numbers.xml	/	(	error
+numbers.xml	/	)	error
+numbers.xml	/	(1	error
+numbers.xml	/	1)	error
+numbers.xml	/	[1]	error
+numbers.xml	/	1[1]	error
+numbers.xml	/	'a'[1]	error
+numbers.xml	/	(1)[1]	error
+numbers.xml	/	(//v)[1][1]	node-set /nums[1]/v[1]
+numbers.xml	/	//v[1][1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[	error
+numbers.xml	/	/nums/v]	error
+numbers.xml	/	/nums/v[]	error
+numbers.xml	/	/nums/v[1	error
+numbers.xml	/	/nums//	error
+numbers.xml	/	/nums/	error
+numbers.xml	/	//	error
+numbers.xml	/	/nums///v	error
+numbers.xml	/	/nums/ /v	error
+numbers.xml	/	/ nums / v [ 1 ]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums /v	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/ nums	node-set /nums[1]
+numbers.xml	/	nums/v	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	nums / v	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v [1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[ 1 ]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[position()=1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[position( ) = 1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[position () = 1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[position	error
+numbers.xml	/	/nums/child::v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/child :: v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/child ::v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/child:: v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/child:v	error
+numbers.xml	/	/nums/unknown::v	error
+numbers.xml	/	/nums/child::	error
+numbers.xml	/	/nums/@	error
+numbers.xml	/	/nums/@@a	error
+numbers.xml	/	/nums/w/@ a	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	/nums/w/attribute::a	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	/nums/w/attribute::*	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b
+numbers.xml	/	/nums/..	node-set /
+numbers.xml	/	/nums/...	error
+numbers.xml	/	/nums/.	node-set /nums[1]
+numbers.xml	/	/nums/./v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[1]/.	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[1]/..	node-set /nums[1]
+numbers.xml	/	/nums/v[1]/../..	node-set /
+numbers.xml	/	/nums/v[1]/../../..	node-set
+numbers.xml	/	.	node-set /
+numbers.xml	/	..	node-set
+numbers.xml	/	...	error
+numbers.xml	/	.1	number 0.1
+numbers.xml	/	1.	number 1
+numbers.xml	/	..1	error
+numbers.xml	/	1..	error
+numbers.xml	/	.[1]	error
+numbers.xml	/	..[1]	error
+numbers.xml	/	./.	node-set /
+numbers.xml	/	/.	node-set /
+numbers.xml	/	/./nums	node-set /nums[1]
+numbers.xml	/	/nums/.[1]	error
+numbers.xml	/	/nums/v[1]/..[1]	error
+numbers.xml	/	self::node()[1]	node-set /
+numbers.xml	/	/nums/*	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/w[17] /nums[1]/w[18] /nums[1]/big[19] /nums[1]/small[20]
+numbers.xml	/	/nums/ *	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/w[17] /nums[1]/w[18] /nums[1]/big[19] /nums[1]/small[20]
+numbers.xml	/	/nums/*[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/* [1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/**	error
+numbers.xml	/	/nums/*/*	node-set
+numbers.xml	/	count(/nums/*) * 2	number 40
+numbers.xml	/	count(/nums/*)*2	number 40
+numbers.xml	/	2 * count(/nums/*)	number 40
+numbers.xml	/	2*count(/nums/*)	number 40
+numbers.xml	/	count(/nums/*)* 2	number 40
+numbers.xml	/	/nums/w/@a*2	number 4
+numbers.xml	/	/nums/w[1]/@a * 2	number 4
+numbers.xml	/	/nums/w[1]/@a*2	number 4
+numbers.xml	/	/nums/w[1]/@*	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b
+numbers.xml	/	/nums/w[1]/@* * 2	number 4
+numbers.xml	/	/nums/v[1] div 2	number 0.5
+numbers.xml	/	/nums/v[1] div2	number 0.5
+numbers.xml	/	/nums/v[1]div 2	number 0.5
+numbers.xml	/	/nums/div	node-set
+numbers.xml	/	/nums/div div 2	number NaN
+numbers.xml	/	/nums/v[1] mod 2	number 1
+numbers.xml	/	/nums/mod	node-set
+numbers.xml	/	/nums/and	node-set
+numbers.xml	/	/nums/or	node-set
+numbers.xml	/	/nums/v[1] and /nums/v[2]	boolean true
+numbers.xml	/	/nums/v[1] or /nums/none	boolean true
+numbers.xml	/	/nums/v[1]and /nums/v[2]	boolean true
+numbers.xml	/	/nums/v[1] and/nums/v[2]	boolean true
+numbers.xml	/	/nums/v[1] | /nums/v[2]	node-set /nums[1]/v[1] /nums[1]/v[2]
+numbers.xml	/	/nums/v[1]|/nums/v[2]	node-set /nums[1]/v[1] /nums[1]/v[2]
+numbers.xml	/	/nums/v[1] |	error
+numbers.xml	/	| /nums/v[1]	error
+numbers.xml	/	/nums/v[1] | 1	error
+numbers.xml	/	1 | /nums/v[1]	error
+numbers.xml	/	'a' | 'b'	error
+numbers.xml	/	/nums/v[1] | /nums/v[2] | /nums/v[3]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3]
+numbers.xml	/	(/nums/v[1] | /nums/v[2])/..	node-set /nums[1]
+numbers.xml	/	(/nums/v[1] | /nums/v[2])[2]	node-set /nums[1]/v[2]
+numbers.xml	/	(/nums/v)[2]	node-set /nums[1]/v[2]
+numbers.xml	/	(/nums/v)/text()	node-set /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()[1] /nums[1]/v[6]/text()[1] /nums[1]/v[8]/text()[1] /nums[1]/v[9]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1]
+numbers.xml	/	(/nums)/v[2]	node-set /nums[1]/v[2]
+numbers.xml	/	(/nums/v)[1]/text()	node-set /nums[1]/v[1]/text()[1]
+numbers.xml	/	(/nums/v)//text()	node-set /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()[1] /nums[1]/v[6]/text()[1] /nums[1]/v[8]/text()[1] /nums[1]/v[9]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1]
+numbers.xml	/	(1)/v	error
+numbers.xml	/	1/v	error
+numbers.xml	/	'a'/v	error
+numbers.xml	/	$first/v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	$first//v[1]	node-set /nums[1]/v[1]
+numbers.xml	/	$first[1]	node-set /nums[1]
+numbers.xml	/	$first [1]	node-set /nums[1]
+numbers.xml	/	$ first	error
+numbers.xml	/	$first/	error
+numbers.xml	/	$	error
+numbers.xml	/	$1	error
+numbers.xml	/	$unknown	error
+numbers.xml	/	$n	number 2
+numbers.xml	/	$n + 1	number 3
+numbers.xml	/	$n+1	number 3
+numbers.xml	/	$n -1	number 1
+numbers.xml	/	$n-1	error
+numbers.xml	/	$n - 1	number 1
+numbers.xml	/	$s	string "b1"
+numbers.xml	/	$t	boolean true
+numbers.xml	/	$e	string ""
+numbers.xml	/	$t and $n	boolean true
+numbers.xml	/	$n[1]	error
+numbers.xml	/	$s/x	error
+numbers.xml	/	$n/x	error
+numbers.xml	/	$t[1]	error
+numbers.xml	/	$p:v	error
+numbers.xml	/	$unknown:v	error
+numbers.xml	/	count($first)	number 1
+numbers.xml	/	count($n)	error
+numbers.xml	/	count($s)	error
+numbers.xml	/	count('a')	error
+numbers.xml	/	count(1)	error
+numbers.xml	/	count()	error
+numbers.xml	/	count(/nums, /nums)	error
+numbers.xml	/	sum(1)	error
+numbers.xml	/	sum('a')	error
+numbers.xml	/	sum()	error
+numbers.xml	/	name(1)	error
+numbers.xml	/	name('a')	error
+numbers.xml	/	name(/nums, 1)	error
+numbers.xml	/	local-name(1)	error
+numbers.xml	/	namespace-uri('a')	error
+numbers.xml	/	string(1, 2)	error
+numbers.xml	/	number(1, 2)	error
+numbers.xml	/	boolean()	error
+numbers.xml	/	boolean(1, 2)	error
+numbers.xml	/	not()	error
+numbers.xml	/	not(1, 2)	error
+numbers.xml	/	true(1)	error
+numbers.xml	/	false(1)	error
+numbers.xml	/	last(1)	error
+numbers.xml	/	position(1)	error
+numbers.xml	/	floor()	error
+numbers.xml	/	floor(1, 2)	error
+numbers.xml	/	ceiling()	error
+numbers.xml	/	round()	error
+numbers.xml	/	contains('a')	error
+numbers.xml	/	contains('a', 'b', 'c')	error
+numbers.xml	/	starts-with('a')	error
+numbers.xml	/	substring('a')	error
+numbers.xml	/	substring('a', 1, 2, 3)	error
+numbers.xml	/	substring-before('a')	error
+numbers.xml	/	substring-after('a')	error
+numbers.xml	/	string-length(1, 2)	error
+numbers.xml	/	normalize-space(1, 2)	error
+numbers.xml	/	translate('a', 'b')	error
+numbers.xml	/	translate('a', 'b', 'c', 'd')	error
+numbers.xml	/	lang()	error
+numbers.xml	/	lang('a', 'b')	error
+numbers.xml	/	id()	error
+numbers.xml	/	unknown()	error
+numbers.xml	/	unknown(1)	error
+numbers.xml	/	p:unknown()	error
+numbers.xml	/	un:known()	error
+numbers.xml	/	node()	node-set /nums[1]
+numbers.xml	/	text()	node-set
+numbers.xml	/	comment()	node-set
+numbers.xml	/	processing-instruction()	node-set
+numbers.xml	/	processing-instruction('a')	node-set
+numbers.xml	/	processing-instruction(a)	error
+numbers.xml	/	processing-instruction('a', 'b')	error
+numbers.xml	/	node(1)	error
+numbers.xml	/	text('a')	error
+numbers.xml	/	comment('a')	error
+numbers.xml	/	/nums/node()	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/w[17] /nums[1]/w[18] /nums[1]/big[19] /nums[1]/small[20]
+numbers.xml	/	/nums/text()	node-set
+numbers.xml	/	/nums/text ()	node-set
+numbers.xml	/	/nums/text	node-set
+numbers.xml	/	/nums/node	node-set
+numbers.xml	/	/nums/comment	node-set
+numbers.xml	/	/nums/processing-instruction	node-set
+numbers.xml	/	/nums/v[text()]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[not(text())]	node-set /nums[1]/v[7]
+numbers.xml	/	/nums/v[node()]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16]
+numbers.xml	/	/nums/v[text() = 'abc']	node-set /nums[1]/v[6]
+numbers.xml	/	/nums/v[normalize-space(text())]	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[16]
+numbers.xml	/	/nums/v[string-length() = 0]	node-set /nums[1]/v[7]
+numbers.xml	/	/nums/v[string-length() > 2]	node-set /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[16]
+numbers.xml	/	/nums/v[contains(., 'e')]	node-set /nums[1]/v[5]
+numbers.xml	/	/nums/v[starts-with(., ' ')]	node-set /nums[1]/v[4] /nums[1]/v[15]
+numbers.xml	/	/nums/v[translate(., ' ', '') = '']	node-set /nums[1]/v[7] /nums[1]/v[15]
+numbers.xml	/	/nums/v[.='']	node-set /nums[1]/v[7]
+numbers.xml	/	/nums/v[. = ' 4 ']	node-set /nums[1]/v[4]
+numbers.xml	/	/nums/v[normalize-space() = '4']	node-set /nums[1]/v[4]
+numbers.xml	/	/nums/p:v	node-set
+numbers.xml	/	/nums/p:*	node-set
+numbers.xml	/	/nums/p :v	node-set
+numbers.xml	/	/nums/p: v	error
+numbers.xml	/	/nums/unknown:v	error
+numbers.xml	/	/nums/unknown:*	error
+numbers.xml	/	/nums/*:v	error
+numbers.xml	/	/nums/p:	error
+numbers.xml	/	/nums/:v	error
+numbers.xml	/	/nums/v:	error
+numbers.xml	/	/nums/xml:v	node-set
+numbers.xml	/	/nums/@xml:lang	node-set
+numbers.xml	/	/nums/@xml:*	node-set
+numbers.xml	/	/nums/xmlns:v	error
+numbers.xml	/	/nums/@xmlns	node-set
+numbers.xml	/	/nums/@xmlns:p	error
+numbers.xml	/	/nums/v-1	node-set
+numbers.xml	/	/nums/v - 1	number 0
+numbers.xml	/	/nums/v -1	number 0
+numbers.xml	/	/nums/v- 1	error
+numbers.xml	/	/nums/v.1	node-set
+numbers.xml	/	/nums/v_1	node-set
+numbers.xml	/	/nums/_v	node-set
+numbers.xml	/	/nums/-v	error
+numbers.xml	/	/nums/1v	error
+numbers.xml	/	/nums/ż	node-set
+numbers.xml	/	/nums/v[1]/text()/..	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[1]/text()/text()	node-set
+numbers.xml	/	/nums/w/@a/..	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w/@a/@a	node-set
+numbers.xml	/	/nums/w/@a/text()	node-set
+numbers.xml	/	/nums/w/@a/node()	node-set
+numbers.xml	/	/nums/w/@*[1]	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	/nums/w/@*[2]	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+numbers.xml	/	/nums/w/@*[last()]	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+numbers.xml	/	/nums/w[1]/@*[name() = 'b']	node-set /nums[1]/w[17]/@b
+numbers.xml	/	/nums/w[@a][@b]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@a and @b]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@a or @c]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@c]	node-set
+numbers.xml	/	/nums/w[not(@c)]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@a = 2 or @b = 3]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@a = 2 and @b = 3]	node-set
+numbers.xml	/	/nums/w[@a = 2] | /nums/w[@b = 3]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@*]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/w[@* = 3]	node-set /nums[1]/w[18]
+numbers.xml	/	/nums/w[@* > 5]	node-set /nums[1]/w[17]
+numbers.xml	/	/nums/w[count(@*) = 2]	node-set /nums[1]/w[17] /nums[1]/w[18]
+numbers.xml	/	/nums/*[self::w or self::big]	node-set /nums[1]/w[17] /nums[1]/w[18] /nums[1]/big[19]
+numbers.xml	/	/nums/*[self::w][2]	node-set /nums[1]/w[18]
+numbers.xml	/	/nums/*[not(self::v)]	node-set /nums[1]/w[17] /nums[1]/w[18] /nums[1]/big[19] /nums[1]/small[20]
+numbers.xml	/	/nums/*[name() != 'v'][1]	node-set /nums[1]/w[17]
+numbers.xml	/	/nums/*[last()]	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/*[last()][1]	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/*[1][last()]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/*[position() = last()]	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/*[last() = position()]	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/*[position() = 1 or position() = last()]	node-set /nums[1]/v[1] /nums[1]/small[20]
+numbers.xml	/	/nums/v[1]/following-sibling::*[1]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[2]/preceding-sibling::*[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/big/preceding-sibling::*[1]	node-set /nums[1]/w[18]
+numbers.xml	/	/nums/big/preceding-sibling::*[2]	node-set /nums[1]/w[17]
+numbers.xml	/	/nums/big/preceding-sibling::w[2]	node-set /nums[1]/w[17]
+numbers.xml	/	/nums/big/preceding-sibling::v[1]	node-set /nums[1]/v[16]
+numbers.xml	/	/nums/big/preceding-sibling::v[last()]	node-set /nums[1]/v[1]
+numbers.xml	/	(/nums/big/preceding-sibling::v)[1]	node-set /nums[1]/v[1]
+numbers.xml	/	(/nums/big/preceding-sibling::v)[last()]	node-set /nums[1]/v[16]
+numbers.xml	/	/nums/big/preceding::v[1]	node-set /nums[1]/v[16]
+numbers.xml	/	(/nums/big/preceding::v)[1]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/big/preceding::*[1]	node-set /nums[1]/w[18]
+numbers.xml	/	/nums/big/preceding::text()[1]	node-set /nums[1]/v[16]/text()[1]
+numbers.xml	/	/nums/big/following::*	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/big/following::node()	node-set /nums[1]/small[20] /nums[1]/small[20]/text()[1]
+numbers.xml	/	/nums/big/following::text()	node-set /nums[1]/small[20]/text()[1]
+numbers.xml	/	/nums/v[1]/following::*[last()]	node-set /nums[1]/small[20]
+numbers.xml	/	/nums/v[1]/following::text()[1]	node-set /nums[1]/v[2]/text()[1]
+numbers.xml	/	/nums/v[1]/following::node()[1]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[1]/text()/following::node()[1]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[2]/text()/preceding::node()[1]	node-set /nums[1]/v[1]/text()[1]
+numbers.xml	/	/nums/v[2]/text()/preceding::node()[2]	node-set /nums[1]/v[1]
+numbers.xml	/	/nums/v[2]/text()/preceding-sibling::node()	node-set
+numbers.xml	/	/nums/v[2]/text()/ancestor::*	node-set /nums[1] /nums[1]/v[2]
+numbers.xml	/	/nums/v[2]/text()/ancestor::*[1]	node-set /nums[1]/v[2]
+numbers.xml	/	/nums/v[2]/text()/ancestor-or-self::node()[1]	node-set /nums[1]/v[2]/text()[1]
+numbers.xml	/	/nums/v[2]/text()/ancestor-or-self::node()[last()]	node-set /
+numbers.xml	/	/nums/descendant::text()[1]	node-set /nums[1]/v[1]/text()[1]
+numbers.xml	/	/nums/descendant::text()[last()]	node-set /nums[1]/small[20]/text()[1]
+numbers.xml	/	/nums/descendant::v[3]	node-set /nums[1]/v[3]
+numbers.xml	/	/nums//v[3]	node-set /nums[1]/v[3]
+numbers.xml	/	/descendant::v[3]/text()	node-set /nums[1]/v[3]/text()[1]
+numbers.xml	/	/descendant-or-self::v[3]	node-set /nums[1]/v[3]
+numbers.xml	/	//v[3]	node-set /nums[1]/v[3]
+numbers.xml	/	//v[3]/text()	node-set /nums[1]/v[3]/text()[1]
+numbers.xml	/	//text()[3]	node-set
+numbers.xml	/	(//text())[3]	node-set /nums[1]/v[3]/text()[1]
+numbers.xml	/	//w[2]/@a	node-set /nums[1]/w[18]/@a
+numbers.xml	/	(//w/@a)[2]	node-set /nums[1]/w[18]/@a
+numbers.xml	/	//w/@a[1]	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	//@a[1]	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	(//@a)[1]	node-set /nums[1]/w[17]/@a
+numbers.xml	/	//@*[1]	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+numbers.xml	/	(//@*)[1]	node-set /nums[1]/w[17]/@a
+numbers.xml	/	(//@*)[last()]	node-set /nums[1]/w[18]/@b
+numbers.xml	/	//@*[last()]	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+numbers.xml	/	//*[1]	node-set /nums[1] /nums[1]/v[1]
+numbers.xml	/	//*[last()]	node-set /nums[1] /nums[1]/small[20]
+numbers.xml	/	(//*)[last()]	node-set /nums[1]/small[20]
+numbers.xml	/	//node()[1]	node-set /nums[1] /nums[1]/v[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()[1] /nums[1]/v[6]/text()[1] /nums[1]/v[8]/text()[1] /nums[1]/v[9]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1]
+numbers.xml	/	(//node())[1]	node-set /nums[1]
+numbers.xml	/	(//node())[2]	node-set /nums[1]/v[1]
+numbers.xml	/	(//node())[last()]	node-set /nums[1]/small[20]/text()[1]
+numbers.xml	/	//*[not(*)][1]	node-set /nums[1]/v[1]
+numbers.xml	/	//*[not(*)][last()]	node-set /nums[1]/small[20]
+numbers.xml	/	(//*[not(*)])[last()]	node-set /nums[1]/small[20]
+numbers.xml	/	//*[*]	node-set /nums[1]
+numbers.xml	/	//*[text()][last()]	node-set /nums[1]/small[20]

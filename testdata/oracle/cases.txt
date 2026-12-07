@@ -1,0 +1,1538 @@
+# Corpus of XPath 1.0 expressions for the comparison with xsltproc (tools/oracle).
+# "@doc file" sets the document, "@ctx expr" the context node (an expression that selects one node, evaluated
+# from the root); every other line that is not empty and does not start with "#" is one expression.
+# Prefixes: p = urn:p, q = urn:q, d = urn:d. Variables: $n = 2, $s = 'b1', $t = true(), $e = '', $first = /*.
+
+@doc chapters.xml
+@ctx /
+
+# location paths, abbreviations
+/
+/doc
+/doc/chapter
+/doc/chapter[2]/title
+/doc/chapter/para
+//para
+//para[1]
+(//para)[1]
+(//para)[last()]
+//chapter[last()]/para[last()]
+/doc/*
+/doc/*/*
+/*
+/*/*[2]
+//title
+//@n
+//@*
+/doc/@*
+//p:x
+//p:*
+//p:x/@p:a
+//p:x/@a
+//p:x/@*
+//@p:*
+//q:y
+//q:*
+//d:z
+//z
+//*[local-name()='z']
+.
+./doc
+..
+/..
+/doc/..
+/doc/chapter/..
+//para/../title
+//title/..
+/doc/chapter[1]/para[2]/@type
+/doc/chapter[@n]
+/doc/chapter[@n=2]
+/doc/chapter[@n='2']
+/doc/chapter[@n>1]
+/doc/chapter[para]
+/doc/chapter[not(para[3])]
+/doc/chapter[para='b1']
+/doc/chapter[title='A' or title='B']
+/doc/chapter[title='A' and @n=1]
+/doc/chapter[position()=2]
+/doc/chapter[position()>1]
+/doc/chapter[position() mod 2 = 1]
+/doc/chapter[2][1]
+/doc/chapter[1][2]
+/doc/chapter[last()]
+/doc/chapter[last()-1]
+/doc/chapter[$n]
+/doc/chapter[$n]/para[.=$s]
+/doc/chapter[true()]
+/doc/chapter[false()]
+/doc/chapter['x']
+/doc/chapter['']
+/doc/chapter[0]
+/doc/chapter[1.5]
+/doc/chapter[-1]
+/doc/chapter[1 div 0]
+/doc/chapter[para][2]
+/doc/chapter[2][para]
+//chapter/para[2]
+//chapter//para[2]
+/doc//para[@type]
+/doc/chapter/para[@type='warning']/preceding-sibling::para
+/doc//comment()
+/doc//processing-instruction()
+/doc//processing-instruction('pi')
+/doc//processing-instruction('none')
+//text()[normalize-space()]
+/doc/chapter[2]/node()
+/doc/chapter[2]/text()
+//node()[self::comment()]
+/comment()
+/processing-instruction()
+/node()
+/doc/node()[1]
+/doc/chapter | /doc/appendix
+/doc/appendix | /doc/chapter
+//title | //title
+//para | //@n
+//@n | //para
+(//para | //title)[1]
+(//para | //title)[last()]
+(//chapter)[2]/para | (//chapter)[1]/para
+/doc/chapter[1]/title | / | /doc/@id
+$first
+$first/chapter[1]
+$first | //title
+($first)[1]
+$first/@id
+
+# axes
+/doc/chapter[2]/child::*
+/doc/chapter[2]/child::node()
+/doc/chapter[2]/child::title
+/doc/chapter[2]/descendant::*
+/doc/chapter[2]/descendant::node()
+/doc/chapter[2]/descendant-or-self::*
+/doc/chapter[2]/descendant-or-self::node()
+/doc/chapter[2]/parent::*
+/doc/chapter[2]/parent::node()
+/doc/chapter[2]/parent::doc
+/doc/chapter[2]/parent::chapter
+/doc/chapter[2]/title/ancestor::*
+/doc/chapter[2]/title/ancestor::node()
+/doc/chapter[2]/title/ancestor-or-self::*
+/doc/chapter[2]/title/ancestor-or-self::node()
+/doc/chapter[2]/title/ancestor::*[1]
+/doc/chapter[2]/title/ancestor::*[2]
+/doc/chapter[2]/title/ancestor-or-self::*[1]
+/doc/chapter[2]/title/ancestor-or-self::*[last()]
+/doc/chapter[2]/following-sibling::*
+/doc/chapter[2]/following-sibling::*[1]
+/doc/chapter[2]/following-sibling::node()
+/doc/chapter[2]/following-sibling::chapter
+/doc/chapter[2]/preceding-sibling::*
+/doc/chapter[2]/preceding-sibling::*[1]
+/doc/chapter[3]/preceding-sibling::*[1]
+/doc/chapter[3]/preceding-sibling::*[2]
+/doc/chapter[3]/preceding-sibling::*[last()]
+/doc/chapter[2]/preceding-sibling::node()
+/doc/chapter[2]/following::*
+/doc/chapter[2]/following::node()
+/doc/chapter[2]/following::para
+/doc/chapter[2]/following::para[1]
+/doc/chapter[2]/following::para[last()]
+/doc/chapter[2]/para/following::*[1]
+/doc/chapter[2]/preceding::*
+/doc/chapter[2]/preceding::node()
+/doc/chapter[2]/preceding::para
+/doc/chapter[2]/preceding::para[1]
+/doc/chapter[2]/preceding::para[last()]
+/doc/chapter[2]/para/preceding::*[1]
+/doc/chapter[2]/para/preceding::*[2]
+/doc/chapter[2]/attribute::*
+/doc/chapter[2]/attribute::n
+/doc/chapter[2]/attribute::node()
+/doc/chapter[2]/attribute::text()
+/doc/chapter[2]/@xml:lang
+/doc/chapter[2]/self::*
+/doc/chapter[2]/self::chapter
+/doc/chapter[2]/self::para
+/doc/chapter[2]/self::node()
+/doc/chapter[2]/@n/self::node()
+/doc/chapter[2]/@n/self::*
+/doc/chapter[2]/@n/self::n
+/doc/chapter[2]/@n/parent::*
+/doc/chapter[2]/@n/ancestor::*
+/doc/chapter[2]/@n/ancestor-or-self::node()
+/doc/chapter[2]/@n/following::*[1]
+/doc/chapter[2]/@n/preceding::*[1]
+/doc/chapter[2]/@n/following-sibling::node()
+/doc/chapter[2]/@n/preceding-sibling::node()
+/doc/chapter[2]/@n/descendant-or-self::node()
+/doc/chapter[2]/@n/child::node()
+/doc/@*/..
+/doc/namespace::*
+/doc/namespace::p
+/doc/namespace::xml
+/doc/namespace::none
+/doc/chapter[1]/namespace::*
+//q:y/namespace::*
+//d:z/namespace::*
+/doc/appendix/para/namespace::*
+/doc/appendix/para/namespace::p
+/doc/namespace::p/parent::*
+/doc/namespace::p/..
+/doc/namespace::p/self::node()
+/doc/namespace::*/ancestor-or-self::node()
+/doc/namespace::p/following::*[1]
+/doc/namespace::p/preceding::node()
+/doc/namespace::p/following-sibling::node()
+/doc/chapter[1]/namespace::p | /doc/namespace::p
+/doc/namespace::p | /doc/@id | /doc/chapter[1]
+/descendant::para[2]
+/descendant-or-self::node()/para[2]
+/descendant::*[3]
+/doc/descendant::para[last()]
+/doc/chapter[3]/para[2]/preceding-sibling::para[1]
+/doc/chapter[3]/para[2]/following-sibling::para[1]
+/doc/chapter[3]/para/preceding-sibling::*[1]
+/doc/chapter[3]/*[self::para][2]
+/doc/chapter[3]/*[2][self::para]
+//para[../@n=3][2]
+//*[@n][2]
+//*[title][position()=last()]
+//comment()/following-sibling::node()
+//comment()/preceding::text()[1]
+//processing-instruction()/parent::*
+/following::*
+/preceding::*
+/ancestor::*
+/ancestor-or-self::node()
+/self::node()
+/attribute::*
+/namespace::*
+/parent::node()
+
+# node-set functions
+count(//para)
+count(/doc/chapter/@n)
+count(//node())
+count(//*)
+count(//@*)
+count(//text())
+count(/)
+count(//none)
+count(/doc/namespace::*)
+count(//namespace::*)
+last()
+position()
+count(//para[last()])
+name(/doc)
+name(//p:x)
+name(//p:x/@p:a)
+name(//q:y)
+name(//d:z)
+name(/)
+name(//comment())
+name(//processing-instruction())
+name(/doc/namespace::p)
+name(//text())
+name(//none)
+name(//para)
+name()
+local-name(/doc)
+local-name(//p:x)
+local-name(//p:x/@p:a)
+local-name(//q:y)
+local-name(//processing-instruction())
+local-name(/doc/namespace::p)
+local-name(/doc/namespace::xml)
+local-name(/)
+local-name()
+namespace-uri(/doc)
+namespace-uri(//p:x)
+namespace-uri(//p:x/@p:a)
+namespace-uri(//p:x/@a)
+namespace-uri(//q:y)
+namespace-uri(//d:z)
+namespace-uri(/doc/namespace::p)
+namespace-uri(//processing-instruction())
+namespace-uri(/doc/@xml:lang)
+namespace-uri()
+string(/doc/namespace::p)
+string(/doc/namespace::xml)
+string(//q:y/namespace::*[name()=''])
+
+# string values
+string(/doc/chapter[1])
+string(/doc/chapter[1]/title)
+string(/doc/chapter/title)
+string(/doc/chapter[2]/@n)
+string(//comment())
+string(//processing-instruction())
+string(/processing-instruction())
+string(/comment()[2])
+string(//none)
+string(/)
+string()
+string(/doc/chapter[2])
+string-length(/)
+string-length()
+normalize-space(/doc/chapter[2])
+normalize-space(/)
+normalize-space()
+number(/doc/chapter[2]/@n)
+number(/doc/chapter/@n)
+number(/doc/chapter[2])
+number(//none)
+number()
+boolean(//para)
+boolean(//none)
+boolean(/doc/@id)
+sum(/doc/chapter/@n)
+sum(//@n)
+sum(//none)
+sum(//title)
+lang('en')
+lang('en-GB')
+lang('EN')
+lang('pl')
+lang('e')
+lang('')
+
+# comparisons with node-sets
+//para = 'b1'
+//para != 'b1'
+//para = 'zz'
+//para != 'zz'
+//none = 'x'
+//none != 'x'
+//none = //none
+//none != //none
+//title = //title
+//title != //title
+//title = //para
+//title != //para
+//@n = 2
+//@n != 2
+//@n > 5
+//@n < 1
+//@n >= 10
+//@n <= 1
+5 < //@n
+1 > //@n
+//@n = //@n
+//@n > //@n
+//@n < //@n
+//@n = '10'
+//@n = '10.0'
+//@n = 10.0
+//para = true()
+//none = true()
+//none = false()
+//none != false()
+//para != true()
+//para = false()
+//title > //@n
+//title < 'B'
+//title = $s
+//para = $s
+//para = $n
+/doc/chapter[2]/@n = $n
+$first = $first
+$first = ''
+$first != ''
+//@n = //p:x/@a
+//@n < //p:x/@a
+//@n > //p:x/@a
+/doc/chapter[title = 'B']/@n
+/doc/chapter[title != 'B']/@n
+/doc/chapter[para = //para[@type]/preceding-sibling::para]/@n
+
+@ctx /doc/chapter[2]
+.
+..
+*
+para
+title | para
+.//text()
+../chapter
+../*[1]
+./@n
+@n
+@*
+self::chapter
+position()
+last()
+string()
+string(.)
+string(..)
+name()
+name(..)
+local-name(@n)
+count(*)
+count(.//node())
+count(preceding::*)
+count(following::*)
+count(ancestor::*)
+count(preceding-sibling::node())
+count(following-sibling::node())
+normalize-space()
+string-length()
+number(@n) + 1
+@n + 1
+@n * @n
+-@n
+@n - 1
+@n -1
+@n div 0
+@n mod 2
+lang('pl')
+lang('en')
+lang('PL')
+para/text()
+para[lang('pl')]
+//para[lang('en')]
+//*[lang('pl')]
+count(//*[lang('en')])
+following-sibling::*[1]/p:x
+preceding-sibling::*[1]/para[2]
+/doc/chapter[.//p:x]/@n
+../chapter[@n > current-n]
+id('d')
+key
+.//comment() | .//processing-instruction()
+comment
+text
+node
+processing-instruction
+div
+mod
+and
+or
+div div div
+mod mod mod
+and and and
+or or or
+* * *
+*[1] * 2
+count(*) * count(*)
+. = 'Bb1'
+. = 'B'
+title = 'B'
+title != 'B'
+title = para
+. = .
+.. = .
+not(. = .)
+. != .
+
+@ctx /doc/chapter[3]/para[2]
+.
+preceding-sibling::*
+preceding-sibling::*[1]
+preceding-sibling::*[last()]
+following-sibling::*
+preceding::*[1]
+preceding::para[1]
+preceding::para[2]
+preceding::para[last()]
+following::*[1]
+following::para
+ancestor::*[1]/@n
+ancestor::*[last()]/@id
+ancestor-or-self::*[1]
+ancestor-or-self::*[2]
+../para[position() = 2]
+../para[. = current]
+count(../para[. > 'c1'])
+(preceding-sibling::* | following-sibling::*)[1]
+(preceding-sibling::* | following-sibling::*)[last()]
+(ancestor::* | preceding::*)[1]
+(ancestor::*)[1]
+(preceding::*)[1]
+(preceding-sibling::*)[1]
+(following::*)[last()]
+ancestor::*[1]
+string(preceding::text()[1])
+string(following::text()[1])
+
+@ctx //p:x/@p:a
+.
+..
+name()
+local-name()
+namespace-uri()
+string()
+. + 1
+../@*
+../@a | .
+count(../@* | .)
+following::node()[1]
+preceding::node()[1]
+ancestor::*
+position()
+last()
+self::node()
+self::p:a
+self::*
+self::text()
+parent::p:x
+parent::x
+namespace::*
+child::node()
+descendant-or-self::node()
+
+@ctx /doc/namespace::p
+.
+..
+name()
+local-name()
+namespace-uri()
+string()
+self::node()
+self::*
+self::p
+parent::*
+parent::doc
+ancestor::node()
+ancestor-or-self::node()
+count(../namespace::*)
+count(. | ../namespace::p)
+count(. | ../chapter[1]/namespace::p)
+following::*[1]
+child::node()
+attribute::*
+namespace::*
+descendant-or-self::node()
+
+@ctx //comment()[.='c']
+.
+..
+string()
+name()
+self::comment()
+self::node()
+self::*
+following-sibling::node()
+preceding-sibling::node()
+following::node()[1]
+preceding::node()[1]
+ancestor::*
+count(../node())
+
+@ctx //processing-instruction('pi')
+.
+name()
+local-name()
+string()
+self::processing-instruction()
+self::processing-instruction('pi')
+self::processing-instruction('x')
+self::pi
+self::node()
+preceding-sibling::node()[1]
+ancestor-or-self::node()
+
+@doc mixed.xml
+@ctx /
+string(/m)
+string(/m/b)
+string(/m/i)
+string(/m/s)
+string(/m/e)
+count(/m/text())
+count(/m/node())
+count(//text())
+/m/text()
+/m/text()[1]
+/m/text()[2]
+/m/text()[3]
+/m/text()[last()]
+string(/m/text()[1])
+string(/m/text()[2])
+string(/m/text()[3])
+string-length(/m/text()[2])
+normalize-space(/m)
+normalize-space(/m/text()[2])
+normalize-space(/m/s)
+//b
+//b[1]
+(//b)[2]
+//i/b
+/m/i/node()
+/m/e
+/m/e[1] = /m/e[2]
+/m/e = ''
+/m/e != ''
+string(/m/e[1]) = string(/m/e[2])
+/m/s = ' '
+/m/s/text()
+//text()[not(normalize-space())]
+count(//text()[not(normalize-space())])
+/m/n
+/m/d:n
+/m/d:n/o
+/m/d:n/d:o
+/m/d:n/p:r
+/m/d:n/*
+/m/*
+/m/d:n/@a
+/m/d:n/o/@b
+/m/d:n/p:r/@p:b
+/m/d:n/p:r/@b
+/m/d:n/p:r/@*
+namespace-uri(/m/*[last()])
+namespace-uri(/m/*[last()]/*[1])
+namespace-uri(/m/*[last()]/*[2])
+namespace-uri(/m/*[last()]/@a)
+name(/m/*[last()])
+name(/m/*[last()]/*[2])
+name(/m/*[last()]/*[2]/@*[1])
+name(/m/*[last()]/*[2]/@*[2])
+local-name(/m/*[last()]/*[2])
+/m/d:n/namespace::*
+/m/d:n/o/namespace::*
+/m/d:n/p:r/namespace::*
+count(/m/d:n/namespace::*)
+count(/m/d:n/o/namespace::*)
+count(/m/d:n/p:r/namespace::*)
+count(/m/namespace::*)
+name(/m/d:n/namespace::*[. = 'urn:d'])
+string(/m/d:n/namespace::*[name() = ''])
+/m/d:n/p:r/namespace::p/..
+//*[namespace-uri() = 'urn:d']
+//*[namespace-uri() = '']
+//@*[namespace-uri() != '']
+//*[name() = 'p:r']
+//*[local-name() = 'r']
+contains(/m, 'tail & A')
+contains(/m, '<cd>')
+substring-before(/m, '<')
+substring-after(/m, '>')
+starts-with(/m, '  lead')
+translate(/m/b, 'bold', 'BOLD')
+concat(/m/b, '-', /m/i/b)
+string-length(/m)
+string-length(/m/b)
+/m/b = 'bold'
+/m/b/text() = 'bold'
+/m/i = 'itdeep'
+//b = 'deep'
+//b != 'deep'
+/m/i/text() = 'it'
+
+@doc numbers.xml
+@ctx /
+sum(/nums/v[1] | /nums/v[2])
+sum(/nums/v[position() < 4])
+sum(/nums/v[position() < 5])
+sum(/nums/v)
+sum(/nums/w/@a)
+sum(/nums/w/@*)
+number(/nums/v[1])
+number(/nums/v[2])
+number(/nums/v[3])
+number(/nums/v[4])
+number(/nums/v[5])
+number(/nums/v[6])
+number(/nums/v[7])
+number(/nums/v[8])
+number(/nums/v[9])
+number(/nums/v[10])
+number(/nums/v[11])
+number(/nums/v[12])
+number(/nums/v[15])
+number(/nums/v[16])
+number(/nums/big)
+number(/nums/small)
+string(number(/nums/big))
+string(number(/nums/small))
+/nums/big + 1
+/nums/small * 2
+/nums/v[11] = 0
+/nums/v[11] = /nums/v[12]
+1 div /nums/v[11]
+1 div /nums/v[12]
+1 div number(/nums/v[11])
+string(1 div number(/nums/v[11]))
+/nums/v = 1
+/nums/v = 1000
+/nums/v = 4
+/nums/v = ' 4 '
+/nums/v = '4'
+/nums/v > 999
+/nums/v < -2
+/nums/v >= 10
+/nums/v <= -3
+/nums/v[. > 2]
+/nums/v[. < 2]
+/nums/v[. >= 9]
+/nums/v[. = 0]
+/nums/v[number(.) = number(.)]
+/nums/v[number(.) != number(.)]
+/nums/v[not(number(.) = number(.))]
+count(/nums/v[. = .])
+/nums/v[13] > /nums/v[14]
+/nums/v[13] < /nums/v[14]
+string(/nums/v[13]) > string(/nums/v[14])
+/nums/v[13] = 10
+/nums/w[@a < @b]
+/nums/w[@a = @b]
+/nums/w[@a > @b]
+/nums/w[@a <= @b]
+/nums/w/@a < /nums/w/@b
+/nums/w/@a > /nums/w/@b
+/nums/w/@a = /nums/w/@b
+/nums/w[1]/@a + /nums/w[1]/@b
+/nums/w/@a + /nums/w/@b
+/nums/v[2] + /nums/v[3]
+/nums/v[2] * /nums/v[3]
+/nums/v[2] div /nums/v[3]
+/nums/v[2] mod /nums/v[3]
+/nums/v[3] mod /nums/v[2]
+-/nums/v[3]
+- /nums/v[2]
+/nums/v[6] + 1
+/nums/v[7] + 1
+/nums/v[4] + 1
+floor(/nums/v[2])
+ceiling(/nums/v[2])
+round(/nums/v[2])
+round(/nums/v[3])
+floor(/nums/v[6])
+round(/nums/v[9])
+round(/nums/v[11])
+1 div round(/nums/v[11])
+/nums/v[/nums/w[1]/@a]
+/nums/v[number(/nums/w[1]/@a)]
+/nums/v[/nums/w/@a]
+/nums/v[position() = /nums/w/@a]
+/nums/v[last() - 1]
+/nums/v[last() div 2]
+/nums/v[floor(last() div 2)]
+/nums/v[position() = last() or position() = 1]
+/nums/v[position() > 2][position() < 3]
+/nums/v[position() < 3][position() > 1]
+/nums/v[position() > 2 and position() < 5]
+(/nums/v)[position() > 14]
+/nums/v[. = 1 or . = 9][2]
+/nums/v[.= /nums/w/@a + 7]
+
+@doc ids.xml
+@ctx /
+id('a')
+id('b')
+id('c')
+id('x')
+id('zz')
+id('')
+id('a b')
+id('b a')
+id(' a   c ')
+id('a a a')
+id('a zz c')
+id(/list/refs)
+id(/list/refs[1])
+id(/list/refs[2])
+id(/list/item/@ref)
+id(/list/item)
+id(/list/item[1])
+id(1)
+id(true())
+id('a')/@id
+id('b')/@ref
+id(id('b')/@ref)
+id('a') | id('c')
+id('c a')[1]
+id('c a')[last()]
+count(id('a b c'))
+id('b')/preceding-sibling::*
+id('a')/following-sibling::item
+string(id('c'))
+id('A')
+id(/list/other/@id)
+//item[@id = 'b']
+//*[@id][last()]
+id(/none)
+id('a', 'b')
+id()
+
+# expressions without a document: numbers
+@doc numbers.xml
+@ctx /
+1
+1.0
+1.5
+.5
+5.
+0.5
+00.5
+-1
+--1
+---1
+- 1
+-0
+0
+-0.0
+1 + 1
+1 - 1
+1 -1
+1- 1
+1-1
+2 * 3
+6 div 4
+6 div 3
+7 mod 3
+-7 mod 3
+7 mod -3
+-7 mod -3
+7.5 mod 2
+7 mod 2.5
+5 mod 0
+0 mod 5
+-0 mod 5
+1 div 0
+-1 div 0
+0 div 0
+1 div -0
+-1 div -0
+1 div 3
+2 div 3
+10 div 3
+1 div 7
+100 div 7
+1 div 1000
+1 div 1000000
+1 div 10000000
+1 div 3000000
+123456789
+1234567890123
+12345678901234567890
+123456789012345678901234567890
+0.000001
+0.0000001
+0.00000001
+0.1 + 0.2
+0.1 * 3
+1.1 * 1.1
+3.3 div 1.1
+1 div 3 * 3
+0.30000000000000004
+100000000000000000000
+1000000000000000000000
+1000000000000000000000000
+123456.789
+1e3
+1E3
+1.e3
+0x10
+1 + 2 * 3
+(1 + 2) * 3
+1 - 2 - 3
+1 - (2 - 3)
+8 div 2 div 2
+8 div (2 div 2)
+2 * 3 mod 4
+2 * (3 mod 4)
+-2 * 3
+- 2 * - 3
+1 + -1
+1 --1
+4 div 2 * 3
+7 mod 4 mod 2
+2 + 3 = 5
+1 = 1
+1 = 2
+1 != 1
+1 != 2
+1 < 2
+2 < 1
+1 <= 1
+1 >= 2
+2 > 1
+1 < 2 < 3
+3 > 2 > 1
+3 > 2 > 0
+1 = 1 = 1
+2 = 2 = 1
+1 < 2 = true()
+(1 < 2) = true()
+1 = true()
+0 = false()
+2 = true()
+'a' = 'a'
+'a' = 'b'
+'a' != 'a'
+'a' < 'b'
+'1' < '2'
+'2' > '10'
+'a' = true()
+'' = false()
+'' = true()
+'false' = false()
+'1' = 1
+'1.0' = 1
+' 1 ' = 1
+'1' = '1.0'
+'x' = 1
+'x' != 1
+'x' < 1
+'x' > 1
+'x' <= 'x'
+'x' >= 'x'
+0 div 0 = 0 div 0
+0 div 0 != 0 div 0
+0 div 0 < 1
+0 div 0 > 1
+1 div 0 = 1 div 0
+1 div 0 > 1000000
+-1 div 0 < -1000000
+1 div 0 = -1 div 0
+0 = -0
+true() = 1
+true() > false()
+true() < false()
+true() >= true()
+false() < 1
+true() and false()
+true() or false()
+false() or false()
+true() and true()
+1 and 0
+1 or 0
+'a' and ''
+'a' or ''
+0 or ''
+0 div 0 or 0
+1 or 1 div 0
+true() or unknown-element
+false() and unknown-element
+true() and false() or true()
+true() or false() and false()
+(true() or false()) and false()
+1 = 1 and 2 = 2
+1 = 2 or 2 = 2
+not(true())
+not(false())
+not(0)
+not('')
+not('0')
+not('false')
+not(0 div 0)
+not(1 div 0)
+not(-0)
+boolean(0)
+boolean(1)
+boolean(-1)
+boolean(0.0001)
+boolean(0 div 0)
+boolean(1 div 0)
+boolean('')
+boolean(' ')
+boolean('0')
+boolean('false')
+boolean(true())
+boolean(false())
+true()
+false()
+number('1')
+number(' 1 ')
+number('1.5')
+number('-1.5')
+number('- 1.5')
+number('+1')
+number('1e3')
+number('1E3')
+number('.5')
+number('5.')
+number('.')
+number('-.5')
+number('-')
+number('')
+number(' ')
+number('abc')
+number('1abc')
+number('1 2')
+number('0x10')
+number('Infinity')
+number('-Infinity')
+number('NaN')
+number('00012')
+number('12.00')
+number('1,5')
+number('１')
+number(true())
+number(false())
+number(1)
+number('-0')
+1 div number('-0')
+string(1)
+string(1.0)
+string(1.5)
+string(-1.5)
+string(0)
+string(-0)
+string(0.5)
+string(-0.5)
+string(100)
+string(1 div 0)
+string(-1 div 0)
+string(0 div 0)
+string(1 div 3)
+string(2 div 3)
+string(1 div 7)
+string(123456789012)
+string(1234567890123456)
+string(12345678901234567890)
+string(123456789012345678901234567890)
+string(0.1)
+string(0.01)
+string(0.001)
+string(0.0001)
+string(0.00001)
+string(0.000001)
+string(0.0000001)
+string(0.00000000001)
+string(0.1 + 0.2)
+string(1.1 * 1.1)
+string(1e3)
+string(1000000)
+string(10000000)
+string(100000000000000000000)
+string(1000000000000000000000)
+string(1 div 1000000000)
+string(999999999999999)
+string(9999999999999999)
+string(0.3)
+string(2.5)
+string(1.25)
+string(3.14159265358979)
+string(3.141592653589793)
+string(true())
+string(false())
+string('x')
+string('')
+string(1 = 1)
+floor(1.5)
+floor(-1.5)
+floor(1)
+floor(-0.5)
+floor(0.5)
+floor(0 div 0)
+floor(1 div 0)
+floor(-1 div 0)
+floor('1.9')
+floor('x')
+ceiling(1.5)
+ceiling(-1.5)
+ceiling(1)
+ceiling(-0.5)
+1 div ceiling(-0.5)
+ceiling(0.5)
+ceiling(0 div 0)
+ceiling(1 div 0)
+round(1.5)
+round(2.5)
+round(-1.5)
+round(-2.5)
+round(1.4)
+round(1.6)
+round(-1.4)
+round(-1.6)
+round(0.5)
+round(-0.5)
+1 div round(-0.5)
+round(-0.4)
+1 div round(-0.4)
+round(-0.6)
+round(0.4)
+1 div round(0.4)
+round(0)
+round(-0)
+1 div round(-0)
+round(0 div 0)
+round(1 div 0)
+round(-1 div 0)
+round(0.49999999999999994)
+round(4503599627370497)
+round(-4503599627370497)
+round(1234567.5)
+round('2.5')
+round('x')
+round(true())
+
+# string functions
+concat('a', 'b')
+concat('a', 'b', 'c')
+concat('a', 1, true())
+concat('', '')
+concat(1 div 0, 0 div 0)
+concat('a')
+concat()
+starts-with('abc', 'ab')
+starts-with('abc', 'bc')
+starts-with('abc', '')
+starts-with('', '')
+starts-with('', 'a')
+starts-with(123, 12)
+contains('abc', 'b')
+contains('abc', 'd')
+contains('abc', '')
+contains('', '')
+contains('', 'a')
+contains('abc', 'abc')
+contains('abc', 'abcd')
+contains(123, 2)
+substring-before('1999/04/01', '/')
+substring-before('abc', 'c')
+substring-before('abc', 'a')
+substring-before('abc', 'd')
+substring-before('abc', '')
+substring-before('', 'a')
+substring-before('aXbXc', 'X')
+substring-after('1999/04/01', '/')
+substring-after('1999/04/01', '19')
+substring-after('abc', 'a')
+substring-after('abc', 'c')
+substring-after('abc', 'd')
+substring-after('abc', '')
+substring-after('', 'a')
+substring-after('aXbXc', 'X')
+substring('12345', 2, 3)
+substring('12345', 2)
+substring('12345', 1.5, 2.6)
+substring('12345', 0, 3)
+substring('12345', 0 div 0, 3)
+substring('12345', 1, 0 div 0)
+substring('12345', -42, 1 div 0)
+substring('12345', -1 div 0, 1 div 0)
+substring('12345', 1 div 0)
+substring('12345', -1 div 0)
+substring('12345', 0)
+substring('12345', 1)
+substring('12345', 5)
+substring('12345', 6)
+substring('12345', 5, 1)
+substring('12345', 5, 0)
+substring('12345', 5, -1)
+substring('12345', 1, 5)
+substring('12345', 1, 6)
+substring('12345', -1)
+substring('12345', -1, 3)
+substring('12345', -1, 2)
+substring('12345', 2.5)
+substring('12345', 2.4)
+substring('12345', 2.5, 1)
+substring('12345', 1.5)
+substring('12345', 0.5)
+substring('12345', 0.5, 1)
+substring('12345', 0.4, 1)
+substring('12345', 2, 1.5)
+substring('12345', 2, 1.4)
+substring('12345', 2, 0.5)
+substring('12345', 2, 0.4)
+substring('12345', '2', '3')
+substring('', 1)
+substring('', 1, 1)
+substring('żółw', 2, 2)
+substring('żółw', 4)
+substring('a😀b', 2, 1)
+substring('a😀b', 3)
+string-length('')
+string-length('abc')
+string-length('żółw')
+string-length('a😀b')
+string-length(12345)
+string-length(true())
+string-length(1 div 0)
+normalize-space('  a  b  ')
+normalize-space('a')
+normalize-space('')
+normalize-space('   ')
+normalize-space('a b')
+normalize-space(' a b ')
+normalize-space(12)
+translate('bar', 'abc', 'ABC')
+translate('--aaa--', 'abc-', 'ABC')
+translate('abc', '', 'x')
+translate('abc', 'abc', '')
+translate('abc', 'aa', 'xy')
+translate('abc', 'ab', 'xyz')
+translate('abc', 'cba', 'abc')
+translate('', 'a', 'b')
+translate('żółw', 'żół', 'zol')
+translate('abc', 'b', 'ż')
+translate('a😀b', '😀', '!')
+translate(123, 2, 5)
+translate('aaa', 'a', 'aa')
+
+# syntax: lexical rules and errors
+1+1
+1 +1
+1+ 1
+2*3
+2 *3
+4div2
+4 div2
+4 div 2
+4 mod2
+(1)
+((1))
+(((1 + 2)))
+( 1 )
+ 1
+1 
+'a'
+"a"
+'a"b'
+"a'b"
+''
+""
+'unterminated
+"unterminated
+1 +
++ 1
+* 1
+1 *
+1 div
+div 1
+1 = 
+= 1
+1 !
+1 ! = 1
+1 == 1
+1 <> 2
+1 && 2
+1 || 2
+!1
+()
+(
+)
+(1
+1)
+[1]
+1[1]
+'a'[1]
+(1)[1]
+(//v)[1][1]
+//v[1][1]
+/nums/v[
+/nums/v]
+/nums/v[]
+/nums/v[1
+/nums//
+/nums/
+//
+/nums///v
+/nums/ /v
+/ nums / v [ 1 ]
+/nums /v
+/ nums
+nums/v
+nums / v
+/nums/v [1]
+/nums/v[ 1 ]
+/nums/v[position()=1]
+/nums/v[position( ) = 1]
+/nums/v[position () = 1]
+/nums/v[position
+/nums/child::v[1]
+/nums/child :: v[1]
+/nums/child ::v[1]
+/nums/child:: v[1]
+/nums/child:v
+/nums/unknown::v
+/nums/child::
+/nums/@
+/nums/@@a
+/nums/w/@ a
+/nums/w/attribute::a
+/nums/w/attribute::*
+/nums/..
+/nums/...
+/nums/.
+/nums/./v[1]
+/nums/v[1]/.
+/nums/v[1]/..
+/nums/v[1]/../..
+/nums/v[1]/../../..
+.
+..
+...
+.1
+1.
+..1
+1..
+.[1]
+..[1]
+./.
+/.
+/./nums
+/nums/.[1]
+/nums/v[1]/..[1]
+self::node()[1]
+/nums/*
+/nums/ *
+/nums/*[1]
+/nums/* [1]
+/nums/**
+/nums/*/*
+count(/nums/*) * 2
+count(/nums/*)*2
+2 * count(/nums/*)
+2*count(/nums/*)
+count(/nums/*)* 2
+/nums/w/@a*2
+/nums/w[1]/@a * 2
+/nums/w[1]/@a*2
+/nums/w[1]/@*
+/nums/w[1]/@* * 2
+/nums/v[1] div 2
+/nums/v[1] div2
+/nums/v[1]div 2
+/nums/div
+/nums/div div 2
+/nums/v[1] mod 2
+/nums/mod
+/nums/and
+/nums/or
+/nums/v[1] and /nums/v[2]
+/nums/v[1] or /nums/none
+/nums/v[1]and /nums/v[2]
+/nums/v[1] and/nums/v[2]
+/nums/v[1] | /nums/v[2]
+/nums/v[1]|/nums/v[2]
+/nums/v[1] | 
+| /nums/v[1]
+/nums/v[1] | 1
+1 | /nums/v[1]
+'a' | 'b'
+/nums/v[1] | /nums/v[2] | /nums/v[3]
+(/nums/v[1] | /nums/v[2])/..
+(/nums/v[1] | /nums/v[2])[2]
+(/nums/v)[2]
+(/nums/v)/text()
+(/nums)/v[2]
+(/nums/v)[1]/text()
+(/nums/v)//text()
+(1)/v
+1/v
+'a'/v
+$first/v[1]
+$first//v[1]
+$first[1]
+$first [1]
+$ first
+$first/
+$
+$1
+$unknown
+$n
+$n + 1
+$n+1
+$n -1
+$n-1
+$n - 1
+$s
+$t
+$e
+$t and $n
+$n[1]
+$s/x
+$n/x
+$t[1]
+$p:v
+$unknown:v
+count($first)
+count($n)
+count($s)
+count('a')
+count(1)
+count()
+count(/nums, /nums)
+sum(1)
+sum('a')
+sum()
+name(1)
+name('a')
+name(/nums, 1)
+local-name(1)
+namespace-uri('a')
+string(1, 2)
+number(1, 2)
+boolean()
+boolean(1, 2)
+not()
+not(1, 2)
+true(1)
+false(1)
+last(1)
+position(1)
+floor()
+floor(1, 2)
+ceiling()
+round()
+concat('a')
+contains('a')
+contains('a', 'b', 'c')
+starts-with('a')
+substring('a')
+substring('a', 1, 2, 3)
+substring-before('a')
+substring-after('a')
+string-length(1, 2)
+normalize-space(1, 2)
+translate('a', 'b')
+translate('a', 'b', 'c', 'd')
+lang()
+lang('a', 'b')
+id()
+unknown()
+unknown(1)
+p:unknown()
+un:known()
+node()
+text()
+comment()
+processing-instruction()
+processing-instruction('a')
+processing-instruction(a)
+processing-instruction('a', 'b')
+node(1)
+text('a')
+comment('a')
+/nums/node()
+/nums/text()
+/nums/text ()
+/nums/text
+/nums/node
+/nums/comment
+/nums/processing-instruction
+/nums/v[text()]
+/nums/v[not(text())]
+/nums/v[node()]
+/nums/v[text() = 'abc']
+/nums/v[normalize-space(text())]
+/nums/v[string-length() = 0]
+/nums/v[string-length() > 2]
+/nums/v[contains(., 'e')]
+/nums/v[starts-with(., ' ')]
+/nums/v[translate(., ' ', '') = '']
+/nums/v[.='']
+/nums/v[. = ' 4 ']
+/nums/v[normalize-space() = '4']
+/nums/p:v
+/nums/p:*
+/nums/p :v
+/nums/p: v
+/nums/unknown:v
+/nums/unknown:*
+/nums/*:v
+/nums/p:
+/nums/:v
+/nums/v:
+/nums/xml:v
+/nums/@xml:lang
+/nums/@xml:*
+/nums/xmlns:v
+/nums/@xmlns
+/nums/@xmlns:p
+/nums/v-1
+/nums/v - 1
+/nums/v -1
+/nums/v- 1
+/nums/v.1
+/nums/v_1
+/nums/_v
+/nums/-v
+/nums/1v
+/nums/ż
+/nums/v[1]/text()/..
+/nums/v[1]/text()/text()
+/nums/w/@a/..
+/nums/w/@a/@a
+/nums/w/@a/text()
+/nums/w/@a/node()
+/nums/w/@*[1]
+/nums/w/@*[2]
+/nums/w/@*[last()]
+/nums/w[1]/@*[name() = 'b']
+/nums/w[@a][@b]
+/nums/w[@a and @b]
+/nums/w[@a or @c]
+/nums/w[@c]
+/nums/w[not(@c)]
+/nums/w[@a = 2 or @b = 3]
+/nums/w[@a = 2 and @b = 3]
+/nums/w[@a = 2] | /nums/w[@b = 3]
+/nums/w[@*]
+/nums/w[@* = 3]
+/nums/w[@* > 5]
+/nums/w[count(@*) = 2]
+/nums/*[self::w or self::big]
+/nums/*[self::w][2]
+/nums/*[not(self::v)]
+/nums/*[name() != 'v'][1]
+/nums/*[last()]
+/nums/*[last()][1]
+/nums/*[1][last()]
+/nums/*[position() = last()]
+/nums/*[last() = position()]
+/nums/*[position() = 1 or position() = last()]
+/nums/v[1]/following-sibling::*[1]
+/nums/v[2]/preceding-sibling::*[1]
+/nums/big/preceding-sibling::*[1]
+/nums/big/preceding-sibling::*[2]
+/nums/big/preceding-sibling::w[2]
+/nums/big/preceding-sibling::v[1]
+/nums/big/preceding-sibling::v[last()]
+(/nums/big/preceding-sibling::v)[1]
+(/nums/big/preceding-sibling::v)[last()]
+/nums/big/preceding::v[1]
+(/nums/big/preceding::v)[1]
+/nums/big/preceding::*[1]
+/nums/big/preceding::text()[1]
+/nums/big/following::*
+/nums/big/following::node()
+/nums/big/following::text()
+/nums/v[1]/following::*[last()]
+/nums/v[1]/following::text()[1]
+/nums/v[1]/following::node()[1]
+/nums/v[1]/text()/following::node()[1]
+/nums/v[2]/text()/preceding::node()[1]
+/nums/v[2]/text()/preceding::node()[2]
+/nums/v[2]/text()/preceding-sibling::node()
+/nums/v[2]/text()/ancestor::*
+/nums/v[2]/text()/ancestor::*[1]
+/nums/v[2]/text()/ancestor-or-self::node()[1]
+/nums/v[2]/text()/ancestor-or-self::node()[last()]
+/nums/descendant::text()[1]
+/nums/descendant::text()[last()]
+/nums/descendant::v[3]
+/nums//v[3]
+/descendant::v[3]/text()
+/descendant-or-self::v[3]
+//v[3]
+//v[3]/text()
+//text()[3]
+(//text())[3]
+//w[2]/@a
+(//w/@a)[2]
+//w/@a[1]
+//@a[1]
+(//@a)[1]
+//@*[1]
+(//@*)[1]
+(//@*)[last()]
+//@*[last()]
+//*[1]
+//*[last()]
+(//*)[last()]
+//node()[1]
+(//node())[1]
+(//node())[2]
+(//node())[last()]
+//*[not(*)][1]
+//*[not(*)][last()]
+(//*[not(*)])[last()]
+//*[*]
+//*[text()][last()]

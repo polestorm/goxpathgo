@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- before -->
+<?top level?>
+<doc xmlns:p="urn:p" xml:lang="en-GB" id="d">
+<chapter n="1"><title>A</title><para>a1</para><para type="warning">a2</para></chapter>
+<chapter n="2" xml:lang="pl"><title>B</title><para>b1</para><!--c--><?pi data?></chapter>
+<chapter n="3"><p:x p:a="7" a="8">px</p:x><para>c1</para><para>c2</para><para>c3</para></chapter>
+<appendix n="10"><title>Z</title><q:y xmlns:q="urn:q" xmlns="urn:d"><z/></q:y><para xmlns:p="urn:other">d1</para></appendix>
+</doc>
+<!-- after -->

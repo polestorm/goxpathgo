@@ -19,3 +19,7 @@
    sprawdzenia (ADR 0001 pkt 9).
 6. **Limit długości tekstu wyrażenia**: tokenizacja jest liniowa, a pamięć rośnie z długością wyrażenia; dziś bez
    limitu (wyrażenie daje wywołujący). Czy dodać?
+7. **Zapis liczby całkowitej większej niż 2^53** (XPath 4.2: „in decimal form as a Number with no decimal point”):
+   dziś najkrótszy zapis, który jednoznacznie wskazuje liczbę IEEE 754, dopełniony zerami
+   (`12345678901234567890` → `12345678901234567000`), tak jak dla części ułamkowej. Dokładne rozwinięcie wartości
+   dałoby `12345678901234567168`. `xsltproc` pisze `1.23456789012346e+19` (ADR 0003, `number-format`).

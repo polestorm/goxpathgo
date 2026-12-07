@@ -8,7 +8,9 @@ przed *xslt 0.1.0”; kod przenoszony z `goxsltgo` (`internal/xpath`, `internal/
 z 2026-12-07: „zakładaj repozytorium”). Kod przeniesiony do publicznego pakietu `xpath/` (model danych, `Parse`,
 `Builder`, `FromTree`, `Compile`/`Evaluate`, `CompilePattern`, limity, kody `xpath-*`); API przyjęte przez
 właściciela 2026-12-07 (ADR 0002, w tym `BuildOptions.Opaque` dla fragmentu drzewa wyniku i celowo niewysokie,
-tymczasowe limity). goxsltgo ma nadal własną kopię i przejdzie na moduł osobnym zadaniem (krok 2 planu). Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
+tymczasowe limity). goxsltgo korzysta z modułu od 2026-12-07 (krok 2 planu; szybciej niż przed przejściem, `docs/testing.md`). Wyrocznia
+`xsltproc` (krok 3): `tools/oracle`, `testdata/oracle/`, test `TestOracle`; ADR 0003 z różnicami wobec libxml2 jest
+proponowana i czeka na przyjęcie. Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
 
 ## Jak pracujemy
 

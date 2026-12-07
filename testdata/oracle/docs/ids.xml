@@ -1,0 +1,2 @@
+<!DOCTYPE list [<!ATTLIST item id ID #IMPLIED ref IDREF #IMPLIED>]>
+<list><item id="a">A b</item><item id="b" ref="a">B</item><item id="c">a  c</item><other id="x">X</other><refs>a c zz</refs><refs>b</refs></list>

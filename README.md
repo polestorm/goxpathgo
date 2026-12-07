@@ -67,8 +67,12 @@ Fuzzing so far: short local checks only, no release campaign ([docs/test-log.md]
 
 The tests are in the package: expressions and patterns with references to the sections of the
 recommendations, the builders, the limits with hostile expressions and documents, and three fuzzers. Every
-accepted requirement in [requirements](requirements) has a test, which a test checks. A corpus compared with
-an oracle (libxml2 run as a black box) is planned.
+accepted requirement in [requirements](requirements) has a test, which a test checks.
+
+[testdata/oracle](testdata/oracle) is a corpus of 1489 expressions on four documents, compared with xsltproc
+(libxml2) run as a black box: 1412 give the same result, and the 77 that differ are places where xsltproc
+departs from XPath 1.0 ([docs/adr/0003-spec-over-libxml2.md](docs/adr/0003-spec-over-libxml2.md)). The tool
+that makes the expected results is [tools/oracle](tools/oracle).
 
 ## How the comparison was measured
 

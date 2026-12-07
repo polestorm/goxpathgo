@@ -47,7 +47,10 @@ na M6 zabierzemy po jej zakończeniu.
 
 ## Uruchamiane jako czarna skrzynka
 
-Jeszcze nic: wyrocznia (`xsltproc` z arkuszem-nakładką, `tools/oracle`) jest w planie (`docs/roadmap.md`).
+`xsltproc` (libxslt z XPath biblioteki libxml2) jako wyrocznia: `tools/oracle` pisze dla każdego wyrażenia mały
+arkusz, uruchamia `xsltproc` i zapisuje wynik (`testdata/oracle/`, wersja w `testdata/oracle/README.md`). Do
+rozpoznania typu wyniku służy funkcja `exsl:object-type` z libexslt. Korpus wyrażeń i dokumenty są napisane dla
+tego projektu z rekomendacji; kodu ani testów libxml2 nie czytamy.
 
 ## Implementacji nie czytamy
 
