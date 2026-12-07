@@ -10,7 +10,7 @@ z 2026-12-07: „zakładaj repozytorium”). Kod przeniesiony do publicznego pak
 właściciela 2026-12-07 (ADR 0002, w tym `BuildOptions.Opaque` dla fragmentu drzewa wyniku i celowo niewysokie,
 tymczasowe limity). goxsltgo korzysta z modułu od 2026-12-07 (krok 2 planu; szybciej niż przed przejściem, `docs/testing.md`). Wyrocznia
 `xsltproc` (krok 3): `tools/oracle`, `testdata/oracle/`, test `TestOracle`; ADR 0003 z różnicami wobec libxml2 jest
-proponowana i czeka na przyjęcie. Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
+przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/bench_test.go`, `docs/testing.md`. Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
 
 ## Jak pracujemy
 

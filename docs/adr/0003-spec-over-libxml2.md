@@ -1,8 +1,7 @@
 # 0003 Rekomendacja W3C zamiast libxml2 tam, gdzie się różnią
 
-Status: **proponowana** · 2026-12-07. Kierunek jest już decyzją właściciela dla tego samego kodu w goxsltgo
-(jego ADR 0003, przyjęta 2026-12-07: „rekomendacja W3C zamiast `xsltproc`”); tu czeka na potwierdzenie listy
-różnic znalezionych przez wyrocznię.
+Status: **przyjęta** · 2026-12-07 (decyzja właściciela z 2026-12-07: „jeśli nasze różnice są zgodne z normami, to
+one są ważniejsze niż libxml2”; ten sam kierunek co ADR 0003 goxsltgo).
 
 ## Kontekst
 
