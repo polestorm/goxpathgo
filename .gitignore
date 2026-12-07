@@ -1,0 +1,5 @@
+.DS_Store
+/.claude/*
+!/.claude/CLAUDE.md
+# wyniki robocze narzędzi; liczby publikowane trafiają do docs/results/
+/out/
