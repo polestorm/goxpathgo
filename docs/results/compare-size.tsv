@@ -1,0 +1,21 @@
+# goxpathgo tools/compare; date 2026-12-07; commit 842f29c; go1.26.11 darwin/arm64; Apple M4, 10 logical CPUs
+# module github.com/polestorm/goxpathgo working tree at 842f29c
+# module github.com/polestorm/goxmlgo v0.5.0
+# module github.com/antchfx/xpath v1.3.9
+# module github.com/antchfx/xmlquery v1.5.2
+# module github.com/ChrisTrenkamp/goxpath v0.0.0-20210404020558-97928f7e12b6
+# module github.com/santhosh-tekuri/xpath v1.0.0
+# module github.com/santhosh-tekuri/dom v1.0.0
+# module github.com/lestrrat-go/helium v0.12.0
+# module github.com/go-nokogiri/nokogiri v0.1.0
+# size: go build -trimpath -ldflags="-s -w" with CGO_ENABLED=0 of tools/compare/size/<program>;
+# added = size minus size/baseline (reads the same file, no XML and no XPath);
+# modules: modules outside the standard library other than the candidate's own module;
+# output: what the program prints for string(/doc/chapter[2]/title) on testdata/oracle/docs/chapters.xml
+candidate	bytes	added_bytes	modules	module_list	output
+goxpathgo	2079026	421088	1	github.com/polestorm/goxmlgo	B
+antchfx/xpath	4902882	3244944	4	github.com/antchfx/xmlquery github.com/golang/groupcache golang.org/x/net golang.org/x/text	B
+ChrisTrenkamp/goxpath	3185906	1527968	2	golang.org/x/net golang.org/x/text	B
+santhosh-tekuri/xpath	2051602	393664	2	github.com/santhosh-tekuri/dom github.com/santhosh-tekuri/xpathparser	B
+lestrrat-go/helium	3909634	2251696	1	golang.org/x/text	B
+go-nokogiri/nokogiri	1913330	255392	1	golang.org/x/net	B

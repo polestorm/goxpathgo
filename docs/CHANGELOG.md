@@ -28,6 +28,8 @@ the API (with an ADR).
 - Default limits set from a budget of about one second and 64 MB for one evaluation (ADR 0004): `MaxSteps` is
   20 000 000, and every 8 bytes of text that an expression reads or builds count as a step, so the limit also
   bounds the time on documents with long text.
+- Comparison with five other XPath 1.0 libraries in pure Go (`tools/compare`): agreement of results on the
+  oracle corpus, speed and size; method in docs/methodology.md, results in docs/results.
 - Benchmarks of building, compiling, evaluating and pattern matching (`xpath/bench_test.go`).
 - Two results differ from the code as it was in goxsltgo, both towards the recommendation: `round()` just
   below a half, and `number()` of a very long string of digits (docs/provenance.md).

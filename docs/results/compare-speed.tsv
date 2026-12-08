@@ -1,0 +1,123 @@
+# goxpathgo tools/compare; date 2026-12-07; commit 842f29c; go1.26.11 darwin/arm64; Apple M4, 10 logical CPUs
+# module github.com/polestorm/goxpathgo working tree at 842f29c
+# module github.com/polestorm/goxmlgo v0.5.0
+# module github.com/antchfx/xpath v1.3.9
+# module github.com/antchfx/xmlquery v1.5.2
+# module github.com/ChrisTrenkamp/goxpath v0.0.0-20210404020558-97928f7e12b6
+# module github.com/santhosh-tekuri/xpath v1.0.0
+# module github.com/santhosh-tekuri/dom v1.0.0
+# module github.com/lestrrat-go/helium v0.12.0
+# module github.com/go-nokogiri/nokogiri v0.1.0
+# document: generated catalog with 5000 items (682367 bytes); expressions as in xpath/bench_test.go
+# 20 timed runs of every operation, taken in turn; a run repeats the operation `iterations` times
+# median_ns, min_ns: time of one operation; bytes: memory allocated by one operation (first run)
+# result: same = the result equals that of goxpathgo; a time with another result is not comparable
+candidate	operation	expression	result	median_ns	min_ns	bytes	iterations	note
+goxpathgo	parse			7998639	7892729	12740539	6	
+goxpathgo	compile			716	686	1567	1609	16 of 16 expressions compile; time per expression
+goxpathgo	eval:child-path	/catalog/item/name	same	173820	162927	391560	76	
+goxpathgo	eval:descendant	//name	same	235047	230893	236808	107	
+goxpathgo	eval:count-descendant	count(//item)	same	230241	226902	154912	172	
+goxpathgo	eval:attribute-equals	/catalog/item[@id = '2500']	same	423967	421031	434960	90	
+goxpathgo	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	601117	588724	434960	66	
+goxpathgo	eval:position	/catalog/item[2500]/name	same	46942	45633	154928	781	
+goxpathgo	eval:last	/catalog/item[last()]/name	same	103718	100503	194968	422	
+goxpathgo	eval:number-compare	/catalog/item[price > 90]	same	552658	538760	416496	58	
+goxpathgo	eval:sum	sum(/catalog/item/price)	same	306103	295394	309664	120	
+goxpathgo	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	632309	610086	599728	55	
+goxpathgo	eval:prefixed	//p:tag[@p:w = '1']	same	604161	589865	523944	59	
+goxpathgo	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	905223	883486	953864	39	
+goxpathgo	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	84476	81104	260528	465	
+goxpathgo	eval:following	count(/catalog/item[4000]/following::name)	same	95604	94259	172456	431	
+goxpathgo	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	639286	627870	434968	62	
+goxpathgo	eval:string-value	string(/catalog)	same	204801	195630	906848	237	
+antchfx/xpath	parse			12923326	12835875	15771347	3	
+antchfx/xpath	compile			714	698	982	1685	16 of 16 expressions compile; time per expression
+antchfx/xpath	eval:child-path	/catalog/item/name	same	425454	413315	365472	61	
+antchfx/xpath	eval:descendant	//name	same	355938	348242	288	90	
+antchfx/xpath	eval:count-descendant	count(//item)	same	382631	373926	272	97	
+antchfx/xpath	eval:attribute-equals	/catalog/item[@id = '2500']	same	534078	523641	520769	57	
+antchfx/xpath	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	800119	780184	520784	49	
+antchfx/xpath	eval:position	/catalog/item[2500]/name	same	151440	146072	121008	187	
+antchfx/xpath	eval:last	/catalog/item[last()]/name	same	526646854	495002750	401104	1	
+antchfx/xpath	eval:number-compare	/catalog/item[price > 90]	same	871131	852083	840776	36	
+antchfx/xpath	eval:sum	sum(/catalog/item/price)	same	616096	593086	600424	61	
+antchfx/xpath	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	915367	879006	1287976	43	
+antchfx/xpath	eval:prefixed	//p:tag[@p:w = '1']	same	800145	766443	520648	40	
+antchfx/xpath	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	48444938	45668250	1341152	1	
+antchfx/xpath	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	290644	286400	217544	139	
+antchfx/xpath	eval:following	count(/catalog/item[4000]/following::name)	same	313567	305936	312992	122	
+antchfx/xpath	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	776001	757634	521160	43	
+antchfx/xpath	eval:string-value	string(/catalog)	same	213809	197622	906936	178	
+ChrisTrenkamp/goxpath	parse			25545646	25179812	33380352	2	
+ChrisTrenkamp/goxpath	compile			3284	3088	933	359	16 of 16 expressions compile; time per expression
+ChrisTrenkamp/goxpath	eval:child-path	/catalog/item/name	same	3011364	2799087	4635704	13	
+ChrisTrenkamp/goxpath	eval:descendant	//name	same	18537597	17170403	21991624	3	
+ChrisTrenkamp/goxpath	eval:count-descendant	count(//item)	same	18384632	18011153	22069891	3	
+ChrisTrenkamp/goxpath	eval:attribute-equals	/catalog/item[@id = '2500']	same	3696981	3609958	6901440	11	
+ChrisTrenkamp/goxpath	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	21256118	20451445	27432536	3	
+ChrisTrenkamp/goxpath	eval:position	/catalog/item[2500]/name	same	1558926	1509712	2662136	30	
+ChrisTrenkamp/goxpath	eval:last	/catalog/item[last()]/name	same	1638516	1587363	2742136	29	
+ChrisTrenkamp/goxpath	eval:number-compare	/catalog/item[price > 90]	same	4283443	4160932	7906936	11	
+ChrisTrenkamp/goxpath	eval:sum	sum(/catalog/item/price)	same	3107602	2981884	4580120	9	
+ChrisTrenkamp/goxpath	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	4275641	4137943	8227672	8	
+ChrisTrenkamp/goxpath	eval:prefixed	//p:tag[@p:w = '1']	same	21208333	20639333	27053368	3	
+ChrisTrenkamp/goxpath	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	7294872	7133107	14035376	7	
+ChrisTrenkamp/goxpath	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	2779641	2668468	5017656	17	
+ChrisTrenkamp/goxpath	eval:following	count(/catalog/item[4000]/following::name)	same	2041404	1983679	3508416	23	
+ChrisTrenkamp/goxpath	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	20562344	20149833	27072928	2	
+ChrisTrenkamp/goxpath	eval:string-value	string(/catalog)	same	65808167	63209958	1019587880	1	
+santhosh-tekuri/xpath	parse			11430969	10991719	11670304	4	
+santhosh-tekuri/xpath	compile			1255	1226	1752	1012	16 of 16 expressions compile; time per expression
+santhosh-tekuri/xpath	eval:child-path	/catalog/item/name	same	53721834	53121958	1917168	1	
+santhosh-tekuri/xpath	eval:descendant	//name	same	56859458	56236083	11240656	1	
+santhosh-tekuri/xpath	eval:count-descendant	count(//item)	same	55952438	55638333	11160640	1	
+santhosh-tekuri/xpath	eval:attribute-equals	/catalog/item[@id = '2500']	same	940288	920105	1196632	29	
+santhosh-tekuri/xpath	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	6420464	6295536	13838528	7	
+santhosh-tekuri/xpath	eval:position	/catalog/item[2500]/name	same	349372	339208	716680	125	
+santhosh-tekuri/xpath	eval:last	/catalog/item[last()]/name	same	348075	338777	716680	123	
+santhosh-tekuri/xpath	eval:number-compare	/catalog/item[price > 90]	same	5965107	5884571	1566584	7	
+santhosh-tekuri/xpath	eval:sum	sum(/catalog/item/price)	same	53927187	53285334	2181392	1	
+santhosh-tekuri/xpath	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	2117354	2087458	1728600	17	
+santhosh-tekuri/xpath	eval:prefixed	//p:tag[@p:w = '1']	same	23416250	23209938	13886896	2	
+santhosh-tekuri/xpath	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	110658146	110080583	3120760	1	
+santhosh-tekuri/xpath	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	649060	634395	1425128	36	
+santhosh-tekuri/xpath	eval:following	count(/catalog/item[4000]/following::name)	same	8282483	8198250	1325530	5	
+santhosh-tekuri/xpath	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	6488485	6332244	14118592	7	
+santhosh-tekuri/xpath	eval:string-value	string(/catalog)	same	208655	198264	729176	104	
+lestrrat-go/helium	parse			4197886	4085256	17911235	13	
+lestrrat-go/helium	compile			619	607	1336	1408	16 of 16 expressions compile; time per expression
+lestrrat-go/helium	eval:child-path	/catalog/item/name	same	631085	622820	563048	32	
+lestrrat-go/helium	eval:descendant	//name	same	1653373	1547409	5093209	27	
+lestrrat-go/helium	eval:count-descendant	count(//item)	same	1483158	1416945	5011409	22	
+lestrrat-go/helium	eval:attribute-equals	/catalog/item[@id = '2500']	same	1059231	1046010	1939744	20	
+lestrrat-go/helium	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	2675398	2570754	6709905	12	
+lestrrat-go/helium	eval:position	/catalog/item[2500]/name	same	423551	408840	1120696	78	
+lestrrat-go/helium	eval:last	/catalog/item[last()]/name	same	602603	581481	1360697	60	
+lestrrat-go/helium	eval:number-compare	/catalog/item[price > 90]	same	1458396	1424328	2036280	22	
+lestrrat-go/helium	eval:sum	sum(/catalog/item/price)	same	866549	851053	561248	42	
+lestrrat-go/helium	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	1629702	1594125	2489144	22	
+lestrrat-go/helium	eval:prefixed	//p:tag[@p:w = '1']	same	2599571	2437619	6846489	15	
+lestrrat-go/helium	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	7215432	6978375	15960985	7	
+lestrrat-go/helium	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	798285	776547	2441320	53	
+lestrrat-go/helium	eval:following	count(/catalog/item[4000]/following::name)	same	707807	691639	2063104	58	
+lestrrat-go/helium	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	2385907	2301928	6930953	18	
+lestrrat-go/helium	eval:string-value	string(/catalog)	same	499483	488923	729840	78	
+go-nokogiri/nokogiri	parse			10961031	10518740	15132528	4	
+go-nokogiri/nokogiri	compile		n/a					no separate compilation
+go-nokogiri/nokogiri	eval:child-path	/catalog/item/name	same	2645877	2461894	4316805	11	
+go-nokogiri/nokogiri	eval:descendant	//name	same	5106838	4969028	12745504	9	
+go-nokogiri/nokogiri	eval:count-descendant	count(//item)	same	4938405	4781870	12778674	9	
+go-nokogiri/nokogiri	eval:attribute-equals	/catalog/item[@id = '2500']	same	2858589	2782607	5551456	14	
+go-nokogiri/nokogiri	eval:descendant-attribute-equals	//item[@id = '2500']/name	same	6097805	5772646	14746438	8	
+go-nokogiri/nokogiri	eval:position	/catalog/item[2500]/name	same	1815841	1721356	3271608	22	
+go-nokogiri/nokogiri	eval:last	/catalog/item[last()]/name	same	1887463	1791522	3271657	23	
+go-nokogiri/nokogiri	eval:number-compare	/catalog/item[price > 90]	same	2855100	2796875	4043376	10	
+go-nokogiri/nokogiri	eval:sum	sum(/catalog/item/price)	same	2684944	2524546	4275328	10	
+go-nokogiri/nokogiri	eval:string-function	/catalog/item[contains(note, 'item 49')]	same	2651078	2615700	4006541	15	
+go-nokogiri/nokogiri	eval:prefixed	//p:tag[@p:w = '1']	same	5961604	5846562	13959208	8	
+go-nokogiri/nokogiri	eval:union	/catalog/item[@kind = 'k1'] | /catalog/item[@kind = 'k2']	same	4428388	4281900	9065861	10	
+go-nokogiri/nokogiri	eval:preceding-sibling	/catalog/item[4000]/preceding-sibling::item[1]/name	same	2062851	1965175	3949384	21	
+go-nokogiri/nokogiri	eval:following	count(/catalog/item[4000]/following::name)	same	2081514	2011220	3906193	22	
+go-nokogiri/nokogiri	eval:ancestor	//note[. = 'Some text of item 4000.']/ancestor::item/@id	same	5821602	5527792	12952110	8	
+go-nokogiri/nokogiri	eval:string-value	string(/catalog)	same	1745365	1669614	3272321	26	

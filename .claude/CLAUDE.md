@@ -10,7 +10,8 @@ z 2026-12-07: „zakładaj repozytorium”). Kod przeniesiony do publicznego pak
 właściciela 2026-12-07 (ADR 0002, w tym `BuildOptions.Opaque` dla fragmentu drzewa wyniku i celowo niewysokie,
 tymczasowe limity). goxsltgo korzysta z modułu od 2026-12-07 (krok 2 planu; szybciej niż przed przejściem, `docs/testing.md`). Wyrocznia
 `xsltproc` (krok 3): `tools/oracle`, `testdata/oracle/`, test `TestOracle`; ADR 0003 z różnicami wobec libxml2 jest
-przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/bench_test.go`, `docs/testing.md`. Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
+przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/bench_test.go`, `docs/testing.md`. Porównanie z pięcioma
+bibliotekami XPath 1.0 w czystym Go (krok 5): `tools/compare`, `docs/methodology.md`, `docs/results/` (ADR 0005, proponowana). Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
 
 ## Jak pracujemy
 
@@ -18,13 +19,13 @@ przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/b
 - priorytety właściciela: bezpieczeństwo, szybkość, niezależność (własny kod), walidowalność; rozmiar na końcu;
 - najpierw test, potem kod; commit i push tylko na prośbę właściciela;
 - **czysty rodowód**: piszemy z rekomendacji W3C (XPath 1.0, XSLT 1.0 §5 dla wzorców); cudzych implementacji nie
-  czytamy (lista w `docs/provenance.md`, gdy powstanie: libxml2, Saxon, Xalan, `antchfx/xpath`, `ChrisTrenkamp/goxpath`,
-  `knroy/go-xml`, `go-nokogiri`, `speedata/goxpath` i podobne), wolno je uruchamiać jako czarną skrzynkę.
+  czytamy (lista w `docs/provenance.md`: libxml2, Saxon, Xalan, `antchfx/xpath`, `ChrisTrenkamp/goxpath`,
+  `knroy/go-xml`, `go-nokogiri`, `speedata/goxpath`, `santhosh-tekuri/xpath`, `lestrrat-go/helium` i podobne), wolno je uruchamiać jako czarną skrzynkę.
 - wartości domyślne limitów pochodzą z budżetu 1 s i 64 MB na obliczenie (ADR 0004, pomiar `TestLimitBudget`);
   zmiana tylko po powtórzeniu pomiaru, nie „na oko”;
 - fuzzery: `FuzzCompileEval`, `FuzzPattern`, `FuzzParse` w `./xpath`.
 
 ## Odstępstwa od reguł wspólnych
 
-- **README bez tabeli porównania do czasu pomiaru**: ADR 0001 wymaga porównania z bibliotekami XPath w czystym Go
-  przed v0.1.0 (krok 5 planu); do tego czasu README mówi wprost, że pomiaru jeszcze nie ma.
+- **`tools/compare/go.mod` ma `go 1.26.11`**, nie `go 1.26`: wymaga tego kandydat `lestrrat-go/helium` (ADR 0005).
+  Moduł biblioteki ma `go 1.26`.

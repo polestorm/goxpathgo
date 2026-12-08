@@ -1,0 +1,1579 @@
+# goxpathgo tools/compare; date 2026-12-07; commit 842f29c; go1.26.11 darwin/arm64; Apple M4, 10 logical CPUs
+# module github.com/polestorm/goxpathgo working tree at 842f29c
+# module github.com/polestorm/goxmlgo v0.5.0
+# module github.com/antchfx/xpath v1.3.9
+# module github.com/antchfx/xmlquery v1.5.2
+# module github.com/ChrisTrenkamp/goxpath v0.0.0-20210404020558-97928f7e12b6
+# module github.com/santhosh-tekuri/xpath v1.0.0
+# module github.com/santhosh-tekuri/dom v1.0.0
+# module github.com/lestrrat-go/helium v0.12.0
+# module github.com/go-nokogiri/nokogiri v0.1.0
+# one row per case of testdata/oracle/expected.tsv; reference = xsltproc, or the answer of XPath 1.0 where
+# testdata/oracle/differences.tsv lists the case (column disputed gives the reason, docs/adr/0003)
+# status: equal, different, error (error where the reference has a value), accepted (value where the
+# reference is an error), panic, timeout, no-context (the library did not select the context node)
+doc	context	expression	disputed	reference	goxpathgo	antchfx/xpath	ChrisTrenkamp/goxpath	santhosh-tekuri/xpath	lestrrat-go/helium	go-nokogiri/nokogiri
+chapters.xml	/	/		node-set /	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title		node-set /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter/para		node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para[1]		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	(//para)[1]		node-set /doc[1]/chapter[1]/para[2]	equal	equal	error	equal	equal	different
+chapters.xml	/	(//para)[last()]		node-set /doc[1]/appendix[4]/para[3]	equal	equal	error	equal	equal	different
+chapters.xml	/	//chapter[last()]/para[last()]		node-set /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/*		node-set /doc[1]/appendix[4] /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/*/*		node-set /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]…	equal	different	equal	equal	equal	equal
+chapters.xml	/	/*		node-set /doc[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/*/*[2]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title		node-set /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n		node-set /doc[1]/appendix[4]/@n /doc[1]/chapter[1]/@n /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@*		node-set /doc[1]/@id /doc[1]/@lang /doc[1]/appendix[4]/@n /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	equal	different	different	equal	equal	equal
+chapters.xml	/	/doc/@*		node-set /doc[1]/@id /doc[1]/@lang	equal	different	different	equal	equal	equal
+chapters.xml	/	//p:x		node-set /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//p:*		node-set /doc[1]/chapter[3]/x[1]	equal	different	equal	equal	equal	error
+chapters.xml	/	//p:x/@p:a		node-set /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//p:x/@a		node-set /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	different
+chapters.xml	/	//p:x/@*		node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	equal	equal	different	equal	equal	equal
+chapters.xml	/	//@p:*		node-set /doc[1]/chapter[3]/x[1]/@a	equal	different	equal	equal	equal	error
+chapters.xml	/	//q:y		node-set /doc[1]/appendix[4]/y[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//q:*		node-set /doc[1]/appendix[4]/y[2]	equal	different	equal	equal	equal	error
+chapters.xml	/	//d:z		node-set /doc[1]/appendix[4]/y[2]/z[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//z		node-set	equal	different	equal	equal	equal	different
+chapters.xml	/	//*[local-name()='z']		node-set /doc[1]/appendix[4]/y[2]/z[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	.		node-set /	equal	equal	equal	equal	equal	equal
+chapters.xml	/	./doc		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	..		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/..		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/..		node-set /	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter/..		node-set /doc[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	//para/../title		node-set /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	//title/..		node-set /doc[1]/appendix[4] /doc[1]/chapter[1] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[1]/para[2]/@type		node-set /doc[1]/chapter[1]/para[3]/@type	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[@n]		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[@n=2]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[@n='2']		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[@n>1]		node-set /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[para]		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[not(para[3])]		node-set /doc[1]/chapter[1] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[para='b1']		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[title='A' or title='B']		node-set /doc[1]/chapter[1] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[title='A' and @n=1]		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[position()=2]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[position()>1]		node-set /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[position() mod 2 = 1]		node-set /doc[1]/chapter[1] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2][1]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[1][2]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[last()]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[last()-1]		node-set /doc[1]/chapter[2]	equal	equal	panic	equal	equal	equal
+chapters.xml	/	/doc/chapter[$n]		node-set /doc[1]/chapter[2]	equal	error	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[$n]/para[.=$s]		node-set /doc[1]/chapter[2]/para[2]	equal	error	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[true()]		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[false()]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter['x']		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter['']		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[0]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[1.5]		node-set	equal	different	equal	different	equal	different
+chapters.xml	/	/doc/chapter[-1]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[1 div 0]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[para][2]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2][para]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter/para[2]		node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter//para[2]		node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc//para[@type]		node-set /doc[1]/chapter[1]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter/para[@type='warning']/preceding-sibling::para		node-set /doc[1]/chapter[1]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc//comment()		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc//processing-instruction()		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc//processing-instruction('pi')		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc//processing-instruction('none')		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//text()[normalize-space()]		node-set /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/title[1]/text()[1] /doc[1]/chapter[3]/para[2]/…	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/node()		node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/text()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//node()[self::comment()]		node-set /comment()[1] /comment()[2] /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/comment()		node-set /comment()[1] /comment()[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/processing-instruction()		node-set /processing-instruction()[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/node()		node-set /comment()[1] /comment()[2] /doc[1] /processing-instruction()[1]	equal	different	different	equal	equal	equal
+chapters.xml	/	/doc/node()[1]		node-set /doc[1]/text()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter | /doc/appendix		node-set /doc[1]/appendix[4] /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/appendix | /doc/chapter		node-set /doc[1]/appendix[4] /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title | //title		node-set /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para | //@n		node-set /doc[1]/appendix[4]/@n /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n | //para		node-set /doc[1]/appendix[4]/@n /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/@n /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	(//para | //title)[1]		node-set /doc[1]/chapter[1]/title[1]	equal	different	error	equal	equal	different
+chapters.xml	/	(//para | //title)[last()]		node-set /doc[1]/appendix[4]/para[3]	equal	different	error	equal	equal	different
+chapters.xml	/	(//chapter)[2]/para | (//chapter)[1]/para		node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2]	equal	equal	error	equal	equal	different
+chapters.xml	/	/doc/chapter[1]/title | / | /doc/@id		node-set / /doc[1]/@id /doc[1]/chapter[1]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	$first		node-set /doc[1]	equal	error	equal	equal	equal	equal
+chapters.xml	/	$first/chapter[1]		node-set /doc[1]/chapter[1]	equal	error	different	equal	equal	equal
+chapters.xml	/	$first | //title		node-set /doc[1] /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]	equal	error	equal	equal	equal	equal
+chapters.xml	/	($first)[1]		node-set /doc[1]	equal	error	error	equal	equal	equal
+chapters.xml	/	$first/@id		node-set /doc[1]/@id	equal	error	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/child::*		node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/child::node()		node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/child::title		node-set /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/descendant::*		node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/descendant::node()		node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/title[1]/text()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/descendant-or-self::*		node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/descendant-or-self::node()		node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[2]/title[1]/text()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/parent::*		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/parent::node()		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/parent::doc		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/parent::chapter		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*		node-set /doc[1] /doc[1]/chapter[2]	equal	equal	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor::node()		node-set / /doc[1] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*		node-set /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]	equal	equal	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::node()		node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*[1]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor::*[2]		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[1]		node-set /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[last()]		node-set /doc[1]	equal	different	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following-sibling::*		node-set /doc[1]/appendix[4] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following-sibling::*[1]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following-sibling::node()		node-set /doc[1]/appendix[4] /doc[1]/chapter[3] /doc[1]/text()[3] /doc[1]/text()[4] /doc[1]/text()[5]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following-sibling::chapter		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::*		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::*[1]		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[1]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[2]		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[last()]		node-set /doc[1]/chapter[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding-sibling::node()		node-set /doc[1]/chapter[1] /doc[1]/text()[1] /doc[1]/text()[2]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following::*		node-set /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4] /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following::node()		node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/par…	equal	different	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following::para		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following::para[1]		node-set /doc[1]/chapter[3]/para[2]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/following::para[last()]		node-set /doc[1]/appendix[4]/para[3]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/para/following::*[1]		node-set /doc[1]/chapter[3]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding::*		node-set /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding::node()		node-set /comment()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/text()[1] /doc[1]/text()[2] /processing-instruction()[1]	equal	different	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding::para		node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/preceding::para[1]		node-set /doc[1]/chapter[1]/para[3]	equal	different	different	equal	equal	different
+chapters.xml	/	/doc/chapter[2]/preceding::para[last()]		node-set /doc[1]/chapter[1]/para[2]	equal	different	different	equal	equal	different
+chapters.xml	/	/doc/chapter[2]/para/preceding::*[1]		node-set /doc[1]/chapter[2]/title[1]	equal	different	equal	equal	equal	different
+chapters.xml	/	/doc/chapter[2]/para/preceding::*[2]		node-set /doc[1]/chapter[1]/para[3]	equal	different	different	equal	equal	different
+chapters.xml	/	/doc/chapter[2]/attribute::*		node-set /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n	equal	equal	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/attribute::n		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/attribute::node()		node-set /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/attribute::text()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@xml:lang		node-set /doc[1]/chapter[2]/@lang	equal	error	different	error	equal	equal
+chapters.xml	/	/doc/chapter[2]/self::*		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/self::chapter		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/self::para		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/self::node()		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/self::node()		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/self::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/self::n		node-set	equal	equal	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/parent::*		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/ancestor::*		node-set /doc[1] /doc[1]/chapter[2]	equal	equal	different	different	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/ancestor-or-self::node()		node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	following-of-attribute	node-set /doc[1]/chapter[2]/title[1]	equal	different	panic	different	equal	different
+chapters.xml	/	/doc/chapter[2]/@n/preceding::*[1]		node-set /doc[1]/chapter[1]/para[3]	equal	different	panic	equal	equal	different
+chapters.xml	/	/doc/chapter[2]/@n/following-sibling::node()		node-set	equal	equal	panic	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/preceding-sibling::node()		node-set	equal	equal	panic	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/descendant-or-self::node()		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n/child::node()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/@*/..		node-set /doc[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/namespace::*		node-set /doc[1]/namespace::p /doc[1]/namespace::xml	equal	error	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p		node-set /doc[1]/namespace::p	equal	error	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::xml		node-set /doc[1]/namespace::xml	equal	error	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::none		node-set	equal	error	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[1]/namespace::*		node-set /doc[1]/chapter[1]/namespace::p /doc[1]/chapter[1]/namespace::xml	equal	error	equal	equal	equal	different
+chapters.xml	/	//q:y/namespace::*		node-set /doc[1]/appendix[4]/y[2]/namespace:: /doc[1]/appendix[4]/y[2]/namespace::p /doc[1]/appendix[4]/y[2]/namespace::q /doc[1]/appendix[4]/y[2]/namespace::xml	equal	error	different	equal	equal	different
+chapters.xml	/	//d:z/namespace::*		node-set /doc[1]/appendix[4]/y[2]/z[1]/namespace:: /doc[1]/appendix[4]/y[2]/z[1]/namespace::p /doc[1]/appendix[4]/y[2]/z[1]/namespace::q /doc[1]/appendix[4]/y[2]/z[1]/namespace::xml	equal	error	different	equal	equal	different
+chapters.xml	/	/doc/appendix/para/namespace::*		node-set /doc[1]/appendix[4]/para[3]/namespace::p /doc[1]/appendix[4]/para[3]/namespace::xml	equal	error	equal	equal	equal	different
+chapters.xml	/	/doc/appendix/para/namespace::p		node-set /doc[1]/appendix[4]/para[3]/namespace::p	equal	error	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p/parent::*		node-set /doc[1]	equal	panic	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p/..		node-set /doc[1]	equal	panic	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p/self::node()		node-set /doc[1]/namespace::p	equal	panic	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::*/ancestor-or-self::node()		node-set / /doc[1] /doc[1]/namespace::p /doc[1]/namespace::xml	equal	panic	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p/following::*[1]	following-of-attribute	node-set /doc[1]/chapter[1]	equal	different	panic	different	equal	different
+chapters.xml	/	/doc/namespace::p/preceding::node()		node-set /comment()[1] /processing-instruction()[1]	equal	panic	panic	equal	equal	different
+chapters.xml	/	/doc/namespace::p/following-sibling::node()		node-set	equal	panic	panic	equal	equal	equal
+chapters.xml	/	/doc/chapter[1]/namespace::p | /doc/namespace::p		node-set /doc[1]/chapter[1]/namespace::p /doc[1]/namespace::p	equal	panic	equal	equal	equal	different
+chapters.xml	/	/doc/namespace::p | /doc/@id | /doc/chapter[1]		node-set /doc[1]/@id /doc[1]/chapter[1] /doc[1]/namespace::p	equal	panic	equal	equal	equal	different
+chapters.xml	/	/descendant::para[2]		node-set /doc[1]/chapter[1]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/descendant-or-self::node()/para[2]		node-set /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/descendant::*[3]		node-set /doc[1]/chapter[1]/title[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/descendant::para[last()]		node-set /doc[1]/appendix[4]/para[3]	equal	different	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/para[2]/preceding-sibling::para[1]		node-set /doc[1]/chapter[3]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/para[2]/following-sibling::para[1]		node-set /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/para/preceding-sibling::*[1]		node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/x[1]	equal	equal	different	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/*[self::para][2]		node-set /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[3]/*[2][self::para]		node-set /doc[1]/chapter[3]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para[../@n=3][2]		node-set /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[@n][2]		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[title][position()=last()]		node-set /doc[1]/appendix[4]	equal	different	different	equal	equal	equal
+chapters.xml	/	//comment()/following-sibling::node()		node-set /comment()[2] /doc[1] /doc[1]/chapter[2]/processing-instruction()[1] /processing-instruction()[1]	equal	equal	panic	equal	equal	equal
+chapters.xml	/	//comment()/preceding::text()[1]		node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]	equal	different	panic	different	equal	different
+chapters.xml	/	//processing-instruction()/parent::*		node-set /doc[1]/chapter[2]	equal	different	different	equal	equal	equal
+chapters.xml	/	/following::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/preceding::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/ancestor::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/ancestor-or-self::node()		node-set /	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/self::node()		node-set /	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/attribute::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/namespace::*		node-set	equal	error	equal	equal	equal	equal
+chapters.xml	/	/parent::node()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/	count(//para)		number 7	equal	equal	equal	equal	equal	equal
+chapters.xml	/	count(/doc/chapter/@n)		number 3	equal	equal	equal	equal	equal	equal
+chapters.xml	/	count(//node())		number 39	equal	different	different	equal	equal	equal
+chapters.xml	/	count(//*)		number 18	equal	different	equal	equal	equal	equal
+chapters.xml	/	count(//@*)		number 10	equal	different	different	equal	equal	equal
+chapters.xml	/	count(//text())		number 16	equal	different	different	equal	equal	equal
+chapters.xml	/	count(/)		number 1	equal	equal	equal	equal	equal	equal
+chapters.xml	/	count(//none)		number 0	equal	equal	equal	equal	equal	equal
+chapters.xml	/	count(/doc/namespace::*)		number 2	equal	panic	equal	equal	equal	different
+chapters.xml	/	count(//namespace::*)		number 40	equal	panic	equal	equal	equal	different
+chapters.xml	/	last()		number 1	equal	equal	different	equal	equal	equal
+chapters.xml	/	position()		number 1	equal	equal	equal	different	equal	equal
+chapters.xml	/	count(//para[last()])		number 4	equal	equal	different	equal	equal	equal
+chapters.xml	/	name(/doc)		string "doc"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	name(//p:x)		string "p:x"	equal	equal	different	equal	equal	equal
+chapters.xml	/	name(//p:x/@p:a)		string "p:a"	equal	equal	different	equal	equal	equal
+chapters.xml	/	name(//q:y)		string "q:y"	equal	equal	different	equal	equal	equal
+chapters.xml	/	name(//d:z)		string "z"	equal	equal	different	equal	equal	equal
+chapters.xml	/	name(/)		string ""	equal	equal	equal	equal	equal	different
+chapters.xml	/	name(//comment())		string ""	equal	different	equal	equal	equal	different
+chapters.xml	/	name(//processing-instruction())		string "top"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	name(/doc/namespace::p)		string "p"	equal	different	different	equal	equal	different
+chapters.xml	/	name(//text())		string ""	equal	different	equal	equal	equal	different
+chapters.xml	/	name(//none)		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	name(//para)		string "para"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	name()		string ""	equal	equal	equal	equal	equal	different
+chapters.xml	/	local-name(/doc)		string "doc"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name(//p:x)		string "x"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name(//p:x/@p:a)		string "a"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name(//q:y)		string "y"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name(//processing-instruction())		string "top"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name(/doc/namespace::p)		string "p"	equal	different	different	equal	equal	different
+chapters.xml	/	local-name(/doc/namespace::xml)		string "xml"	equal	different	different	equal	equal	different
+chapters.xml	/	local-name(/)		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	local-name()		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(/doc)		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(//p:x)		string "urn:p"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(//p:x/@p:a)		string "urn:p"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(//p:x/@a)		string ""	equal	equal	equal	equal	equal	different
+chapters.xml	/	namespace-uri(//q:y)		string "urn:q"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(//d:z)		string "urn:d"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(/doc/namespace::p)		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(//processing-instruction())		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	namespace-uri(/doc/@xml:lang)		string "http://www.w3.org/XML/1998/namespace"	equal	error	different	error	equal	different
+chapters.xml	/	namespace-uri()		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(/doc/namespace::p)		string "urn:p"	equal	different	equal	equal	equal	different
+chapters.xml	/	string(/doc/namespace::xml)		string "http://www.w3.org/XML/1998/namespace"	equal	different	equal	equal	equal	different
+chapters.xml	/	string(//q:y/namespace::*[name()=''])		string "urn:d"	equal	error	different	equal	equal	different
+chapters.xml	/	string(/doc/chapter[1])		string "Aa1a2"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(/doc/chapter[1]/title)		string "A"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(/doc/chapter/title)		string "A"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(/doc/chapter[2]/@n)		string "2"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(//comment())		string " before "	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(//processing-instruction())		string "level"	equal	different	equal	equal	equal	equal
+chapters.xml	/	string(/processing-instruction())		string "level"	equal	different	equal	equal	equal	equal
+chapters.xml	/	string(/comment()[2])		string " after "	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(//none)		string ""	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string(/)		string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"	equal	different	different	equal	equal	equal
+chapters.xml	/	string()		string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"	equal	different	different	equal	equal	equal
+chapters.xml	/	string(/doc/chapter[2])		string "Bb1"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	string-length(/)		number 24	equal	different	different	equal	equal	equal
+chapters.xml	/	string-length()		number 24	equal	error	different	equal	equal	equal
+chapters.xml	/	normalize-space(/doc/chapter[2])		string "Bb1"	equal	equal	equal	equal	equal	equal
+chapters.xml	/	normalize-space(/)		string "Aa1a2 Bb1 pxc1c2c3 Zd1"	equal	different	equal	equal	equal	equal
+chapters.xml	/	normalize-space()		string "Aa1a2 Bb1 pxc1c2c3 Zd1"	equal	different	equal	equal	equal	equal
+chapters.xml	/	number(/doc/chapter[2]/@n)		number 2	equal	equal	equal	equal	equal	equal
+chapters.xml	/	number(/doc/chapter/@n)		number 1	equal	equal	equal	equal	equal	equal
+chapters.xml	/	number(/doc/chapter[2])		number NaN	equal	equal	equal	equal	equal	equal
+chapters.xml	/	number(//none)		number NaN	equal	equal	equal	equal	equal	equal
+chapters.xml	/	number()		number NaN	equal	panic	panic	equal	equal	equal
+chapters.xml	/	boolean(//para)		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	boolean(//none)		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	boolean(/doc/@id)		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	sum(/doc/chapter/@n)		number 6	equal	equal	equal	equal	equal	equal
+chapters.xml	/	sum(//@n)		number 16	equal	equal	equal	equal	equal	equal
+chapters.xml	/	sum(//none)		number 0	equal	equal	equal	equal	equal	equal
+chapters.xml	/	sum(//title)		number NaN	equal	different	equal	equal	equal	equal
+chapters.xml	/	lang('en')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	lang('en-GB')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	lang('EN')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	lang('pl')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	lang('e')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	lang('')		boolean false	equal	error	panic	equal	equal	equal
+chapters.xml	/	//para = 'b1'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para != 'b1'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para = 'zz'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para != 'zz'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//none = 'x'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//none != 'x'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//none = //none		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//none != //none		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title = //title		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title != //title		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title = //para		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title != //para		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n = 2		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n != 2		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n > 5		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n < 1		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n >= 10		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n <= 1		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	5 < //@n		boolean true	equal	different	equal	equal	equal	equal
+chapters.xml	/	1 > //@n		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n = //@n		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n > //@n		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n < //@n		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n = '10'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n = '10.0'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n = 10.0		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para = true()		boolean true	equal	different	equal	equal	equal	equal
+chapters.xml	/	//none = true()		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//none = false()		boolean true	equal	different	different	equal	equal	equal
+chapters.xml	/	//none != false()		boolean false	equal	different	equal	equal	equal	equal
+chapters.xml	/	//para != true()		boolean false	equal	different	equal	equal	equal	equal
+chapters.xml	/	//para = false()		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title > //@n		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title < 'B'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//title = $s		boolean false	equal	error	equal	equal	equal	equal
+chapters.xml	/	//para = $s		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/	//para = $n		boolean false	equal	error	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[2]/@n = $n		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/	$first = $first		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/	$first = ''		boolean false	equal	error	equal	equal	equal	equal
+chapters.xml	/	$first != ''		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/	//@n = //p:x/@a		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n < //p:x/@a		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//@n > //p:x/@a		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[title = 'B']/@n		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[title != 'B']/@n		node-set /doc[1]/chapter[1]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/	/doc/chapter[para = //para[@type]/preceding-sibling::para]/@n		node-set /doc[1]/chapter[1]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	.		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	..		node-set /doc[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	*		node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	different	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	para		node-set /doc[1]/chapter[2]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	title | para		node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	.//text()		node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/chapter[2]/title[1]/text()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	../chapter		node-set /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	../*[1]		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	./@n		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@*		node-set /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	self::chapter		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	position()		number 1	equal	different	equal	different	equal	equal
+chapters.xml	/doc/chapter[2]	last()		number 1	equal	different	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	string()		string "Bb1"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	string(.)		string "Bb1"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	string(..)		string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	name()		string "chapter"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	name(..)		string "doc"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	local-name(@n)		string "n"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(*)		number 2	equal	different	error	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(.//node())		number 6	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(preceding::*)		number 4	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(following::*)		number 10	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(ancestor::*)		number 1	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(preceding-sibling::node())		number 3	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(following-sibling::node())		number 5	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	normalize-space()		string "Bb1"	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	string-length()		number 3	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	number(@n) + 1		number 3	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n + 1		number 3	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n * @n		number 4	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	-@n		number -2	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n - 1		number 1	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n -1		number 1	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n div 0		number Infinity	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	@n mod 2		number 0	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	lang('pl')		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	lang('en')		boolean false	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	lang('PL')		boolean true	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	para/text()		node-set /doc[1]/chapter[2]/para[2]/text()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	para[lang('pl')]		node-set /doc[1]/chapter[2]/para[2]	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	//para[lang('en')]		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	//*[lang('pl')]		node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(//*[lang('en')])		number 15	equal	error	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	following-sibling::*[1]/p:x		node-set /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	preceding-sibling::*[1]/para[2]		node-set /doc[1]/chapter[1]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	/doc/chapter[.//p:x]/@n		node-set /doc[1]/chapter[3]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	../chapter[@n > current-n]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	id('d')		node-set	equal	error	error	panic	equal	different
+chapters.xml	/doc/chapter[2]	key		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	.//comment() | .//processing-instruction()		node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	comment		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	text		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	node		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	processing-instruction		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	div		node-set	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	mod		node-set	equal	equal	panic	equal	equal	equal
+chapters.xml	/doc/chapter[2]	and		node-set	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	or		node-set	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	div div div		number NaN	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	mod mod mod		number NaN	equal	equal	panic	equal	equal	equal
+chapters.xml	/doc/chapter[2]	and and and		boolean false	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	or or or		boolean false	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[2]	* * *		number NaN	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	*[1] * 2		number NaN	equal	equal	error	equal	equal	equal
+chapters.xml	/doc/chapter[2]	count(*) * count(*)		number 4	equal	different	error	equal	equal	equal
+chapters.xml	/doc/chapter[2]	. = 'Bb1'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	. = 'B'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	title = 'B'		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	title != 'B'		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	title = para		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	. = .		boolean true	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	.. = .		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	not(. = .)		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[2]	. != .		boolean false	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	.		node-set /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*		node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*[1]		node-set /doc[1]/chapter[3]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*[last()]		node-set /doc[1]/chapter[3]/x[1]	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	following-sibling::*		node-set /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	preceding::*[1]		node-set /doc[1]/chapter[3]/para[2]	equal	different	equal	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[1]		node-set /doc[1]/chapter[3]/para[2]	equal	different	equal	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[2]		node-set /doc[1]/chapter[2]/para[2]	equal	different	equal	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	preceding::para[last()]		node-set /doc[1]/chapter[1]/para[2]	equal	different	different	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	following::*[1]		node-set /doc[1]/chapter[3]/para[4]	equal	different	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	following::para		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[3]/para[4]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[1]/@n		node-set /doc[1]/chapter[3]/@n	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[last()]/@id		node-set /doc[1]/@id	equal	equal	different	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	ancestor-or-self::*[1]		node-set /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	ancestor-or-self::*[2]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	../para[position() = 2]		node-set /doc[1]/chapter[3]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	../para[. = current]		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	count(../para[. > 'c1'])		number 0	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[1]		node-set /doc[1]/chapter[3]/x[1]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[last()]		node-set /doc[1]/chapter[3]/para[4]	equal	equal	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(ancestor::* | preceding::*)[1]		node-set /doc[1]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(ancestor::*)[1]		node-set /doc[1]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(preceding::*)[1]		node-set /doc[1]/chapter[1]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::*)[1]		node-set /doc[1]/chapter[3]/x[1]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	(following::*)[last()]		node-set /doc[1]/appendix[4]/para[3]	equal	different	error	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[1]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/chapter[3]/para[2]	string(preceding::text()[1])		string "c1"	equal	equal	equal	equal	equal	different
+chapters.xml	/doc/chapter[3]/para[2]	string(following::text()[1])		string "c3"	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	.		node-set /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	..		node-set /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	name()		string "p:a"	equal	equal	different	equal	equal	equal
+chapters.xml	//p:x/@p:a	local-name()		string "a"	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	namespace-uri()		string "urn:p"	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	string()		string "7"	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	. + 1		number 8	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	../@*		node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	equal	equal	different	equal	equal	equal
+chapters.xml	//p:x/@p:a	../@a | .		node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	different
+chapters.xml	//p:x/@p:a	count(../@* | .)		number 2	equal	equal	equal	equal	equal	different
+chapters.xml	//p:x/@p:a	following::node()[1]	following-of-attribute	node-set /doc[1]/chapter[3]/x[1]/text()[1]	equal	different	panic	different	equal	different
+chapters.xml	//p:x/@p:a	preceding::node()[1]		node-set /doc[1]/text()[3]	equal	different	panic	equal	equal	different
+chapters.xml	//p:x/@p:a	ancestor::*		node-set /doc[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/x[1]	equal	equal	different	different	equal	equal
+chapters.xml	//p:x/@p:a	position()		number 1	equal	equal	equal	different	equal	equal
+chapters.xml	//p:x/@p:a	last()		number 1	equal	equal	different	equal	equal	equal
+chapters.xml	//p:x/@p:a	self::node()		node-set /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	self::p:a		node-set	equal	equal	different	equal	equal	equal
+chapters.xml	//p:x/@p:a	self::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	self::text()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	parent::p:x		node-set /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	parent::x		node-set	equal	equal	equal	equal	equal	different
+chapters.xml	//p:x/@p:a	namespace::*		node-set	equal	error	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	child::node()		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	//p:x/@p:a	descendant-or-self::node()		node-set /doc[1]/chapter[3]/x[1]/@a	equal	equal	equal	equal	equal	equal
+chapters.xml	/doc/namespace::p	.		node-set /doc[1]/namespace::p	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	..		node-set /doc[1]	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	name()		string "p"	equal	no-context	different	equal	equal	no-context
+chapters.xml	/doc/namespace::p	local-name()		string "p"	equal	no-context	different	equal	equal	no-context
+chapters.xml	/doc/namespace::p	namespace-uri()		string ""	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	string()		string "urn:p"	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	self::node()		node-set /doc[1]/namespace::p	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	self::*		node-set	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	self::p		node-set	equal	no-context	different	equal	equal	no-context
+chapters.xml	/doc/namespace::p	parent::*		node-set /doc[1]	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	parent::doc		node-set /doc[1]	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	ancestor::node()		node-set / /doc[1]	equal	no-context	equal	different	equal	no-context
+chapters.xml	/doc/namespace::p	ancestor-or-self::node()		node-set / /doc[1] /doc[1]/namespace::p	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	count(../namespace::*)		number 2	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	count(. | ../namespace::p)		number 1	equal	no-context	equal	different	equal	no-context
+chapters.xml	/doc/namespace::p	count(. | ../chapter[1]/namespace::p)		number 2	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	following::*[1]	following-of-attribute	node-set /doc[1]/chapter[1]	equal	no-context	panic	different	equal	no-context
+chapters.xml	/doc/namespace::p	child::node()		node-set	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	attribute::*		node-set	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	namespace::*		node-set	equal	no-context	equal	equal	equal	no-context
+chapters.xml	/doc/namespace::p	descendant-or-self::node()		node-set /doc[1]/namespace::p	equal	no-context	equal	equal	equal	no-context
+chapters.xml	//comment()[.='c']	.		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	..		node-set /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	string()		string "c"	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	name()		string ""	equal	different	equal	equal	equal	different
+chapters.xml	//comment()[.='c']	self::comment()		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	self::node()		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	self::*		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	//comment()[.='c']	following-sibling::node()		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	panic	equal	equal	equal
+chapters.xml	//comment()[.='c']	preceding-sibling::node()		node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]	equal	equal	panic	equal	equal	equal
+chapters.xml	//comment()[.='c']	following::node()[1]		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	different	panic	equal	equal	equal
+chapters.xml	//comment()[.='c']	preceding::node()[1]		node-set /doc[1]/chapter[2]/para[2]/text()[1]	equal	different	panic	equal	equal	different
+chapters.xml	//comment()[.='c']	ancestor::*		node-set /doc[1] /doc[1]/chapter[2]	equal	equal	different	equal	equal	equal
+chapters.xml	//comment()[.='c']	count(../node())		number 4	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	.		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	name()		string "pi"	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	local-name()		string "pi"	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	string()		string "data"	equal	different	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	self::processing-instruction()		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	self::processing-instruction('pi')		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	self::processing-instruction('x')		node-set	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	self::pi		node-set	equal	different	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	self::node()		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	preceding-sibling::node()[1]		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	panic	equal	equal	equal
+chapters.xml	//processing-instruction('pi')	ancestor-or-self::node()		node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m)		string "  lead bold mid <cd> tail & Aitdeep  \n"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/b)		string "bold"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/i)		string "itdeep"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/s)		string " "	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/e)		string ""	equal	equal	equal	equal	equal	equal
+mixed.xml	/	count(/m/text())		number 4	equal	equal	different	equal	equal	different
+mixed.xml	/	count(/m/node())		number 10	equal	equal	different	equal	equal	different
+mixed.xml	/	count(//text())		number 8	equal	equal	different	equal	equal	different
+mixed.xml	/	/m/text()		node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4]	equal	equal	different	equal	equal	different
+mixed.xml	/	/m/text()[1]		node-set /m[1]/text()[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/text()[2]		node-set /m[1]/text()[2]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/text()[3]		node-set /m[1]/text()[3]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/text()[last()]		node-set /m[1]/text()[4]	equal	equal	different	equal	equal	different
+mixed.xml	/	string(/m/text()[1])		string "  lead "	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/text()[2])		string " mid <cd> tail & A"	equal	different	different	equal	equal	different
+mixed.xml	/	string(/m/text()[3])		string " "	equal	different	different	equal	equal	different
+mixed.xml	/	string-length(/m/text()[2])		number 18	equal	different	different	equal	equal	different
+mixed.xml	/	normalize-space(/m)		string "lead bold mid <cd> tail & Aitdeep"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	normalize-space(/m/text()[2])		string "mid <cd> tail & A"	equal	different	different	equal	equal	different
+mixed.xml	/	normalize-space(/m/s)		string ""	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//b		node-set /m[1]/b[1] /m[1]/i[2]/b[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//b[1]		node-set /m[1]/b[1] /m[1]/i[2]/b[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	(//b)[2]		node-set /m[1]/i[2]/b[1]	equal	equal	error	equal	equal	different
+mixed.xml	/	//i/b		node-set /m[1]/i[2]/b[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/i/node()		node-set /m[1]/i[2]/b[1] /m[1]/i[2]/text()[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/e		node-set /m[1]/e[3] /m[1]/e[4]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/e[1] = /m/e[2]		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/e = ''		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/e != ''		boolean false	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string(/m/e[1]) = string(/m/e[2])		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/s = ' '		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/s/text()		node-set /m[1]/s[5]/text()[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//text()[not(normalize-space())]		node-set /m[1]/s[5]/text()[1] /m[1]/text()[3] /m[1]/text()[4]	equal	different	different	equal	equal	different
+mixed.xml	/	count(//text()[not(normalize-space())])		number 3	equal	different	different	equal	equal	equal
+mixed.xml	/	/m/n		node-set	equal	different	equal	equal	equal	different
+mixed.xml	/	/m/d:n		node-set /m[1]/n[6]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/o		node-set /m[1]/n[6]/o[1]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/d:o		node-set	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/p:r		node-set /m[1]/n[6]/r[2]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/*		node-set /m[1]/n[6]/o[1] /m[1]/n[6]/r[2]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/*		node-set /m[1]/b[1] /m[1]/e[3] /m[1]/e[4] /m[1]/i[2] /m[1]/n[6] /m[1]/s[5]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/@a		node-set /m[1]/n[6]/@a	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/o/@b		node-set /m[1]/n[6]/o[1]/@b	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/p:r/@p:b		node-set /m[1]/n[6]/r[2]/@b	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/p:r/@b		node-set /m[1]/n[6]/r[2]/@b	equal	equal	equal	equal	equal	different
+mixed.xml	/	/m/d:n/p:r/@*		node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@b	equal	different	different	equal	equal	equal
+mixed.xml	/	namespace-uri(/m/*[last()])		string "urn:d"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	namespace-uri(/m/*[last()]/*[1])		string ""	equal	equal	equal	equal	equal	equal
+mixed.xml	/	namespace-uri(/m/*[last()]/*[2])		string "urn:p"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	namespace-uri(/m/*[last()]/@a)		string ""	equal	equal	equal	equal	equal	equal
+mixed.xml	/	name(/m/*[last()])		string "n"	equal	equal	different	equal	equal	equal
+mixed.xml	/	name(/m/*[last()]/*[2])		string "p:r"	equal	equal	different	equal	equal	equal
+mixed.xml	/	name(/m/*[last()]/*[2]/@*[1])		string "p:b"	equal	different	different	equal	equal	equal
+mixed.xml	/	name(/m/*[last()]/*[2]/@*[2])		string "b"	equal	different	different	equal	equal	equal
+mixed.xml	/	local-name(/m/*[last()]/*[2])		string "r"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/d:n/namespace::*		node-set /m[1]/n[6]/namespace:: /m[1]/n[6]/namespace::xml	equal	error	different	equal	equal	different
+mixed.xml	/	/m/d:n/o/namespace::*	undeclared-default-namespace	node-set /m[1]/n[6]/o[1]/namespace::xml	equal	error	equal	different	equal	different
+mixed.xml	/	/m/d:n/p:r/namespace::*		node-set /m[1]/n[6]/r[2]/namespace:: /m[1]/n[6]/r[2]/namespace::p /m[1]/n[6]/r[2]/namespace::xml	equal	error	different	equal	equal	different
+mixed.xml	/	count(/m/d:n/namespace::*)		number 2	equal	panic	equal	equal	equal	different
+mixed.xml	/	count(/m/d:n/o/namespace::*)	undeclared-default-namespace	number 1	equal	panic	equal	different	equal	different
+mixed.xml	/	count(/m/d:n/p:r/namespace::*)		number 3	equal	panic	equal	equal	equal	different
+mixed.xml	/	count(/m/namespace::*)		number 1	equal	panic	equal	equal	equal	different
+mixed.xml	/	name(/m/d:n/namespace::*[. = 'urn:d'])		string ""	equal	error	equal	equal	equal	equal
+mixed.xml	/	string(/m/d:n/namespace::*[name() = ''])		string "urn:d"	equal	error	different	equal	equal	different
+mixed.xml	/	/m/d:n/p:r/namespace::p/..		node-set /m[1]/n[6]/r[2]	equal	panic	equal	equal	equal	different
+mixed.xml	/	//*[namespace-uri() = 'urn:d']		node-set /m[1]/n[6]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//*[namespace-uri() = '']		node-set /m[1] /m[1]/b[1] /m[1]/e[3] /m[1]/e[4] /m[1]/i[2] /m[1]/i[2]/b[1] /m[1]/n[6]/o[1] /m[1]/s[5]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//@*[namespace-uri() != '']		node-set /m[1]/n[6]/r[2]/@b	equal	different	different	equal	equal	equal
+mixed.xml	/	//*[name() = 'p:r']		node-set /m[1]/n[6]/r[2]	equal	equal	different	equal	equal	equal
+mixed.xml	/	//*[local-name() = 'r']		node-set /m[1]/n[6]/r[2]	equal	equal	equal	equal	equal	equal
+mixed.xml	/	contains(/m, 'tail & A')		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	contains(/m, '<cd>')		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	substring-before(/m, '<')		string "  lead bold mid "	equal	equal	equal	equal	equal	equal
+mixed.xml	/	substring-after(/m, '>')		string " tail & Aitdeep  \n"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	starts-with(/m, '  lead')		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	translate(/m/b, 'bold', 'BOLD')		string "BOLD"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	concat(/m/b, '-', /m/i/b)		string "bold-deep"	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string-length(/m)		number 38	equal	equal	equal	equal	equal	equal
+mixed.xml	/	string-length(/m/b)		number 4	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/b = 'bold'		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/b/text() = 'bold'		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/i = 'itdeep'		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//b = 'deep'		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	//b != 'deep'		boolean true	equal	equal	equal	equal	equal	equal
+mixed.xml	/	/m/i/text() = 'it'		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	sum(/nums/v[1] | /nums/v[2])		number 3.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	sum(/nums/v[position() < 4])		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	sum(/nums/v[position() < 5])		number 4.5	equal	different	equal	different	equal	equal
+numbers.xml	/	sum(/nums/v)		number NaN	equal	different	equal	equal	equal	equal
+numbers.xml	/	sum(/nums/w/@a)		number 5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	sum(/nums/w/@*)		number 18	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[1])		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[2])		number 2.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[3])		number -3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[4])		number 4	equal	equal	equal	different	equal	equal
+numbers.xml	/	number(/nums/v[5])	exponent	number NaN	equal	different	different	different	different	different
+numbers.xml	/	number(/nums/v[6])		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[7])		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[8])		number NaN	equal	different	different	different	different	different
+numbers.xml	/	number(/nums/v[9])		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[10])		number 5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[11])		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[12])		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[15])		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/v[16])		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/big)	number-format	number 123456789012345677877719597056	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(/nums/small)	number-format	number 0.000000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(number(/nums/big))	number-format	string "123456789012345677877719597056"	equal	different	different	different	different	different
+numbers.xml	/	string(number(/nums/small))	number-format	string "0.000000001"	equal	equal	different	equal	different	different
+numbers.xml	/	/nums/big + 1	number-format	number 123456789012345677877719597056	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/small * 2	number-format	number 0.000000002	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[11] = 0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[11] = /nums/v[12]		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div /nums/v[11]		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div /nums/v[12]		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div number(/nums/v[11])		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1 div number(/nums/v[11]))		string "-Infinity"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v = 1000	exponent	boolean false	equal	different	different	different	different	different
+numbers.xml	/	/nums/v = 4		boolean true	equal	equal	equal	different	equal	equal
+numbers.xml	/	/nums/v = ' 4 '		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v = '4'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v > 999	exponent	boolean false	equal	different	different	different	different	different
+numbers.xml	/	/nums/v < -2		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v >= 10		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v <= -3		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[. > 2]	exponent	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]	equal	different	different	different	different	different
+numbers.xml	/	/nums/v[. < 2]		node-set /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[1] /nums[1]/v[3] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[. >= 9]	exponent	node-set /nums[1]/v[13] /nums[1]/v[14]	equal	different	different	different	different	different
+numbers.xml	/	/nums/v[. = 0]		node-set /nums[1]/v[11] /nums[1]/v[12]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]	equal	different	different	different	different	different
+numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]	equal	different	different	different	different	different
+numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]	equal	different	different	different	different	different
+numbers.xml	/	count(/nums/v[. = .])		number 16	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[13] > /nums/v[14]		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[13] < /nums/v[14]		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(/nums/v[13]) > string(/nums/v[14])		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[13] = 10		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a < @b]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a = @b]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a > @b]		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a <= @b]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a < /nums/w/@b		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a > /nums/w/@b		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a = /nums/w/@b		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@a + /nums/w[1]/@b		number 12	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a + /nums/w/@b		number 12	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2] + /nums/v[3]		number -0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2] * /nums/v[3]		number -7.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2] div /nums/v[3]	number-format	number -0.8333333333333334	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2] mod /nums/v[3]		number 2.5	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/v[3] mod /nums/v[2]		number -0.5	equal	equal	different	equal	equal	equal
+numbers.xml	/	-/nums/v[3]		number 3	equal	equal	error	equal	equal	equal
+numbers.xml	/	- /nums/v[2]		number -2.5	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[6] + 1		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[7] + 1		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[4] + 1		number 5	equal	equal	equal	different	equal	equal
+numbers.xml	/	floor(/nums/v[2])		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(/nums/v[2])		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(/nums/v[2])		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(/nums/v[3])		number -3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(/nums/v[6])		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(/nums/v[9])		number 1	equal	equal	different	different	equal	equal
+numbers.xml	/	round(/nums/v[11])		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div round(/nums/v[11])		number -Infinity	equal	equal	different	different	equal	different
+numbers.xml	/	/nums/v[/nums/w[1]/@a]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[number(/nums/w[1]/@a)]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[/nums/w/@a]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position() = /nums/w/@a]		node-set /nums[1]/v[2] /nums[1]/v[3]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/v[last() - 1]		node-set /nums[1]/v[15]	equal	equal	panic	equal	equal	equal
+numbers.xml	/	/nums/v[last() div 2]		node-set /nums[1]/v[8]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[floor(last() div 2)]		node-set /nums[1]/v[8]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position() = last() or position() = 1]		node-set /nums[1]/v[16] /nums[1]/v[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/v[position() > 2][position() < 3]		node-set /nums[1]/v[3] /nums[1]/v[4]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position() < 3][position() > 1]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position() > 2 and position() < 5]		node-set /nums[1]/v[3] /nums[1]/v[4]	equal	equal	different	equal	equal	equal
+numbers.xml	/	(/nums/v)[position() > 14]		node-set /nums[1]/v[15] /nums[1]/v[16]	equal	equal	error	equal	equal	different
+numbers.xml	/	/nums/v[. = 1 or . = 9][2]		node-set /nums[1]/v[14]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[.= /nums/w/@a + 7]		node-set /nums[1]/v[14]	equal	equal	equal	equal	equal	equal
+ids.xml	/	id('a')		node-set /list[1]/item[1]	equal	error	error	panic	equal	equal
+ids.xml	/	id('b')		node-set /list[1]/item[2]	equal	error	error	panic	equal	equal
+ids.xml	/	id('c')		node-set /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id('x')		node-set	equal	error	error	panic	equal	different
+ids.xml	/	id('zz')		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id('')		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id('a b')		node-set /list[1]/item[1] /list[1]/item[2]	equal	error	error	panic	equal	equal
+ids.xml	/	id('b a')		node-set /list[1]/item[1] /list[1]/item[2]	equal	error	error	panic	equal	equal
+ids.xml	/	id(' a   c ')	id-whitespace	node-set /list[1]/item[1] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id('a a a')		node-set /list[1]/item[1]	equal	error	error	panic	equal	equal
+ids.xml	/	id('a zz c')		node-set /list[1]/item[1] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/refs)		node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/refs[1])		node-set /list[1]/item[1] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/refs[2])		node-set /list[1]/item[2]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/item/@ref)		node-set /list[1]/item[1]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/item)		node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/item[1])		node-set /list[1]/item[2]	equal	error	error	panic	equal	equal
+ids.xml	/	id(1)		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id(true())		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id('a')/@id		node-set /list[1]/item[1]/@id	equal	error	error	panic	equal	equal
+ids.xml	/	id('b')/@ref		node-set /list[1]/item[2]/@ref	equal	error	error	panic	equal	equal
+ids.xml	/	id(id('b')/@ref)		node-set /list[1]/item[1]	equal	error	error	panic	equal	equal
+ids.xml	/	id('a') | id('c')		node-set /list[1]/item[1] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	id('c a')[1]	id-order	node-set /list[1]/item[1]	equal	error	error	panic	different	different
+ids.xml	/	id('c a')[last()]	id-order	node-set /list[1]/item[3]	equal	error	error	panic	different	different
+ids.xml	/	count(id('a b c'))		number 3	equal	error	error	panic	equal	equal
+ids.xml	/	id('b')/preceding-sibling::*		node-set /list[1]/item[1]	equal	error	error	panic	equal	equal
+ids.xml	/	id('a')/following-sibling::item		node-set /list[1]/item[2] /list[1]/item[3]	equal	error	error	panic	equal	equal
+ids.xml	/	string(id('c'))		string "a  c"	equal	error	error	panic	equal	equal
+ids.xml	/	id('A')		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id(/list/other/@id)		node-set	equal	error	error	panic	equal	different
+ids.xml	/	//item[@id = 'b']		node-set /list[1]/item[2]	equal	equal	equal	equal	equal	equal
+ids.xml	/	//*[@id][last()]		node-set /list[1]/other[4]	equal	equal	equal	equal	equal	equal
+ids.xml	/	id(/none)		node-set	equal	error	error	panic	equal	equal
+ids.xml	/	id('a', 'b')		error	equal	equal	equal	panic	equal	accepted
+ids.xml	/	id()		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	1		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1.0		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1.5		number 1.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	.5		number 0.5	equal	equal	different	equal	equal	equal
+numbers.xml	/	5.		number 5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.5		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	00.5		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-1		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	--1		number 1	equal	equal	different	error	equal	equal
+numbers.xml	/	---1		number -1	equal	equal	different	error	equal	equal
+numbers.xml	/	- 1		number -1	equal	equal	different	equal	equal	equal
+numbers.xml	/	-0		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-0.0		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 + 1		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 - 1		number 0	equal	equal	panic	equal	equal	equal
+numbers.xml	/	1 -1		number 0	equal	equal	different	equal	equal	equal
+numbers.xml	/	1- 1		number 0	equal	equal	panic	equal	equal	equal
+numbers.xml	/	1-1		number 0	equal	equal	different	equal	equal	equal
+numbers.xml	/	2 * 3		number 6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	6 div 4		number 1.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	6 div 3		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	7 mod 3		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-7 mod 3		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	7 mod -3		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-7 mod -3		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	7.5 mod 2		number 1.5	equal	equal	different	equal	equal	equal
+numbers.xml	/	7 mod 2.5		number 2	equal	equal	different	equal	equal	equal
+numbers.xml	/	5 mod 0		number NaN	equal	equal	panic	equal	equal	equal
+numbers.xml	/	0 mod 5		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-0 mod 5		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 0		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-1 div 0		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div -0		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-1 div -0		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 3	number-format	number 0.3333333333333333	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 div 3	number-format	number 0.6666666666666666	equal	equal	equal	equal	equal	equal
+numbers.xml	/	10 div 3	number-format	number 3.3333333333333335	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 7	number-format	number 0.14285714285714285	equal	equal	equal	equal	equal	equal
+numbers.xml	/	100 div 7	number-format	number 14.285714285714286	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 1000		number 0.001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 1000000	number-format	number 0.000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 10000000	number-format	number 0.0000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 3000000	number-format	number 0.00000033333333333333335	equal	equal	equal	equal	equal	equal
+numbers.xml	/	123456789		number 123456789	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1234567890123	number-format	number 1234567890123	equal	equal	equal	equal	equal	equal
+numbers.xml	/	12345678901234567890	number-format	number 12345678901234567168	equal	equal	equal	equal	equal	equal
+numbers.xml	/	123456789012345678901234567890	number-format	number 123456789012345677877719597056	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.000001	number-format	number 0.000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.0000001	number-format	number 0.0000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.00000001	number-format	number 0.00000001	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.1 + 0.2	number-format	number 0.30000000000000004	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.1 * 3	number-format	number 0.30000000000000004	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1.1 * 1.1	number-format	number 1.2100000000000002	equal	equal	equal	equal	equal	equal
+numbers.xml	/	3.3 div 1.1	number-format	number 2.9999999999999996	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 3 * 3		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0.30000000000000004	number-format	number 0.30000000000000004	equal	equal	equal	equal	equal	equal
+numbers.xml	/	100000000000000000000	number-format	number 100000000000000000000	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1000000000000000000000	number-format	number 1000000000000000000000	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1000000000000000000000000	number-format	number 999999999999999983222784	equal	equal	equal	equal	equal	equal
+numbers.xml	/	123456.789		number 123456.789	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1e3	exponent	error	equal	accepted	panic	equal	accepted	equal
+numbers.xml	/	1E3	exponent	error	equal	accepted	panic	equal	accepted	equal
+numbers.xml	/	1.e3	exponent	error	equal	accepted	panic	equal	accepted	equal
+numbers.xml	/	0x10		error	equal	accepted	panic	equal	equal	equal
+numbers.xml	/	1 + 2 * 3		number 7	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(1 + 2) * 3		number 9	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 - 2 - 3		number -4	equal	equal	panic	equal	equal	equal
+numbers.xml	/	1 - (2 - 3)		number 2	equal	equal	panic	equal	equal	equal
+numbers.xml	/	8 div 2 div 2		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	8 div (2 div 2)		number 8	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 * 3 mod 4		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 * (3 mod 4)		number 6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-2 * 3		number -6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	- 2 * - 3		number 6	equal	equal	different	equal	equal	equal
+numbers.xml	/	1 + -1		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 --1		number 2	equal	equal	different	equal	equal	equal
+numbers.xml	/	4 div 2 * 3		number 6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	7 mod 4 mod 2		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 + 3 = 5		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 = 2		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 != 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 != 2		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 < 2		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 < 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 <= 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 >= 2		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 > 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 < 2 < 3		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	3 > 2 > 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	3 > 2 > 0		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	1 = 1 = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 = 2 = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 < 2 = true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(1 < 2) = true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 = true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 = false()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 = true()		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	'a' = 'a'		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' = 'b'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' != 'a'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' < 'b'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'1' < '2'		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'2' > '10'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' = true()		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	'' = false()		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	'' = true()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'false' = false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'1' = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'1.0' = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	' 1 ' = 1		boolean true	equal	equal	equal	different	equal	equal
+numbers.xml	/	'1' = '1.0'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' = 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' != 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' < 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' > 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' <= 'x'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'x' >= 'x'		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0 = 0 div 0		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0 != 0 div 0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0 < 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0 > 1		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 0 = 1 div 0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 0 > 1000000		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	-1 div 0 < -1000000		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div 0 = -1 div 0		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 = -0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() = 1		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() > false()		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	true() < false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() >= true()		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	false() < 1		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	true() and false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() or false()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	false() or false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() and true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 and 0		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 or 0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' and ''		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a' or ''		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 or ''		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	0 div 0 or 0		boolean false	equal	different	different	equal	equal	equal
+numbers.xml	/	1 or 1 div 0		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() or unknown-element		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	false() and unknown-element		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() and false() or true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true() or false() and false()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(true() or false()) and false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 = 1 and 2 = 2		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 = 2 or 2 = 2		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(true())		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(false())		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(0)		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	not('')		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	not('0')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not('false')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(0 div 0)		boolean true	equal	different	different	equal	equal	equal
+numbers.xml	/	not(1 div 0)		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(-0)		boolean true	equal	different	equal	equal	equal	equal
+numbers.xml	/	boolean(0)		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(1)		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(-1)		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(0.0001)		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(0 div 0)		boolean false	equal	different	different	equal	equal	equal
+numbers.xml	/	boolean(1 div 0)		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean('')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(' ')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean('0')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean('false')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(true())		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	boolean(false())		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	true()		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	false()		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('1')		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(' 1 ')		number 1	equal	equal	equal	different	equal	equal
+numbers.xml	/	number('1.5')		number 1.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('-1.5')		number -1.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('- 1.5')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('+1')		number NaN	equal	different	different	different	different	different
+numbers.xml	/	number('1e3')	exponent	number NaN	equal	different	different	different	different	different
+numbers.xml	/	number('1E3')	exponent	number NaN	equal	different	different	different	different	different
+numbers.xml	/	number('.5')		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('5.')		number 5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('.')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('-.5')		number -0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('-')	lone-minus	number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(' ')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('abc')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('1abc')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('1 2')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('0x10')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('Infinity')		number NaN	equal	different	different	different	different	different
+numbers.xml	/	number('-Infinity')		number NaN	equal	different	different	different	different	different
+numbers.xml	/	number('NaN')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('00012')		number 12	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('12.00')		number 12	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('1,5')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('１')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(true())		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(false())		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number(1)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	number('-0')		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div number('-0')		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1)		string "1"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1.0)		string "1"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1.5)		string "1.5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(-1.5)		string "-1.5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0)		string "0"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(-0)		string "0"	equal	equal	different	equal	equal	different
+numbers.xml	/	string(0.5)		string "0.5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(-0.5)		string "-0.5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(100)		string "100"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1 div 0)		string "Infinity"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(-1 div 0)		string "-Infinity"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0 div 0)		string "NaN"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1 div 3)	number-format	string "0.3333333333333333"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(2 div 3)	number-format	string "0.6666666666666666"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(1 div 7)	number-format	string "0.14285714285714285"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(123456789012)	number-format	string "123456789012"	equal	equal	different	equal	different	equal
+numbers.xml	/	string(1234567890123456)	number-format	string "1234567890123456"	equal	equal	different	equal	different	equal
+numbers.xml	/	string(12345678901234567890)	number-format	string "12345678901234567168"	equal	different	different	different	different	different
+numbers.xml	/	string(123456789012345678901234567890)	number-format	string "123456789012345677877719597056"	equal	different	different	different	different	different
+numbers.xml	/	string(0.1)		string "0.1"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0.01)		string "0.01"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0.001)		string "0.001"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0.0001)		string "0.0001"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(0.00001)		string "0.00001"	equal	equal	different	equal	equal	different
+numbers.xml	/	string(0.000001)	number-format	string "0.000001"	equal	equal	different	equal	different	different
+numbers.xml	/	string(0.0000001)	number-format	string "0.0000001"	equal	equal	different	equal	different	different
+numbers.xml	/	string(0.00000000001)	number-format	string "0.00000000001"	equal	equal	different	equal	different	different
+numbers.xml	/	string(0.1 + 0.2)	number-format	string "0.30000000000000004"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(1.1 * 1.1)	number-format	string "1.2100000000000002"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(1e3)	exponent	error	equal	equal	panic	equal	accepted	equal
+numbers.xml	/	string(1000000)		string "1000000"	equal	equal	different	equal	equal	equal
+numbers.xml	/	string(10000000)		string "10000000"	equal	equal	different	equal	equal	equal
+numbers.xml	/	string(100000000000000000000)	number-format	string "100000000000000000000"	equal	equal	different	different	different	equal
+numbers.xml	/	string(1000000000000000000000)	number-format	string "1000000000000000000000"	equal	equal	different	different	different	different
+numbers.xml	/	string(1 div 1000000000)	number-format	string "0.000000001"	equal	equal	different	equal	different	different
+numbers.xml	/	string(999999999999999)	number-format	string "999999999999999"	equal	equal	different	equal	different	equal
+numbers.xml	/	string(9999999999999999)	number-format	string "10000000000000000"	equal	equal	different	equal	different	equal
+numbers.xml	/	string(0.3)		string "0.3"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(2.5)		string "2.5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1.25)		string "1.25"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(3.14159265358979)		string "3.14159265358979"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(3.141592653589793)		string "3.141592653589793"	equal	equal	equal	equal	different	equal
+numbers.xml	/	string(true())		string "true"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(false())		string "false"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string('x')		string "x"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string('')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string(1 = 1)		string "true"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(1.5)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(-1.5)		number -2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(1)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(-0.5)		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(0.5)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(0 div 0)		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(1 div 0)		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(-1 div 0)		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor('1.9')		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor('x')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(1.5)		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(-1.5)		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(1)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(-0.5)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div ceiling(-0.5)		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(0.5)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(0 div 0)		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	ceiling(1 div 0)		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(1.5)		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(2.5)		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(-1.5)		number -1	equal	equal	different	equal	equal	equal
+numbers.xml	/	round(-2.5)		number -2	equal	equal	different	equal	equal	equal
+numbers.xml	/	round(1.4)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(1.6)		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(-1.4)		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(-1.6)		number -2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(0.5)		number 1	equal	equal	different	different	equal	equal
+numbers.xml	/	round(-0.5)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div round(-0.5)		number -Infinity	equal	equal	different	different	equal	different
+numbers.xml	/	round(-0.4)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div round(-0.4)		number -Infinity	equal	equal	different	different	equal	different
+numbers.xml	/	round(-0.6)		number -1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(0.4)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div round(0.4)		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(0)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(-0)		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 div round(-0)		number -Infinity	equal	equal	different	different	equal	different
+numbers.xml	/	round(0 div 0)		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(1 div 0)		number Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(-1 div 0)		number -Infinity	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(0.49999999999999994)		number 0	equal	equal	equal	different	different	different
+numbers.xml	/	round(4503599627370497)	number-format	number 4503599627370497	equal	equal	different	different	different	different
+numbers.xml	/	round(-4503599627370497)	number-format	number -4503599627370497	equal	equal	different	different	different	different
+numbers.xml	/	round(1234567.5)		number 1234568	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round('2.5')		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round('x')		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round(true())		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat('a', 'b')		string "ab"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat('a', 'b', 'c')		string "abc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat('a', 1, true())		string "a1true"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat('', '')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat(1 div 0, 0 div 0)		string "InfinityNaN"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	concat('a')		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	concat()		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	starts-with('abc', 'ab')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	starts-with('abc', 'bc')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	starts-with('abc', '')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	starts-with('', '')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	starts-with('', 'a')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	starts-with(123, 12)		boolean true	equal	error	equal	equal	equal	equal
+numbers.xml	/	contains('abc', 'b')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('abc', 'd')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('abc', '')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('', '')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('', 'a')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('abc', 'abc')		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('abc', 'abcd')		boolean false	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains(123, 2)		boolean true	equal	error	equal	equal	equal	equal
+numbers.xml	/	substring-before('1999/04/01', '/')		string "1999"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('abc', 'c')		string "ab"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('abc', 'a')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('abc', 'd')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('abc', '')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('', 'a')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-before('aXbXc', 'X')		string "a"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('1999/04/01', '/')		string "04/01"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('1999/04/01', '19')		string "99/04/01"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('abc', 'a')		string "bc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('abc', 'c')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('abc', 'd')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('abc', '')		string "abc"	equal	different	equal	equal	equal	equal
+numbers.xml	/	substring-after('', 'a')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('aXbXc', 'X')		string "bXc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2, 3)		string "234"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2)		string "2345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1.5, 2.6)		string "234"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 0, 3)		string "12"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 0 div 0, 3)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1, 0 div 0)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -42, 1 div 0)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -1 div 0, 1 div 0)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1 div 0)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -1 div 0)		string "12345"	equal	equal	equal	different	equal	different
+numbers.xml	/	substring('12345', 0)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 5)		string "5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 6)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 5, 1)		string "5"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 5, 0)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 5, -1)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1, 5)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1, 6)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -1)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -1, 3)		string "1"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', -1, 2)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2.5)		string "345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2.4)		string "2345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2.5, 1)		string "3"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 1.5)		string "2345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 0.5)		string "12345"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 0.5, 1)		string "1"	equal	equal	different	different	equal	equal
+numbers.xml	/	substring('12345', 0.4, 1)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2, 1.5)		string "23"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2, 1.4)		string "2"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', 2, 0.5)		string "2"	equal	equal	different	different	equal	equal
+numbers.xml	/	substring('12345', 2, 0.4)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('12345', '2', '3')		string "234"	equal	error	equal	equal	equal	equal
+numbers.xml	/	substring('', 1)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('', 1, 1)		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('żółw', 2, 2)		string "ół"	equal	equal	different	equal	equal	equal
+numbers.xml	/	substring('żółw', 4)		string "w"	equal	equal	different	equal	equal	equal
+numbers.xml	/	substring('a😀b', 2, 1)		string "😀"	equal	equal	different	equal	equal	equal
+numbers.xml	/	substring('a😀b', 3)		string "b"	equal	equal	different	equal	equal	equal
+numbers.xml	/	string-length('')		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string-length('abc')		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string-length('żółw')		number 4	equal	equal	different	equal	equal	equal
+numbers.xml	/	string-length('a😀b')		number 3	equal	equal	different	equal	equal	equal
+numbers.xml	/	string-length(12345)		number 5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string-length(true())		number 4	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string-length(1 div 0)		number 8	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space('  a  b  ')		string "a b"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space('a')		string "a"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space('')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space('   ')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space('a b')		string "a b"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space(' a b ')		string "a b"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	normalize-space(12)		string "12"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('bar', 'abc', 'ABC')		string "BAr"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('--aaa--', 'abc-', 'ABC')		string "AAA"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('abc', '', 'x')		string "abc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('abc', 'abc', '')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('abc', 'aa', 'xy')		string "xbc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('abc', 'ab', 'xyz')		string "xyc"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('abc', 'cba', 'abc')		string "cba"	equal	equal	different	equal	equal	equal
+numbers.xml	/	translate('', 'a', 'b')		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('żółw', 'żół', 'zol')		string "zolw"	equal	equal	different	equal	equal	equal
+numbers.xml	/	translate('abc', 'b', 'ż')		string "ażc"	equal	equal	different	equal	equal	equal
+numbers.xml	/	translate('a😀b', '😀', '!')		string "a!b"	equal	equal	different	equal	equal	equal
+numbers.xml	/	translate(123, 2, 5)		string "153"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('aaa', 'a', 'aa')		string "aaa"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1+1		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 +1		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1+ 1		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2*3		number 6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 *3		number 6	equal	equal	equal	equal	equal	equal
+numbers.xml	/	4div2	operator-name	error	equal	accepted	accepted	accepted	equal	equal
+numbers.xml	/	4 div2	operator-name	error	equal	accepted	accepted	accepted	equal	equal
+numbers.xml	/	4 div 2		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	4 mod2	operator-name	error	equal	accepted	accepted	accepted	equal	equal
+numbers.xml	/	(1)		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	((1))		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(((1 + 2)))		number 3	equal	equal	equal	equal	equal	equal
+numbers.xml	/	( 1 )		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a'		string "a"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	"a"		string "a"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'a"b'		string "a\"b"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	"a'b"		string "a'b"	equal	equal	equal	equal	equal	equal
+numbers.xml	/	''		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	""		string ""	equal	equal	equal	equal	equal	equal
+numbers.xml	/	'unterminated		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	"unterminated		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 +		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	+ 1		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	* 1		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	1 *		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	1 div		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	div 1		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	1 =		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	= 1		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	1 !		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	1 ! = 1		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	1 == 1		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	1 <> 2		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	1 && 2		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1 || 2		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	!1		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	()		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	(		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	)		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(1		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1)		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	[1]		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	1[1]		error	equal	accepted	equal	panic	equal	equal
+numbers.xml	/	'a'[1]		error	equal	accepted	equal	panic	equal	equal
+numbers.xml	/	(1)[1]		error	equal	accepted	equal	panic	equal	equal
+numbers.xml	/	(//v)[1][1]		node-set /nums[1]/v[1]	equal	equal	error	equal	equal	different
+numbers.xml	/	//v[1][1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v]		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	/nums/v[]		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums//		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	//		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums///v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/ /v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/ nums / v [ 1 ]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums /v		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/ nums		node-set /nums[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	nums/v		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	nums / v		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v [1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[ 1 ]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position()=1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position( ) = 1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[position () = 1]		node-set /nums[1]/v[1]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[position		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child::v[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child :: v[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child ::v[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child:: v[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child:v		error	equal	equal	accepted	equal	accepted	accepted
+numbers.xml	/	/nums/unknown::v		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/child::		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/@		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/@@a		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@ a		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/attribute::a		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/attribute::*		node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/..		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/...		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	/nums/.		node-set /nums[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/./v[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/.		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/..		node-set /nums[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/../..		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/../../..		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	.		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	..		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	...		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	.1		number 0.1	equal	equal	different	equal	equal	equal
+numbers.xml	/	1.		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	..1		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	1..		error	equal	accepted	panic	equal	equal	equal
+numbers.xml	/	.[1]		error	equal	accepted	accepted	accepted	equal	accepted
+numbers.xml	/	..[1]		error	equal	accepted	accepted	accepted	equal	accepted
+numbers.xml	/	./.		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/.		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/./nums		node-set /nums[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/.[1]		error	equal	accepted	accepted	accepted	equal	accepted
+numbers.xml	/	/nums/v[1]/..[1]		error	equal	accepted	accepted	accepted	equal	accepted
+numbers.xml	/	self::node()[1]		node-set /	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*		node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/…	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/ *		node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/…	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/* [1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/**		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/*/*		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(/nums/*) * 2		number 40	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(/nums/*)*2		number 40	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2 * count(/nums/*)		number 40	equal	equal	equal	equal	equal	equal
+numbers.xml	/	2*count(/nums/*)		number 40	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(/nums/*)* 2		number 40	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a*2		number 4	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@a * 2		number 4	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@a*2		number 4	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@*		node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@* * 2		number 4	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] div 2		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] div2	operator-name	error	equal	accepted	accepted	accepted	equal	equal
+numbers.xml	/	/nums/v[1]div 2		number 0.5	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/div		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/div div 2		number NaN	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] mod 2		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/mod		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/and		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/or		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] and /nums/v[2]		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] or /nums/none		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]and /nums/v[2]		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] and/nums/v[2]		boolean true	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] | /nums/v[2]		node-set /nums[1]/v[1] /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]|/nums/v[2]		node-set /nums[1]/v[1] /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] |		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	| /nums/v[1]		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/v[1] | 1		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	1 | /nums/v[1]		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	'a' | 'b'		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1] | /nums/v[2] | /nums/v[3]		node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(/nums/v[1] | /nums/v[2])/..		node-set /nums[1]	equal	different	different	equal	equal	equal
+numbers.xml	/	(/nums/v[1] | /nums/v[2])[2]		node-set /nums[1]/v[2]	equal	equal	error	equal	equal	different
+numbers.xml	/	(/nums/v)[2]		node-set /nums[1]/v[2]	equal	equal	error	equal	equal	different
+numbers.xml	/	(/nums/v)/text()		node-set /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()…	equal	equal	different	equal	equal	equal
+numbers.xml	/	(/nums)/v[2]		node-set /nums[1]/v[2]	equal	equal	different	equal	equal	equal
+numbers.xml	/	(/nums/v)[1]/text()		node-set /nums[1]/v[1]/text()[1]	equal	equal	error	equal	equal	different
+numbers.xml	/	(/nums/v)//text()		node-set /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()…	equal	equal	different	equal	equal	equal
+numbers.xml	/	(1)/v		error	equal	accepted	accepted	panic	equal	equal
+numbers.xml	/	1/v		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	'a'/v		error	equal	accepted	accepted	equal	equal	equal
+numbers.xml	/	$first/v[1]		node-set /nums[1]/v[1]	equal	error	different	equal	equal	equal
+numbers.xml	/	$first//v[1]		node-set /nums[1]/v[1]	equal	error	different	equal	equal	equal
+numbers.xml	/	$first[1]		node-set /nums[1]	equal	error	error	equal	equal	equal
+numbers.xml	/	$first [1]		node-set /nums[1]	equal	error	error	equal	equal	equal
+numbers.xml	/	$ first		error	equal	equal	equal	accepted	equal	equal
+numbers.xml	/	$first/		error	equal	equal	accepted	accepted	equal	equal
+numbers.xml	/	$		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	$1		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	$unknown		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	$n		number 2	equal	error	equal	equal	equal	equal
+numbers.xml	/	$n + 1		number 3	equal	error	equal	equal	equal	equal
+numbers.xml	/	$n+1		number 3	equal	error	equal	equal	equal	equal
+numbers.xml	/	$n -1		number 1	equal	error	different	equal	equal	equal
+numbers.xml	/	$n-1		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	$n - 1		number 1	equal	error	different	equal	equal	equal
+numbers.xml	/	$s		string "b1"	equal	error	equal	equal	equal	equal
+numbers.xml	/	$t		boolean true	equal	error	equal	equal	equal	equal
+numbers.xml	/	$e		string ""	equal	error	equal	equal	equal	equal
+numbers.xml	/	$t and $n		boolean true	equal	error	equal	equal	equal	equal
+numbers.xml	/	$n[1]		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	$s/x		error	equal	equal	accepted	panic	equal	equal
+numbers.xml	/	$n/x		error	equal	equal	accepted	panic	equal	equal
+numbers.xml	/	$t[1]		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	$p:v		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	$unknown:v		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count($first)		number 1	equal	error	equal	equal	equal	equal
+numbers.xml	/	count($n)		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count($s)		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count('a')		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	count(1)		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	count()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(/nums, /nums)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	sum(1)		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	sum('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	sum()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	name(1)		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	name('a')		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	name(/nums, 1)		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	local-name(1)		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	namespace-uri('a')		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	string(1, 2)		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	number(1, 2)		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	boolean()		error	equal	panic	equal	panic	equal	equal
+numbers.xml	/	boolean(1, 2)		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	not()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	not(1, 2)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	true(1)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	false(1)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	last(1)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	position(1)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	floor()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	floor(1, 2)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	ceiling()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	round()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	contains('a', 'b', 'c')		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	starts-with('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring('a', 1, 2, 3)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	substring-before('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	substring-after('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	string-length(1, 2)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	normalize-space(1, 2)		error	equal	accepted	equal	equal	equal	accepted
+numbers.xml	/	translate('a', 'b')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	translate('a', 'b', 'c', 'd')		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	lang()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	lang('a', 'b')		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	id()		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	unknown()		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	unknown(1)		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	p:unknown()		error	equal	equal	equal	panic	equal	equal
+numbers.xml	/	un:known()		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	node()		node-set /nums[1]	equal	different	error	equal	equal	equal
+numbers.xml	/	text()		node-set	equal	equal	error	equal	equal	equal
+numbers.xml	/	comment()		node-set	equal	equal	error	equal	equal	equal
+numbers.xml	/	processing-instruction()		node-set	equal	different	error	equal	equal	equal
+numbers.xml	/	processing-instruction('a')		node-set	equal	equal	error	equal	equal	equal
+numbers.xml	/	processing-instruction(a)		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	processing-instruction('a', 'b')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	node(1)		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	text('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	comment('a')		error	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/node()		node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/…	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/text()		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/text ()		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/text		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/node		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/comment		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/processing-instruction		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[text()]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[not(text())]		node-set /nums[1]/v[7]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[node()]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[text() = 'abc']		node-set /nums[1]/v[6]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[normalize-space(text())]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[string-length() = 0]		node-set /nums[1]/v[7]	equal	error	equal	equal	equal	equal
+numbers.xml	/	/nums/v[string-length() > 2]		node-set /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6]	equal	error	equal	equal	equal	equal
+numbers.xml	/	/nums/v[contains(., 'e')]		node-set /nums[1]/v[5]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[starts-with(., ' ')]		node-set /nums[1]/v[15] /nums[1]/v[4]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[translate(., ' ', '') = '']		node-set /nums[1]/v[15] /nums[1]/v[7]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[.='']		node-set /nums[1]/v[7]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[. = ' 4 ']		node-set /nums[1]/v[4]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[normalize-space() = '4']		node-set /nums[1]/v[4]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/p:v		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/p:*		node-set	equal	equal	equal	equal	equal	error
+numbers.xml	/	/nums/p :v	qname-whitespace	error	equal	equal	accepted	accepted	equal	equal
+numbers.xml	/	/nums/p: v		error	equal	equal	accepted	accepted	accepted	equal
+numbers.xml	/	/nums/unknown:v		error	equal	equal	accepted	equal	accepted	accepted
+numbers.xml	/	/nums/unknown:*		error	equal	equal	accepted	equal	accepted	equal
+numbers.xml	/	/nums/*:v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/p:		error	equal	equal	equal	accepted	equal	accepted
+numbers.xml	/	/nums/:v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/v:		error	equal	equal	equal	equal	equal	accepted
+numbers.xml	/	/nums/xml:v		node-set	equal	error	different	error	equal	equal
+numbers.xml	/	/nums/@xml:lang		node-set	equal	error	equal	error	equal	equal
+numbers.xml	/	/nums/@xml:*		node-set	equal	error	equal	error	equal	error
+numbers.xml	/	/nums/xmlns:v		error	equal	equal	accepted	equal	accepted	accepted
+numbers.xml	/	/nums/@xmlns		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/@xmlns:p		error	equal	equal	accepted	equal	accepted	accepted
+numbers.xml	/	/nums/v-1		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v - 1		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v -1		number 0	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v- 1		error	equal	accepted	equal	equal	equal	equal
+numbers.xml	/	/nums/v.1		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v_1		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/_v		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/-v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/1v		error	equal	equal	accepted	equal	equal	equal
+numbers.xml	/	/nums/ż		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/text()/..		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/text()/text()		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a/..		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a/@a		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a/text()		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@a/node()		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@*[1]		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@*[2]		node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/w/@*[last()]		node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b	equal	different	different	equal	equal	equal
+numbers.xml	/	/nums/w[1]/@*[name() = 'b']		node-set /nums[1]/w[17]/@b	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a][@b]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a and @b]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a or @c]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@c]		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[not(@c)]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a = 2 or @b = 3]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a = 2 and @b = 3]		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@a = 2] | /nums/w[@b = 3]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@*]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@* = 3]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[@* > 5]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/w[count(@*) = 2]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[self::w or self::big]		node-set /nums[1]/big[19] /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[self::w][2]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[not(self::v)]		node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[name() != 'v'][1]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[last()]		node-set /nums[1]/small[20]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[last()][1]		node-set /nums[1]/small[20]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[1][last()]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/*[position() = last()]		node-set /nums[1]/small[20]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/*[last() = position()]		node-set /nums[1]/small[20]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/*[position() = 1 or position() = last()]		node-set /nums[1]/small[20] /nums[1]/v[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/v[1]/following-sibling::*[1]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2]/preceding-sibling::*[1]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/preceding-sibling::*[1]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/preceding-sibling::*[2]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/preceding-sibling::w[2]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/preceding-sibling::v[1]		node-set /nums[1]/v[16]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/preceding-sibling::v[last()]		node-set /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(/nums/big/preceding-sibling::v)[1]		node-set /nums[1]/v[1]	equal	different	error	equal	equal	different
+numbers.xml	/	(/nums/big/preceding-sibling::v)[last()]		node-set /nums[1]/v[16]	equal	different	error	equal	equal	different
+numbers.xml	/	/nums/big/preceding::v[1]		node-set /nums[1]/v[16]	equal	equal	equal	equal	equal	different
+numbers.xml	/	(/nums/big/preceding::v)[1]		node-set /nums[1]/v[1]	equal	different	error	equal	equal	different
+numbers.xml	/	/nums/big/preceding::*[1]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	different
+numbers.xml	/	/nums/big/preceding::text()[1]		node-set /nums[1]/v[16]/text()[1]	equal	equal	equal	equal	equal	different
+numbers.xml	/	/nums/big/following::*		node-set /nums[1]/small[20]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/big/following::node()		node-set /nums[1]/small[20] /nums[1]/small[20]/text()[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/big/following::text()		node-set /nums[1]/small[20]/text()[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/v[1]/following::*[last()]		node-set /nums[1]/small[20]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/following::text()[1]		node-set /nums[1]/v[2]/text()[1]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/following::node()[1]		node-set /nums[1]/v[2]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/v[1]/text()/following::node()[1]		node-set /nums[1]/v[2]	equal	different	panic	equal	equal	equal
+numbers.xml	/	/nums/v[2]/text()/preceding::node()[1]		node-set /nums[1]/v[1]/text()[1]	equal	different	panic	equal	equal	different
+numbers.xml	/	/nums/v[2]/text()/preceding::node()[2]		node-set /nums[1]/v[1]	equal	different	panic	equal	equal	different
+numbers.xml	/	/nums/v[2]/text()/preceding-sibling::node()		node-set	equal	equal	panic	equal	equal	equal
+numbers.xml	/	/nums/v[2]/text()/ancestor::*		node-set /nums[1] /nums[1]/v[2]	equal	equal	different	equal	equal	equal
+numbers.xml	/	/nums/v[2]/text()/ancestor::*[1]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2]/text()/ancestor-or-self::node()[1]		node-set /nums[1]/v[2]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/v[2]/text()/ancestor-or-self::node()[last()]		node-set /	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/descendant::text()[1]		node-set /nums[1]/v[1]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums/descendant::text()[last()]		node-set /nums[1]/small[20]/text()[1]	equal	different	equal	equal	equal	equal
+numbers.xml	/	/nums/descendant::v[3]		node-set /nums[1]/v[3]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums//v[3]		node-set /nums[1]/v[3]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/descendant::v[3]/text()		node-set /nums[1]/v[3]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/descendant-or-self::v[3]		node-set /nums[1]/v[3]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[3]		node-set /nums[1]/v[3]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[3]/text()		node-set /nums[1]/v[3]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//text()[3]		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(//text())[3]		node-set /nums[1]/v[3]/text()[1]	equal	equal	error	equal	equal	different
+numbers.xml	/	//w[2]/@a		node-set /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(//w/@a)[2]		node-set /nums[1]/w[18]/@a	equal	equal	error	equal	equal	different
+numbers.xml	/	//w/@a[1]		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//@a[1]		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(//@a)[1]		node-set /nums[1]/w[17]/@a	equal	equal	error	equal	equal	different
+numbers.xml	/	//@*[1]		node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	equal	different	equal	equal	equal	equal
+numbers.xml	/	(//@*)[1]		node-set /nums[1]/w[17]/@a	equal	equal	error	equal	equal	different
+numbers.xml	/	(//@*)[last()]		node-set /nums[1]/w[18]/@b	equal	different	error	equal	equal	different
+numbers.xml	/	//@*[last()]		node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b	equal	different	different	equal	equal	equal
+numbers.xml	/	//*[1]		node-set /nums[1] /nums[1]/v[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//*[last()]		node-set /nums[1] /nums[1]/small[20]	equal	equal	different	equal	equal	equal
+numbers.xml	/	(//*)[last()]		node-set /nums[1]/small[20]	equal	equal	error	equal	equal	different
+numbers.xml	/	//node()[1]		node-set /nums[1] /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]…	equal	different	equal	equal	equal	equal
+numbers.xml	/	(//node())[1]		node-set /nums[1]	equal	different	error	equal	equal	different
+numbers.xml	/	(//node())[2]		node-set /nums[1]/v[1]	equal	different	error	equal	equal	different
+numbers.xml	/	(//node())[last()]		node-set /nums[1]/small[20]/text()[1]	equal	equal	error	equal	equal	different
+numbers.xml	/	//*[not(*)][1]		node-set /nums[1]/v[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//*[not(*)][last()]		node-set /nums[1]/small[20]	equal	equal	different	equal	equal	equal
+numbers.xml	/	(//*[not(*)])[last()]		node-set /nums[1]/small[20]	equal	equal	error	equal	equal	different
+numbers.xml	/	//*[*]		node-set /nums[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//*[text()][last()]		node-set /nums[1]/small[20]	equal	equal	error	equal	equal	equal
+numbers.xml	/	/nums/v[-position() = -2]		node-set /nums[1]/v[2]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//v[-position() = -2]		node-set /nums[1]/v[2]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//w[-position() = -1]		node-set /nums[1]/w[17]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//v[-(position()) = -2]		node-set /nums[1]/v[2]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//v[position() = 2]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[not(position() = 2)]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[last()]		node-set /nums[1]/v[16]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[. = 9]		node-set /nums[1]/v[14]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[. = 9 or position() = 1]		node-set /nums[1]/v[14] /nums[1]/v[1]	equal	equal	different	equal	equal	equal
+numbers.xml	/	//v[string-length() = last() - 14]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[13] /nums[1]/v[15] /nums[1]/v[3] /nums[1]/v[8] /nums[1]/v[9]	equal	error	panic	equal	equal	equal
+numbers.xml	/	//v[count(preceding-sibling::*) = 1]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[boolean(position() - 1)]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	panic	equal	equal	equal
+numbers.xml	/	//v[number(.)]		node-set /nums[1]/v[1] /nums[1]/v[4]	equal	different	equal	different	equal	different
+numbers.xml	/	//v[$n]		node-set /nums[1]/v[2]	equal	error	equal	equal	equal	equal
+numbers.xml	/	//v[$t]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	error	equal	equal	equal	equal
+numbers.xml	/	//v[$s]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	error	equal	equal	equal	equal
+numbers.xml	/	//v[string(.)]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[concat('', position() - 1)]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	panic	equal	equal	equal
+numbers.xml	/	//v[(position() = 2)]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[(2)]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[(.)[1]]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	different	error	equal	equal	equal
+numbers.xml	/	//v[(. | ../w)[position() = 1]]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	different	error	equal	equal	equal
+numbers.xml	/	//v[../w[position() = 2]]		node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[../w[2]/@a = 3][2]		node-set /nums[1]/v[2]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//w[@a = 2]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//w[@a = 2][1]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//w[@a][2]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//w[2][@a]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//w[@a][@b = 3]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//*[@a]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//*[@a][1]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//*[self::w]		node-set /nums[1]/w[17] /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//*[self::w][2]		node-set /nums[1]/w[18]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//text()[. = 'abc']		node-set /nums[1]/v[6]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//text()[2]		node-set	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//text()[last()]		node-set /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3…	equal	equal	different	equal	equal	equal
+numbers.xml	/	//node()[self::text()][3]		node-set	equal	different	different	equal	equal	equal
+numbers.xml	/	//@a[. = 3]		node-set /nums[1]/w[18]/@a	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//@*[. = 3]		node-set /nums[1]/w[18]/@a /nums[1]/w[18]/@b	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums//v[. = 9]/following-sibling::v		node-set /nums[1]/v[15] /nums[1]/v[16]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	/nums//w[@a = 3]/@b		node-set /nums[1]/w[18]/@b	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//nums//v[. = 10]		node-set /nums[1]/v[13]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[. = 10]//text()		node-set /nums[1]/v[13]/text()[1]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	//v[. = 10]/..//w[@a = 2]		node-set /nums[1]/w[17]	equal	equal	equal	equal	equal	equal
+numbers.xml	/	(//v[. = 10])[1]		node-set /nums[1]/v[13]	equal	equal	error	equal	equal	equal
+numbers.xml	/	count(//v[. > 0])	exponent	number 7	equal	different	different	different	different	different
+numbers.xml	/	count(//v[position() = 1])		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(//w[1])		number 1	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(//*[1])		number 2	equal	equal	equal	equal	equal	equal
+numbers.xml	/	count(//*[last()])		number 2	equal	equal	different	equal	equal	equal
+numbers.xml	/	count(//*[position() > 1])		number 19	equal	equal	different	equal	equal	equal
+chapters.xml	/	//para[@type]		node-set /doc[1]/chapter[1]/para[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para[@type = 'warning']/..		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para[. = 'c2']/preceding-sibling::para		node-set /doc[1]/chapter[3]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[title = 'B']/para		node-set /doc[1]/chapter[2]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[para[2]]		node-set /doc[1]/chapter[1] /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[para[2]][2]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[para][last()]		node-set /doc[1]/chapter[3]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[title][1]		node-set /doc[1]/chapter[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[title][@n > 1]		node-set /doc[1]/appendix[4] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[@n > 1][title]		node-set /doc[1]/appendix[4] /doc[1]/chapter[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//para[lang('pl')]		node-set /doc[1]/chapter[2]/para[2]	equal	error	equal	equal	equal	equal
+chapters.xml	/	//para[1][lang('en')]		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[3]/para[2]	equal	error	equal	equal	equal	equal
+chapters.xml	/	//para[lang('en')][1]		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[3]/para[2]	equal	error	different	equal	equal	equal
+chapters.xml	/	//p:x[@p:a = 7]		node-set /doc[1]/chapter[3]/x[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//p:*[@a]		node-set /doc[1]/chapter[3]/x[1]	equal	different	equal	equal	equal	error
+chapters.xml	/	//d:z[not(*)]		node-set /doc[1]/appendix[4]/y[2]/z[1]	equal	equal	different	equal	equal	equal
+chapters.xml	/	//*[namespace-uri() = 'urn:d'][1]		node-set /doc[1]/appendix[4]/y[2]/z[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//*[name() = 'para'][3]		node-set /doc[1]/chapter[3]/para[4]	equal	different	different	equal	equal	equal
+chapters.xml	/	//*[name() = 'para'][position() = last()]		node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[4]	equal	different	different	equal	equal	equal
+chapters.xml	/	//comment()[. = 'c']		node-set /doc[1]/chapter[2]/comment()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//processing-instruction()[name() = 'pi']		node-set /doc[1]/chapter[2]/processing-instruction()[1]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[2]//para[. = 'b1']		node-set /doc[1]/chapter[2]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter//para[. = 'b1']		node-set /doc[1]/chapter[2]/para[2]	equal	equal	equal	equal	equal	equal
+chapters.xml	/	//chapter[.//para = 'b1']/@n		node-set /doc[1]/chapter[2]/@n	equal	equal	equal	equal	equal	equal

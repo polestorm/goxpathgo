@@ -25,3 +25,6 @@
    (`12345678901234567890` → `12345678901234567000`), tak jak dla części ułamkowej. Dokładne rozwinięcie wartości
    dałoby `12345678901234567168`. `xsltproc` pisze `1.23456789012346e+19` (ADR 0003, `number-format`).
    *(2026-12-07, właściciel: dokładna wartość. Zrobione w `NumberToString`; ADR 0003. Zamknięte.)*
+8. **Szybkość czytania dokumentu.** W porównaniu z 2026-12-07 (`docs/results/compare.md`) `xpath.Parse` czyta
+   dokument 682 kB w 8,0 ms, a `lestrrat-go/helium` w 4,2 ms. Czy to koszt czytnika goxmlgo, czy budowy modelu,
+   i czy poprawiać przed v0.1.0?

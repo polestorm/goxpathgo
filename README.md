@@ -4,9 +4,28 @@ XPath 1.0 in pure Go: the XPath data model, a parser and an evaluator, plus the 
 same grammar. No cgo; the only dependency is the XML reader of [goxmlgo](https://github.com/polestorm/goxmlgo)
 of the same family. Written from the W3C recommendations.
 
-**Status: not released.** There is no comparison with other XPath libraries yet: it is required before v0.1.0
-([docs/adr/0001-scope-and-acceptance.md](docs/adr/0001-scope-and-acceptance.md)) and will come with its input,
-method and raw results.
+| XPath 1.0 library in pure Go | Same result as the reference¹ | Panics¹ | Evaluation² | Reading the document² | Added to a program³ |
+|---|---:|---:|---:|---:|---:|
+| **goxpathgo** | 🥇 1486 of 1486 | 🥇 0 | 🥇 268 µs | 🥈 8.00 ms | 🥉 421 kB |
+| [lestrrat-go/helium](https://github.com/lestrrat-go/helium) | 🥈 1473 | 🥇 0 | 🥉 1.23 ms | 🥇 4.20 ms | 2252 kB |
+| [santhosh-tekuri/xpath](https://github.com/santhosh-tekuri/xpath) | 🥉 1396 | 48 | 5.79 ms | 11.4 ms | 🥈 394 kB |
+| [go-nokogiri/nokogiri](https://github.com/go-nokogiri/nokogiri) | 1310 | 🥇 0 | 3.15 ms | 🥉 11.0 ms | 🥇 255 kB |
+| [ChrisTrenkamp/goxpath](https://github.com/ChrisTrenkamp/goxpath) | 1156 | 46 | 6.63 ms | 25.5 ms | 1528 kB |
+| [antchfx/xpath](https://github.com/antchfx/xpath) | 1146 | 17 | 🥈 965 µs | 12.9 ms | 3245 kB |
+
+Measured 2026-12-07 on an Apple M4, goxpathgo at commit `842f29c`; versions, settings and commands are in
+[docs/methodology.md](docs/methodology.md), all results in [docs/results/compare.md](docs/results/compare.md).
+
+¹ 1486 expressions of [testdata/oracle](testdata/oracle) on which the reference is xsltproc (libxml2). **The
+corpus was written for this project and goxpathgo was developed against it, so its full score is by
+construction**; for the other libraries it is a first encounter, and another corpus would give other numbers.
+In 78 more cases xsltproc departs from XPath 1.0; they are counted separately
+([results](docs/results/compare.md)). Panics are counted over all 1564 cases.
+² Median of 20 runs on a generated document of 5000 items (682 kB). Evaluation is the geometric mean over 16
+expressions, the ones goxpathgo was tuned on; every library gave the same result for each.
+³ Size of a program that reads a file and evaluates one expression, minus a program that only reads the file.
+
+**Status: not released.**
 
 ## Why goxpathgo
 
@@ -22,8 +41,9 @@ method and raw results.
 - **Stable error codes** (`xpath-*`) with the offset in the expression.
 
 Where it is weaker: XPath 2.0 and later are out of scope; a document is held in memory as a whole (about
-200 bytes per node plus its text); the limit on node-sets is per set, not on their sum; speed has not yet been
-compared with other XPath libraries.
+200 bytes per node plus its text); the limit on node-sets is per set, not on their sum. In the comparison
+above, reading a document takes about twice as long as in lestrrat-go/helium, two libraries add less to
+a program, and compiling an expression is no faster than in helium or antchfx/xpath.
 
 ## Contents
 
@@ -76,7 +96,13 @@ that makes the expected results is [tools/oracle](tools/oracle).
 
 ## How the comparison was measured
 
-Nothing is measured yet, so there are no numbers here.
+[tools/compare](tools/compare) runs every library on the same input through its exported API: the 1564 cases
+of the corpus for the agreement of results, a generated document with 16 expressions for the time (median of
+20 runs), and one small program per library for the size. The candidates, their versions and settings, the
+commands, the statistics and the known sources of noise and of bias are in
+[docs/methodology.md](docs/methodology.md); the raw results are in [docs/results](docs/results), and
+`compare-differences.tsv` there lists every case in which a library does not give the reference answer.
+Libraries for XPath 2.0 and later are not in the table, because they give other results by design.
 
 ## Documentation
 

@@ -62,4 +62,5 @@ eksportowanego API (`go doc`), żeby je uruchomić:
 - Saxon, Xalan (Java i C++), MSXML / System.Xml.XPath (.NET), implementacje w przeglądarkach;
 - biblioteki XPath w Go: `github.com/antchfx/xpath` (i `xmlquery`, `htmlquery`), `github.com/ChrisTrenkamp/goxpath`,
   `github.com/knroy/go-xml`, `github.com/go-nokogiri/nokogiri`, `github.com/speedata/goxpath`,
+  `github.com/santhosh-tekuri/xpath` (i `dom`), `github.com/lestrrat-go/helium`,
   `gopkg.in/xmlpath.v2`, `github.com/lestrrat-go/libxml2` i podobne.

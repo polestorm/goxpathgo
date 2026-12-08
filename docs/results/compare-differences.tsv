@@ -1,0 +1,1134 @@
+# goxpathgo tools/compare; date 2026-12-07; commit 842f29c; go1.26.11 darwin/arm64; Apple M4, 10 logical CPUs
+# module github.com/polestorm/goxpathgo working tree at 842f29c
+# module github.com/polestorm/goxmlgo v0.5.0
+# module github.com/antchfx/xpath v1.3.9
+# module github.com/antchfx/xmlquery v1.5.2
+# module github.com/ChrisTrenkamp/goxpath v0.0.0-20210404020558-97928f7e12b6
+# module github.com/santhosh-tekuri/xpath v1.0.0
+# module github.com/santhosh-tekuri/dom v1.0.0
+# module github.com/lestrrat-go/helium v0.12.0
+# module github.com/go-nokogiri/nokogiri v0.1.0
+# every case where a candidate does not give the reference answer; see compare-agreement.tsv
+candidate	doc	context	expression	disputed	status	result	reference
+antchfx/xpath	chapters.xml	/	/doc/*/*		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2…	node-set /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]…
+antchfx/xpath	chapters.xml	/	/*		different	node-set /doc[1] /processing-instruction()[1]	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	//@*		different	node-set /doc[1]/@id /doc[1]/@lang /doc[1]/@p /doc[1]/appendix[4]/@n /doc[1]/appendix[4]/para[3]/@p /doc[1]/appendix[4]/y[2]/@q /doc[1]/appendix[4]/y[2]/@xmlns /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/chapter[…	node-set /doc[1]/@id /doc[1]/@lang /doc[1]/appendix[4]/@n /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a
+antchfx/xpath	chapters.xml	/	/doc/@*		different	node-set /doc[1]/@id /doc[1]/@lang /doc[1]/@p	node-set /doc[1]/@id /doc[1]/@lang
+antchfx/xpath	chapters.xml	/	//p:*		different	node-set	node-set /doc[1]/chapter[3]/x[1]
+antchfx/xpath	chapters.xml	/	//@p:*		different	node-set	node-set /doc[1]/chapter[3]/x[1]/@a
+antchfx/xpath	chapters.xml	/	//q:*		different	node-set	node-set /doc[1]/appendix[4]/y[2]
+antchfx/xpath	chapters.xml	/	//z		different	node-set /doc[1]/appendix[4]/y[2]/z[1]	node-set
+antchfx/xpath	chapters.xml	/	/doc/chapter/..		different	node-set /doc[1] /doc[1] /doc[1]	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	//para/../title		different	node-set /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[$n]		error	undeclared variable in XPath expression: $n	node-set /doc[1]/chapter[2]
+antchfx/xpath	chapters.xml	/	/doc/chapter[$n]/para[.=$s]		error	undeclared variable in XPath expression: $n	node-set /doc[1]/chapter[2]/para[2]
+antchfx/xpath	chapters.xml	/	/doc/chapter[1.5]		different	node-set /doc[1]/chapter[1]	node-set
+antchfx/xpath	chapters.xml	/	/doc//processing-instruction()		different	node-set /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chap…	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+antchfx/xpath	chapters.xml	/	/processing-instruction()		different	node-set /doc[1] /processing-instruction()[1]	node-set /processing-instruction()[1]
+antchfx/xpath	chapters.xml	/	/node()		different	node-set / /comment()[1] /comment()[2] /doc[1] /processing-instruction()[1]	node-set /comment()[1] /comment()[2] /doc[1] /processing-instruction()[1]
+antchfx/xpath	chapters.xml	/	(//para | //title)[1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[1]/title[1]
+antchfx/xpath	chapters.xml	/	(//para | //title)[last()]		different	node-set /doc[1]/appendix[4]/title[1]	node-set /doc[1]/appendix[4]/para[3]
+antchfx/xpath	chapters.xml	/	$first		error	undeclared variable in XPath expression: $first	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	$first/chapter[1]		error	undeclared variable in XPath expression: $first	node-set /doc[1]/chapter[1]
+antchfx/xpath	chapters.xml	/	$first | //title		error	undeclared variable in XPath expression: $first	node-set /doc[1] /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	($first)[1]		error	undeclared variable in XPath expression: $first	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	$first/@id		error	undeclared variable in XPath expression: $first	node-set /doc[1]/@id
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/child::*		different	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/descendant::*		different	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/descendant-or-self::*		different	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[last()]		different	node-set	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/following-sibling::node()		different	node-set /doc[1]/appendix[4] /doc[1]/chapter[3]	node-set /doc[1]/appendix[4] /doc[1]/chapter[3] /doc[1]/text()[3] /doc[1]/text()[4] /doc[1]/text()[5]
+antchfx/xpath	chapters.xml	/	/doc/chapter[3]/preceding-sibling::*[last()]		different	node-set	node-set /doc[1]/chapter[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/preceding-sibling::node()		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[1] /doc[1]/text()[1] /doc[1]/text()[2]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/following::node()		different	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/par…	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/par…
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/following::para[1]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/para[2]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/following::para[last()]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/appendix[4]/para[3]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/para/following::*[1]		different	node-set /doc[1]/appendix[4] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[3]	node-set /doc[1]/chapter[3]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/preceding::*		different	node-set /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /processing-instruction()[1]	node-set /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/preceding::node()		different	node-set / /comment()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /processing-instruction()[1]	node-set /comment()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/text()[1] /doc[1]/text()[2] /processing-instruction()[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/preceding::para[1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[1]/para[3]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/preceding::para[last()]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/chapter[1]/para[2]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/para/preceding::*[1]		different	node-set /doc[1]/chapter[1] /doc[1]/chapter[2]/title[1] /processing-instruction()[1]	node-set /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/para/preceding::*[2]		different	node-set /doc[1]/chapter[1]/title[1]	node-set /doc[1]/chapter[1]/para[3]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/@xml:lang		error	prefix xml not defined.	node-set /doc[1]/chapter[2]/@lang
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	following-of-attribute	different	node-set /doc[1]/appendix[4] /doc[1]/chapter[3]	node-set /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/@n/preceding::*[1]		different	node-set /doc[1]/chapter[1] /processing-instruction()[1]	node-set /doc[1]/chapter[1]/para[3]
+antchfx/xpath	chapters.xml	/	/doc/@*/..		different	node-set /doc[1] /doc[1] /doc[1]	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	/doc/namespace::*		error	undeclared variable in XPath expression: /doc/namespace::*	node-set /doc[1]/namespace::p /doc[1]/namespace::xml
+antchfx/xpath	chapters.xml	/	/doc/namespace::p		error	undeclared variable in XPath expression: /doc/namespace::p	node-set /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/	/doc/namespace::xml		error	undeclared variable in XPath expression: /doc/namespace::xml	node-set /doc[1]/namespace::xml
+antchfx/xpath	chapters.xml	/	/doc/namespace::none		error	undeclared variable in XPath expression: /doc/namespace::none	node-set
+antchfx/xpath	chapters.xml	/	/doc/chapter[1]/namespace::*		error	undeclared variable in XPath expression: /doc/chapter[1]/namespace::*	node-set /doc[1]/chapter[1]/namespace::p /doc[1]/chapter[1]/namespace::xml
+antchfx/xpath	chapters.xml	/	//q:y/namespace::*		error	undeclared variable in XPath expression: //q:y/namespace::*	node-set /doc[1]/appendix[4]/y[2]/namespace:: /doc[1]/appendix[4]/y[2]/namespace::p /doc[1]/appendix[4]/y[2]/namespace::q /doc[1]/appendix[4]/y[2]/namespace::xml
+antchfx/xpath	chapters.xml	/	//d:z/namespace::*		error	undeclared variable in XPath expression: //d:z/namespace::*	node-set /doc[1]/appendix[4]/y[2]/z[1]/namespace:: /doc[1]/appendix[4]/y[2]/z[1]/namespace::p /doc[1]/appendix[4]/y[2]/z[1]/namespace::q /doc[1]/appendix[4]/y[2]/z[1]/namespace::xml
+antchfx/xpath	chapters.xml	/	/doc/appendix/para/namespace::*		error	undeclared variable in XPath expression: /doc/appendix/para/namespace::*	node-set /doc[1]/appendix[4]/para[3]/namespace::p /doc[1]/appendix[4]/para[3]/namespace::xml
+antchfx/xpath	chapters.xml	/	/doc/appendix/para/namespace::p		error	undeclared variable in XPath expression: /doc/appendix/para/namespace::p	node-set /doc[1]/appendix[4]/para[3]/namespace::p
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/parent::*		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/..		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /doc[1]
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/self::node()		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/	/doc/namespace::*/ancestor-or-self::node()		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set / /doc[1] /doc[1]/namespace::p /doc[1]/namespace::xml
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/following::*[1]	following-of-attribute	different	node-set	node-set /doc[1]/chapter[1]
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/preceding::node()		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /comment()[1] /processing-instruction()[1]
+antchfx/xpath	chapters.xml	/	/doc/namespace::p/following-sibling::node()		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+antchfx/xpath	chapters.xml	/	/doc/chapter[1]/namespace::p | /doc/namespace::p		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /doc[1]/chapter[1]/namespace::p /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/	/doc/namespace::p | /doc/@id | /doc/chapter[1]		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /doc[1]/@id /doc[1]/chapter[1] /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/	/descendant::*[3]		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[1]/title[1]
+antchfx/xpath	chapters.xml	/	/doc/descendant::para[last()]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/appendix[4]/para[3]
+antchfx/xpath	chapters.xml	/	//*[title][position()=last()]		different	node-set	node-set /doc[1]/appendix[4]
+antchfx/xpath	chapters.xml	/	//comment()/preceding::text()[1]		different	node-set /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]
+antchfx/xpath	chapters.xml	/	//processing-instruction()/parent::*		different	node-set /doc[1] /doc[1] /doc[1] /doc[1] /doc[1]/appendix[4] /doc[1]/appendix[4] /doc[1]/appendix[4] /doc[1]/appendix[4]/y[2] /doc[1]/chapter[1] /doc[1]/chapter[1] /doc[1]/chapter[1] /doc[1]/chapter[2] /doc[1]/chapter[2] /doc[1]/chapter[2] /doc[1]/chapter[3] /doc[1]/chapter[3] /doc[1]/chapter[3] /do…	node-set /doc[1]/chapter[2]
+antchfx/xpath	chapters.xml	/	/namespace::*		error	undeclared variable in XPath expression: /namespace::*	node-set
+antchfx/xpath	chapters.xml	/	count(//node())		different	number 36	number 39
+antchfx/xpath	chapters.xml	/	count(//*)		different	number 20	number 18
+antchfx/xpath	chapters.xml	/	count(//@*)		different	number 14	number 10
+antchfx/xpath	chapters.xml	/	count(//text())		different	number 12	number 16
+antchfx/xpath	chapters.xml	/	count(/doc/namespace::*)		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 2
+antchfx/xpath	chapters.xml	/	count(//namespace::*)		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 40
+antchfx/xpath	chapters.xml	/	name(//comment())		different	string " before "	string ""
+antchfx/xpath	chapters.xml	/	name(/doc/namespace::p)		different	string ""	string "p"
+antchfx/xpath	chapters.xml	/	name(//text())		different	string "\n"	string ""
+antchfx/xpath	chapters.xml	/	local-name(/doc/namespace::p)		different	string ""	string "p"
+antchfx/xpath	chapters.xml	/	local-name(/doc/namespace::xml)		different	string ""	string "xml"
+antchfx/xpath	chapters.xml	/	namespace-uri(/doc/@xml:lang)		error	prefix xml not defined.	string "http://www.w3.org/XML/1998/namespace"
+antchfx/xpath	chapters.xml	/	string(/doc/namespace::p)		different	string ""	string "urn:p"
+antchfx/xpath	chapters.xml	/	string(/doc/namespace::xml)		different	string ""	string "http://www.w3.org/XML/1998/namespace"
+antchfx/xpath	chapters.xml	/	string(//q:y/namespace::*[name()=''])		error	runtime error: invalid memory address or nil pointer dereference	string "urn:d"
+antchfx/xpath	chapters.xml	/	string(//processing-instruction())		different	string ""	string "level"
+antchfx/xpath	chapters.xml	/	string(/processing-instruction())		different	string ""	string "level"
+antchfx/xpath	chapters.xml	/	string(/)		different	string ""	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+antchfx/xpath	chapters.xml	/	string()		different	string ""	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+antchfx/xpath	chapters.xml	/	string-length(/)		different	number 0	number 24
+antchfx/xpath	chapters.xml	/	string-length()		error	xpath: string-length function must have at least one parameter	number 24
+antchfx/xpath	chapters.xml	/	normalize-space(/)		different	string ""	string "Aa1a2 Bb1 pxc1c2c3 Zd1"
+antchfx/xpath	chapters.xml	/	normalize-space()		different	string ""	string "Aa1a2 Bb1 pxc1c2c3 Zd1"
+antchfx/xpath	chapters.xml	/	number()		panic	panic: runtime error: invalid memory address or nil pointer dereference	number NaN
+antchfx/xpath	chapters.xml	/	sum(//title)		different	number 0	number NaN
+antchfx/xpath	chapters.xml	/	lang('en')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	lang('en-GB')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	lang('EN')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	lang('pl')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	lang('e')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	lang('')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/	5 < //@n		different	boolean false	boolean true
+antchfx/xpath	chapters.xml	/	//para = true()		different	boolean false	boolean true
+antchfx/xpath	chapters.xml	/	//none = false()		different	boolean false	boolean true
+antchfx/xpath	chapters.xml	/	//none != false()		different	boolean true	boolean false
+antchfx/xpath	chapters.xml	/	//para != true()		different	boolean true	boolean false
+antchfx/xpath	chapters.xml	/	//title = $s		error	undeclared variable in XPath expression: $s	boolean false
+antchfx/xpath	chapters.xml	/	//para = $s		error	undeclared variable in XPath expression: $s	boolean true
+antchfx/xpath	chapters.xml	/	//para = $n		error	undeclared variable in XPath expression: $n	boolean false
+antchfx/xpath	chapters.xml	/	/doc/chapter[2]/@n = $n		error	undeclared variable in XPath expression: $n	boolean true
+antchfx/xpath	chapters.xml	/	$first = $first		error	undeclared variable in XPath expression: $first	boolean true
+antchfx/xpath	chapters.xml	/	$first = ''		error	undeclared variable in XPath expression: $first	boolean false
+antchfx/xpath	chapters.xml	/	$first != ''		error	undeclared variable in XPath expression: $first	boolean true
+antchfx/xpath	chapters.xml	/doc/chapter[2]	*		different	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/doc/chapter[2]	position()		different	number 2	number 1
+antchfx/xpath	chapters.xml	/doc/chapter[2]	last()		different	number 5	number 1
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(*)		different	number 3	number 2
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(preceding::*)		different	number 5	number 4
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(preceding-sibling::node())		different	number 1	number 3
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(following-sibling::node())		different	number 2	number 5
+antchfx/xpath	chapters.xml	/doc/chapter[2]	string-length()		error	xpath: string-length function must have at least one parameter	number 3
+antchfx/xpath	chapters.xml	/doc/chapter[2]	lang('pl')		error	not yet support this function lang()	boolean true
+antchfx/xpath	chapters.xml	/doc/chapter[2]	lang('en')		error	not yet support this function lang()	boolean false
+antchfx/xpath	chapters.xml	/doc/chapter[2]	lang('PL')		error	not yet support this function lang()	boolean true
+antchfx/xpath	chapters.xml	/doc/chapter[2]	para[lang('pl')]		error	not yet support this function lang()	node-set /doc[1]/chapter[2]/para[2]
+antchfx/xpath	chapters.xml	/doc/chapter[2]	//para[lang('en')]		error	not yet support this function lang()	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]
+antchfx/xpath	chapters.xml	/doc/chapter[2]	//*[lang('pl')]		error	not yet support this function lang()	node-set /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(//*[lang('en')])		error	not yet support this function lang()	number 15
+antchfx/xpath	chapters.xml	/doc/chapter[2]	id('d')		error	not yet support this function id()	node-set
+antchfx/xpath	chapters.xml	/doc/chapter[2]	.//comment() | .//processing-instruction()		different	node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[2]/title[1]	node-set /doc[1]/chapter[2]/comment()[1] /doc[1]/chapter[2]/processing-instruction()[1]
+antchfx/xpath	chapters.xml	/doc/chapter[2]	count(*) * count(*)		different	number 9	number 4
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	preceding-sibling::*[last()]		different	node-set	node-set /doc[1]/chapter[3]/x[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	preceding::*[1]		different	node-set /doc[1]/chapter[2] /doc[1]/chapter[3]/para[2] /processing-instruction()[1]	node-set /doc[1]/chapter[3]/para[2]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[1]		different	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/para[2]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[2]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[2]/para[2]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[last()]		different	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[2]/para[2]	node-set /doc[1]/chapter[1]/para[2]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	following::*[1]		different	node-set /doc[1]/appendix[4] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/chapter[3]/para[4]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[1]		different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/x[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::* | preceding::*)[1]		different	node-set /doc[1]/chapter[3]	node-set /doc[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::*)[1]		different	node-set /doc[1]/chapter[3]	node-set /doc[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding::*)[1]		different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::*)[1]		different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/x[1]
+antchfx/xpath	chapters.xml	/doc/chapter[3]/para[2]	(following::*)[last()]		different	node-set /doc[1]/appendix[4]/y[2]/z[1]	node-set /doc[1]/appendix[4]/para[3]
+antchfx/xpath	chapters.xml	//p:x/@p:a	following::node()[1]	following-of-attribute	different	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/chapter[3]/x[1]/text()[1]
+antchfx/xpath	chapters.xml	//p:x/@p:a	preceding::node()[1]		different	node-set /doc[1]/chapter[2] /processing-instruction()[1]	node-set /doc[1]/text()[3]
+antchfx/xpath	chapters.xml	//p:x/@p:a	namespace::*		error	undeclared variable in XPath expression: namespace::*	node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	.		no-context		node-set /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/doc/namespace::p	..		no-context		node-set /doc[1]
+antchfx/xpath	chapters.xml	/doc/namespace::p	name()		no-context		string "p"
+antchfx/xpath	chapters.xml	/doc/namespace::p	local-name()		no-context		string "p"
+antchfx/xpath	chapters.xml	/doc/namespace::p	namespace-uri()		no-context		string ""
+antchfx/xpath	chapters.xml	/doc/namespace::p	string()		no-context		string "urn:p"
+antchfx/xpath	chapters.xml	/doc/namespace::p	self::node()		no-context		node-set /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/doc/namespace::p	self::*		no-context		node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	self::p		no-context		node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	parent::*		no-context		node-set /doc[1]
+antchfx/xpath	chapters.xml	/doc/namespace::p	parent::doc		no-context		node-set /doc[1]
+antchfx/xpath	chapters.xml	/doc/namespace::p	ancestor::node()		no-context		node-set / /doc[1]
+antchfx/xpath	chapters.xml	/doc/namespace::p	ancestor-or-self::node()		no-context		node-set / /doc[1] /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	/doc/namespace::p	count(../namespace::*)		no-context		number 2
+antchfx/xpath	chapters.xml	/doc/namespace::p	count(. | ../namespace::p)		no-context		number 1
+antchfx/xpath	chapters.xml	/doc/namespace::p	count(. | ../chapter[1]/namespace::p)		no-context		number 2
+antchfx/xpath	chapters.xml	/doc/namespace::p	following::*[1]	following-of-attribute	no-context		node-set /doc[1]/chapter[1]
+antchfx/xpath	chapters.xml	/doc/namespace::p	child::node()		no-context		node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	attribute::*		no-context		node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	namespace::*		no-context		node-set
+antchfx/xpath	chapters.xml	/doc/namespace::p	descendant-or-self::node()		no-context		node-set /doc[1]/namespace::p
+antchfx/xpath	chapters.xml	//comment()[.='c']	name()		different	string "c"	string ""
+antchfx/xpath	chapters.xml	//comment()[.='c']	following::node()[1]		different	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/chapter[2]/processing-instruction()[1] /doc[1]/chapter[3]	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+antchfx/xpath	chapters.xml	//comment()[.='c']	preceding::node()[1]		different	node-set /doc[1]/chapter[1] /doc[1]/chapter[2]/para[2] /processing-instruction()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1]
+antchfx/xpath	chapters.xml	//processing-instruction('pi')	string()		different	string ""	string "data"
+antchfx/xpath	chapters.xml	//processing-instruction('pi')	self::pi		different	node-set /doc[1]/chapter[2]/processing-instruction()[1]	node-set
+antchfx/xpath	mixed.xml	/	string(/m/text()[2])		different	string " mid"	string " mid <cd> tail & A"
+antchfx/xpath	mixed.xml	/	string(/m/text()[3])		different	string ""	string " "
+antchfx/xpath	mixed.xml	/	string-length(/m/text()[2])		different	number 4	number 18
+antchfx/xpath	mixed.xml	/	normalize-space(/m/text()[2])		different	string "mid"	string "mid <cd> tail & A"
+antchfx/xpath	mixed.xml	/	//text()[not(normalize-space())]		different	node-set	node-set /m[1]/s[5]/text()[1] /m[1]/text()[3] /m[1]/text()[4]
+antchfx/xpath	mixed.xml	/	count(//text()[not(normalize-space())])		different	number 0	number 3
+antchfx/xpath	mixed.xml	/	/m/n		different	node-set /m[1]/n[6]	node-set
+antchfx/xpath	mixed.xml	/	/m/d:n/p:r/@*		different	node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@p	node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@b
+antchfx/xpath	mixed.xml	/	name(/m/*[last()]/*[2]/@*[1])		different	string "xmlns:p"	string "p:b"
+antchfx/xpath	mixed.xml	/	name(/m/*[last()]/*[2]/@*[2])		different	string ""	string "b"
+antchfx/xpath	mixed.xml	/	/m/d:n/namespace::*		error	undeclared variable in XPath expression: /m/d:n/namespace::*	node-set /m[1]/n[6]/namespace:: /m[1]/n[6]/namespace::xml
+antchfx/xpath	mixed.xml	/	/m/d:n/o/namespace::*	undeclared-default-namespace	error	undeclared variable in XPath expression: /m/d:n/o/namespace::*	node-set /m[1]/n[6]/o[1]/namespace::xml
+antchfx/xpath	mixed.xml	/	/m/d:n/p:r/namespace::*		error	undeclared variable in XPath expression: /m/d:n/p:r/namespace::*	node-set /m[1]/n[6]/r[2]/namespace:: /m[1]/n[6]/r[2]/namespace::p /m[1]/n[6]/r[2]/namespace::xml
+antchfx/xpath	mixed.xml	/	count(/m/d:n/namespace::*)		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 2
+antchfx/xpath	mixed.xml	/	count(/m/d:n/o/namespace::*)	undeclared-default-namespace	panic	panic: runtime error: invalid memory address or nil pointer dereference	number 1
+antchfx/xpath	mixed.xml	/	count(/m/d:n/p:r/namespace::*)		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 3
+antchfx/xpath	mixed.xml	/	count(/m/namespace::*)		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 1
+antchfx/xpath	mixed.xml	/	name(/m/d:n/namespace::*[. = 'urn:d'])		error	runtime error: invalid memory address or nil pointer dereference	string ""
+antchfx/xpath	mixed.xml	/	string(/m/d:n/namespace::*[name() = ''])		error	runtime error: invalid memory address or nil pointer dereference	string "urn:d"
+antchfx/xpath	mixed.xml	/	/m/d:n/p:r/namespace::p/..		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /m[1]/n[6]/r[2]
+antchfx/xpath	mixed.xml	/	//@*[namespace-uri() != '']		different	node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@p	node-set /m[1]/n[6]/r[2]/@b
+antchfx/xpath	numbers.xml	/	sum(/nums/v[position() < 5])		different	number 0.5	number 4.5
+antchfx/xpath	numbers.xml	/	sum(/nums/v)		different	number 1030	number NaN
+antchfx/xpath	numbers.xml	/	number(/nums/v[5])	exponent	different	number 1000	number NaN
+antchfx/xpath	numbers.xml	/	number(/nums/v[8])		different	number 5	number NaN
+antchfx/xpath	numbers.xml	/	string(number(/nums/big))	number-format	different	string "123456789012345680000000000000"	string "123456789012345677877719597056"
+antchfx/xpath	numbers.xml	/	/nums/v = 1000	exponent	different	boolean true	boolean false
+antchfx/xpath	numbers.xml	/	/nums/v > 999	exponent	different	boolean true	boolean false
+antchfx/xpath	numbers.xml	/	/nums/v[. > 2]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8]	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]
+antchfx/xpath	numbers.xml	/	/nums/v[. >= 9]	exponent	different	node-set /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[5]	node-set /nums[1]/v[13] /nums[1]/v[14]
+antchfx/xpath	numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+antchfx/xpath	numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+antchfx/xpath	numbers.xml	/	/nums/v[position() = /nums/w/@a]		different	node-set /nums[1]/v[2]	node-set /nums[1]/v[2] /nums[1]/v[3]
+antchfx/xpath	numbers.xml	/	/nums/v[position() > 2][position() < 3]		different	node-set	node-set /nums[1]/v[3] /nums[1]/v[4]
+antchfx/xpath	ids.xml	/	id('a')		error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id('b')		error	not yet support this function id()	node-set /list[1]/item[2]
+antchfx/xpath	ids.xml	/	id('c')		error	not yet support this function id()	node-set /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id('x')		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id('zz')		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id('')		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id('a b')		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[2]
+antchfx/xpath	ids.xml	/	id('b a')		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[2]
+antchfx/xpath	ids.xml	/	id(' a   c ')	id-whitespace	error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id('a a a')		error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id('a zz c')		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id(/list/refs)		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id(/list/refs[1])		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id(/list/refs[2])		error	not yet support this function id()	node-set /list[1]/item[2]
+antchfx/xpath	ids.xml	/	id(/list/item/@ref)		error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id(/list/item)		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id(/list/item[1])		error	not yet support this function id()	node-set /list[1]/item[2]
+antchfx/xpath	ids.xml	/	id(1)		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id(true())		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id('a')/@id		error	not yet support this function id()	node-set /list[1]/item[1]/@id
+antchfx/xpath	ids.xml	/	id('b')/@ref		error	not yet support this function id()	node-set /list[1]/item[2]/@ref
+antchfx/xpath	ids.xml	/	id(id('b')/@ref)		error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id('a') | id('c')		error	not yet support this function id()	node-set /list[1]/item[1] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	id('c a')[1]	id-order	error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id('c a')[last()]	id-order	error	not yet support this function id()	node-set /list[1]/item[3]
+antchfx/xpath	ids.xml	/	count(id('a b c'))		error	not yet support this function id()	number 3
+antchfx/xpath	ids.xml	/	id('b')/preceding-sibling::*		error	not yet support this function id()	node-set /list[1]/item[1]
+antchfx/xpath	ids.xml	/	id('a')/following-sibling::item		error	not yet support this function id()	node-set /list[1]/item[2] /list[1]/item[3]
+antchfx/xpath	ids.xml	/	string(id('c'))		error	not yet support this function id()	string "a  c"
+antchfx/xpath	ids.xml	/	id('A')		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id(/list/other/@id)		error	not yet support this function id()	node-set
+antchfx/xpath	ids.xml	/	id(/none)		error	not yet support this function id()	node-set
+antchfx/xpath	numbers.xml	/	1e3	exponent	accepted	number 1	error
+antchfx/xpath	numbers.xml	/	1E3	exponent	accepted	number 1	error
+antchfx/xpath	numbers.xml	/	1.e3	exponent	accepted	number 1	error
+antchfx/xpath	numbers.xml	/	0x10		accepted	number 0	error
+antchfx/xpath	numbers.xml	/	1 < 2 < 3		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	3 > 2 > 0		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	2 = true()		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	'a' = true()		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	'' = false()		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	true() > false()		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	true() >= true()		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	false() < 1		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	0 div 0 or 0		different	boolean true	boolean false
+antchfx/xpath	numbers.xml	/	not(0)		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	not('')		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	not(0 div 0)		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	not(-0)		different	boolean false	boolean true
+antchfx/xpath	numbers.xml	/	boolean(0 div 0)		different	boolean true	boolean false
+antchfx/xpath	numbers.xml	/	number('+1')		different	number 1	number NaN
+antchfx/xpath	numbers.xml	/	number('1e3')	exponent	different	number 1000	number NaN
+antchfx/xpath	numbers.xml	/	number('1E3')	exponent	different	number 1000	number NaN
+antchfx/xpath	numbers.xml	/	number('Infinity')		different	number Infinity	number NaN
+antchfx/xpath	numbers.xml	/	number('-Infinity')		different	number -Infinity	number NaN
+antchfx/xpath	numbers.xml	/	string(12345678901234567890)	number-format	different	string "12345678901234567000"	string "12345678901234567168"
+antchfx/xpath	numbers.xml	/	string(123456789012345678901234567890)	number-format	different	string "123456789012345680000000000000"	string "123456789012345677877719597056"
+antchfx/xpath	numbers.xml	/	starts-with(123, 12)		error	starts-with() function argument type must be string	boolean true
+antchfx/xpath	numbers.xml	/	contains(123, 2)		error	contains() function argument type must be string	boolean true
+antchfx/xpath	numbers.xml	/	substring-after('abc', '')		different	string ""	string "abc"
+antchfx/xpath	numbers.xml	/	substring('12345', '2', '3')		error	substring() function first argument type must be number	string "234"
+antchfx/xpath	numbers.xml	/	4div2	operator-name	accepted	number 4	error
+antchfx/xpath	numbers.xml	/	4 div2	operator-name	accepted	number 4	error
+antchfx/xpath	numbers.xml	/	4 mod2	operator-name	accepted	number 4	error
+antchfx/xpath	numbers.xml	/	* 1		accepted	node-set /nums[1]	error
+antchfx/xpath	numbers.xml	/	div 1		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	1 !		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	1 ! = 1		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	1)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	1[1]		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	'a'[1]		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	(1)[1]		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	/nums/v]		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+antchfx/xpath	numbers.xml	/	/nums/...		accepted	node-set /	error
+antchfx/xpath	numbers.xml	/	...		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	..1		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	1..		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	.[1]		accepted	node-set /	error
+antchfx/xpath	numbers.xml	/	..[1]		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	/nums/.[1]		accepted	node-set /nums[1]	error
+antchfx/xpath	numbers.xml	/	/nums/v[1]/..[1]		accepted	node-set /nums[1]	error
+antchfx/xpath	numbers.xml	/	/nums/v[1] div2	operator-name	accepted	node-set /nums[1]/v[1]	error
+antchfx/xpath	numbers.xml	/	/nums/v[1] | 1		accepted	node-set /nums[1]/v[1]	error
+antchfx/xpath	numbers.xml	/	1 | /nums/v[1]		accepted	node-set /nums[1]/v[1]	error
+antchfx/xpath	numbers.xml	/	'a' | 'b'		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	(/nums/v[1] | /nums/v[2])/..		different	node-set /nums[1] /nums[1]	node-set /nums[1]
+antchfx/xpath	numbers.xml	/	(1)/v		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	1/v		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	'a'/v		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	$first/v[1]		error	undeclared variable in XPath expression: $first	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	$first//v[1]		error	undeclared variable in XPath expression: $first	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	$first[1]		error	undeclared variable in XPath expression: $first	node-set /nums[1]
+antchfx/xpath	numbers.xml	/	$first [1]		error	undeclared variable in XPath expression: $first	node-set /nums[1]
+antchfx/xpath	numbers.xml	/	$n		error	undeclared variable in XPath expression: $n	number 2
+antchfx/xpath	numbers.xml	/	$n + 1		error	undeclared variable in XPath expression: $n	number 3
+antchfx/xpath	numbers.xml	/	$n+1		error	undeclared variable in XPath expression: $n	number 3
+antchfx/xpath	numbers.xml	/	$n -1		error	undeclared variable in XPath expression: $n	number 1
+antchfx/xpath	numbers.xml	/	$n - 1		error	undeclared variable in XPath expression: $n	number 1
+antchfx/xpath	numbers.xml	/	$s		error	undeclared variable in XPath expression: $s	string "b1"
+antchfx/xpath	numbers.xml	/	$t		error	undeclared variable in XPath expression: $t	boolean true
+antchfx/xpath	numbers.xml	/	$e		error	undeclared variable in XPath expression: $e	string ""
+antchfx/xpath	numbers.xml	/	$t and $n		error	undeclared variable in XPath expression: $t	boolean true
+antchfx/xpath	numbers.xml	/	count($first)		error	undeclared variable in XPath expression: $first	number 1
+antchfx/xpath	numbers.xml	/	count('a')		accepted	number 0	error
+antchfx/xpath	numbers.xml	/	count(1)		accepted	number 0	error
+antchfx/xpath	numbers.xml	/	count(/nums, /nums)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	sum(1)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	name(1)		accepted	string ""	error
+antchfx/xpath	numbers.xml	/	name('a')		accepted	string ""	error
+antchfx/xpath	numbers.xml	/	local-name(1)		accepted	string ""	error
+antchfx/xpath	numbers.xml	/	namespace-uri('a')		accepted	string ""	error
+antchfx/xpath	numbers.xml	/	boolean()		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+antchfx/xpath	numbers.xml	/	not(1, 2)		accepted	boolean false	error
+antchfx/xpath	numbers.xml	/	true(1)		accepted	boolean true	error
+antchfx/xpath	numbers.xml	/	false(1)		accepted	boolean false	error
+antchfx/xpath	numbers.xml	/	last(1)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	position(1)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	floor(1, 2)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	contains('a', 'b', 'c')		accepted	boolean false	error
+antchfx/xpath	numbers.xml	/	substring('a', 1, 2, 3)		accepted	string "a"	error
+antchfx/xpath	numbers.xml	/	string-length(1, 2)		accepted	number 1	error
+antchfx/xpath	numbers.xml	/	normalize-space(1, 2)		accepted	string "1"	error
+antchfx/xpath	numbers.xml	/	node()		different	node-set / /nums[1]	node-set /nums[1]
+antchfx/xpath	numbers.xml	/	processing-instruction()		different	node-set /nums[1]	node-set
+antchfx/xpath	numbers.xml	/	/nums/v[string-length() = 0]		error	xpath: string-length function must have at least one parameter	node-set /nums[1]/v[7]
+antchfx/xpath	numbers.xml	/	/nums/v[string-length() > 2]		error	xpath: string-length function must have at least one parameter	node-set /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6]
+antchfx/xpath	numbers.xml	/	/nums/xml:v		error	prefix xml not defined.	node-set
+antchfx/xpath	numbers.xml	/	/nums/@xml:lang		error	prefix xml not defined.	node-set
+antchfx/xpath	numbers.xml	/	/nums/@xml:*		error	prefix xml not defined.	node-set
+antchfx/xpath	numbers.xml	/	/nums/v- 1		accepted	node-set	error
+antchfx/xpath	numbers.xml	/	/nums/w/@*[1]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+antchfx/xpath	numbers.xml	/	/nums/w/@*[2]		different	node-set	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+antchfx/xpath	numbers.xml	/	/nums/w/@*[last()]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+antchfx/xpath	numbers.xml	/	(/nums/big/preceding-sibling::v)[1]		different	node-set /nums[1]/v[16]	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	(/nums/big/preceding-sibling::v)[last()]		different	node-set /nums[1]/v[1]	node-set /nums[1]/v[16]
+antchfx/xpath	numbers.xml	/	(/nums/big/preceding::v)[1]		different	node-set /nums[1]/v[16]	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	/nums/v[1]/following::*[last()]		different	node-set	node-set /nums[1]/small[20]
+antchfx/xpath	numbers.xml	/	/nums/v[1]/following::text()[1]		different	node-set /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4…	node-set /nums[1]/v[2]/text()[1]
+antchfx/xpath	numbers.xml	/	/nums/v[1]/following::node()[1]		different	node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/w[18]	node-set /nums[1]/v[2]
+antchfx/xpath	numbers.xml	/	/nums/v[1]/text()/following::node()[1]		different	node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/w[18]	node-set /nums[1]/v[2]
+antchfx/xpath	numbers.xml	/	/nums/v[2]/text()/preceding::node()[1]		different	node-set / /nums[1]/v[1]	node-set /nums[1]/v[1]/text()[1]
+antchfx/xpath	numbers.xml	/	/nums/v[2]/text()/preceding::node()[2]		different	node-set /nums[1]/v[1]/text()[1]	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	/nums/v[2]/text()/ancestor-or-self::node()[last()]		different	node-set /nums[1]/v[2]/text()[1]	node-set /
+antchfx/xpath	numbers.xml	/	/nums/descendant::text()[last()]		different	node-set /nums[1]/v[1]/text()[1]	node-set /nums[1]/small[20]/text()[1]
+antchfx/xpath	numbers.xml	/	//@*[1]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a
+antchfx/xpath	numbers.xml	/	(//@*)[last()]		different	node-set	node-set /nums[1]/w[18]/@b
+antchfx/xpath	numbers.xml	/	//@*[last()]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+antchfx/xpath	numbers.xml	/	//node()[1]		different	node-set / /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()…	node-set /nums[1] /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]…
+antchfx/xpath	numbers.xml	/	(//node())[1]		different	node-set /	node-set /nums[1]
+antchfx/xpath	numbers.xml	/	(//node())[2]		different	node-set /nums[1]	node-set /nums[1]/v[1]
+antchfx/xpath	numbers.xml	/	//v[string-length() = last() - 14]		error	xpath: string-length function must have at least one parameter	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[13] /nums[1]/v[15] /nums[1]/v[3] /nums[1]/v[8] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	//v[number(.)]		different	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[4]	node-set /nums[1]/v[1] /nums[1]/v[4]
+antchfx/xpath	numbers.xml	/	//v[$n]		error	undeclared variable in XPath expression: $n	node-set /nums[1]/v[2]
+antchfx/xpath	numbers.xml	/	//v[$t]		error	undeclared variable in XPath expression: $t	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	//v[$s]		error	undeclared variable in XPath expression: $s	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	//v[(.)[1]]		different	node-set /nums[1]/v[1]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	//v[(. | ../w)[position() = 1]]		different	node-set /nums[1]/v[1]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+antchfx/xpath	numbers.xml	/	//node()[self::text()][3]		different	node-set /nums[1]/v[3]/text()[1]	node-set
+antchfx/xpath	numbers.xml	/	count(//v[. > 0])	exponent	different	number 9	number 7
+antchfx/xpath	chapters.xml	/	//para[lang('pl')]		error	not yet support this function lang()	node-set /doc[1]/chapter[2]/para[2]
+antchfx/xpath	chapters.xml	/	//para[1][lang('en')]		error	not yet support this function lang()	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[3]/para[2]
+antchfx/xpath	chapters.xml	/	//para[lang('en')][1]		error	not yet support this function lang()	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[3]/para[2]
+antchfx/xpath	chapters.xml	/	//p:*[@a]		different	node-set	node-set /doc[1]/chapter[3]/x[1]
+antchfx/xpath	chapters.xml	/	//*[name() = 'para'][3]		different	node-set /doc[1]/chapter[2]/para[2]	node-set /doc[1]/chapter[3]/para[4]
+antchfx/xpath	chapters.xml	/	//*[name() = 'para'][position() = last()]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[4]
+ChrisTrenkamp/goxpath	chapters.xml	/	(//para)[1]		error	Malformed XPath expression	node-set /doc[1]/chapter[1]/para[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	(//para)[last()]		error	Malformed XPath expression	node-set /doc[1]/appendix[4]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	/	//@*		different	node-set /doc[1]/@id /doc[1]/appendix[4]/@n /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/x[1]/@a	node-set /doc[1]/@id /doc[1]/@lang /doc[1]/appendix[4]/@n /doc[1]/chapter[1]/@n /doc[1]/chapter[1]/para[3]/@type /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n /doc[1]/chapter[3]/@n /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/@*		different	node-set /doc[1]/@id	node-set /doc[1]/@id /doc[1]/@lang
+ChrisTrenkamp/goxpath	chapters.xml	/	//p:x/@*		different	node-set /doc[1]/chapter[3]/x[1]/@a	node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[last()-1]		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	node-set /doc[1]/chapter[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	/node()		different	node-set /comment()[1] /comment()[2] /doc[1] /processing-instruction()[1] /text()[1] /text()[2] /text()[3] /text()[4] /text()[5]	node-set /comment()[1] /comment()[2] /doc[1] /processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	(//para | //title)[1]		error	Malformed XPath expression	node-set /doc[1]/chapter[1]/title[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	(//para | //title)[last()]		error	Malformed XPath expression	node-set /doc[1]/appendix[4]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	/	(//chapter)[2]/para | (//chapter)[1]/para		error	Malformed XPath expression	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	$first/chapter[1]		different	node-set /doc[1]	node-set /doc[1]/chapter[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	($first)[1]		error	Malformed XPath expression	node-set /doc[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	$first/@id		different	node-set /doc[1]	node-set /doc[1]/@id
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/title/ancestor::*		different	node-set / /doc[1] /doc[1]/chapter[2]	node-set /doc[1] /doc[1]/chapter[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*		different	node-set / /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]	node-set /doc[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/title[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/title/ancestor-or-self::*[last()]		different	node-set /	node-set /doc[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/following::node()		different	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/par…	node-set /comment()[2] /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/para[3]/text()[1] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/title[1]/text()[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/par…
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/preceding::node()		different	node-set /comment()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/text()[1] /doc[1]/text()[2] /processing-instruction()[1]…	node-set /comment()[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[2]/text()[1] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/para[3]/text()[1] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[1]/title[1]/text()[1] /doc[1]/text()[1] /doc[1]/text()[2] /processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/preceding::para[1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[1]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/preceding::para[last()]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/chapter[1]/para[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/para/preceding::*[2]		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[1]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/attribute::*		different	node-set /doc[1]/chapter[2]/@n	node-set /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@xml:lang		different	node-set	node-set /doc[1]/chapter[2]/@lang
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/self::n		different	node-set /doc[1]/chapter[2]/@n	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/ancestor::*		different	node-set / /doc[1] /doc[1]/chapter[2]	node-set /doc[1] /doc[1]/chapter[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	following-of-attribute	panic	panic: runtime error: index out of range [4] with length 4	node-set /doc[1]/chapter[2]/title[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/preceding::*[1]		panic	panic: runtime error: index out of range [-1]	node-set /doc[1]/chapter[1]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/following-sibling::node()		panic	panic: runtime error: index out of range [4] with length 4	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[2]/@n/preceding-sibling::node()		panic	panic: runtime error: index out of range [-1]	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/	//q:y/namespace::*		different	node-set /doc[1]/appendix[4]/y[2]/namespace::p /doc[1]/appendix[4]/y[2]/namespace::q /doc[1]/appendix[4]/y[2]/namespace::xml /doc[1]/appendix[4]/y[2]/namespace::xmlns	node-set /doc[1]/appendix[4]/y[2]/namespace:: /doc[1]/appendix[4]/y[2]/namespace::p /doc[1]/appendix[4]/y[2]/namespace::q /doc[1]/appendix[4]/y[2]/namespace::xml
+ChrisTrenkamp/goxpath	chapters.xml	/	//d:z/namespace::*		different	node-set /doc[1]/appendix[4]/y[2]/z[1]/namespace::p /doc[1]/appendix[4]/y[2]/z[1]/namespace::q /doc[1]/appendix[4]/y[2]/z[1]/namespace::xml /doc[1]/appendix[4]/y[2]/z[1]/namespace::xmlns	node-set /doc[1]/appendix[4]/y[2]/z[1]/namespace:: /doc[1]/appendix[4]/y[2]/z[1]/namespace::p /doc[1]/appendix[4]/y[2]/z[1]/namespace::q /doc[1]/appendix[4]/y[2]/z[1]/namespace::xml
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/namespace::p/following::*[1]	following-of-attribute	panic	panic: runtime error: index out of range [9] with length 9	node-set /doc[1]/chapter[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/namespace::p/preceding::node()		panic	panic: runtime error: index out of range [-1]	node-set /comment()[1] /processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/namespace::p/following-sibling::node()		panic	panic: runtime error: index out of range [9] with length 9	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/	/doc/chapter[3]/para/preceding-sibling::*[1]		different	node-set /doc[1]/chapter[3]/para[3]	node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/x[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	//*[title][position()=last()]		different	node-set	node-set /doc[1]/appendix[4]
+ChrisTrenkamp/goxpath	chapters.xml	/	//comment()/following-sibling::node()		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /comment()[2] /doc[1] /doc[1]/chapter[2]/processing-instruction()[1] /processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	//comment()/preceding::text()[1]		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]
+ChrisTrenkamp/goxpath	chapters.xml	/	//processing-instruction()/parent::*		different	node-set / /doc[1]/chapter[2]	node-set /doc[1]/chapter[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	count(//node())		different	number 44	number 39
+ChrisTrenkamp/goxpath	chapters.xml	/	count(//@*)		different	number 7	number 10
+ChrisTrenkamp/goxpath	chapters.xml	/	count(//text())		different	number 21	number 16
+ChrisTrenkamp/goxpath	chapters.xml	/	last()		different	number 0	number 1
+ChrisTrenkamp/goxpath	chapters.xml	/	count(//para[last()])		different	number 0	number 4
+ChrisTrenkamp/goxpath	chapters.xml	/	name(//p:x)		different	string "{urn:p}x"	string "p:x"
+ChrisTrenkamp/goxpath	chapters.xml	/	name(//p:x/@p:a)		different	string "{urn:p}a"	string "p:a"
+ChrisTrenkamp/goxpath	chapters.xml	/	name(//q:y)		different	string "{urn:q}y"	string "q:y"
+ChrisTrenkamp/goxpath	chapters.xml	/	name(//d:z)		different	string "{urn:d}z"	string "z"
+ChrisTrenkamp/goxpath	chapters.xml	/	name(/doc/namespace::p)		different	string ""	string "p"
+ChrisTrenkamp/goxpath	chapters.xml	/	local-name(/doc/namespace::p)		different	string ""	string "p"
+ChrisTrenkamp/goxpath	chapters.xml	/	local-name(/doc/namespace::xml)		different	string ""	string "xml"
+ChrisTrenkamp/goxpath	chapters.xml	/	namespace-uri(/doc/@xml:lang)		different	string ""	string "http://www.w3.org/XML/1998/namespace"
+ChrisTrenkamp/goxpath	chapters.xml	/	string(//q:y/namespace::*[name()=''])		different	string "http://www.w3.org/XML/1998/namespace"	string "urn:d"
+ChrisTrenkamp/goxpath	chapters.xml	/	string(/)		different	string "\n\n\n\nAa1a2\nBb1\npxc1c2c3\nZd1\n\n\n"	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+ChrisTrenkamp/goxpath	chapters.xml	/	string()		different	string "\n\n\n\nAa1a2\nBb1\npxc1c2c3\nZd1\n\n\n"	string "\nAa1a2\nBb1\npxc1c2c3\nZd1\n"
+ChrisTrenkamp/goxpath	chapters.xml	/	string-length(/)		different	number 29	number 24
+ChrisTrenkamp/goxpath	chapters.xml	/	string-length()		different	number 29	number 24
+ChrisTrenkamp/goxpath	chapters.xml	/	number()		panic	panic: runtime error: index out of range [0] with length 0	number NaN
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('en')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('en-GB')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('EN')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('pl')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('e')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	lang('')		panic	panic: runtime error: invalid memory address or nil pointer dereference	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/	//none = false()		different	boolean false	boolean true
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	*		different	number NaN	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	@*		different	node-set /doc[1]/chapter[2]/@n	node-set /doc[1]/chapter[2]/@lang /doc[1]/chapter[2]/@n
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	last()		different	number 0	number 1
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	count(*)		error	Cannot convert object to a node-set	number 2
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	count(ancestor::*)		different	number 2	number 1
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	-@n		different	node-set /doc[1]/chapter[2]/@n	number -2
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	id('d')		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	div		different	number NaN	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	mod		panic	panic: runtime error: integer divide by zero	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	and		different	boolean true	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	or		different	boolean true	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	mod mod mod		panic	panic: runtime error: integer divide by zero	number NaN
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	and and and		different	boolean true	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	or or or		different	boolean true	boolean false
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	*[1] * 2		error	Malformed XPath expression	number NaN
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[2]	count(*) * count(*)		error	Cannot convert object to a node-set	number 4
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[last()]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/chapter[1]/para[2]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	ancestor::*[last()]/@id		different	node-set	node-set /doc[1]/@id
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[1]		error	Malformed XPath expression	node-set /doc[1]/chapter[3]/x[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[last()]		error	Malformed XPath expression	node-set /doc[1]/chapter[3]/para[4]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::* | preceding::*)[1]		error	Malformed XPath expression	node-set /doc[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::*)[1]		error	Malformed XPath expression	node-set /doc[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding::*)[1]		error	Malformed XPath expression	node-set /doc[1]/chapter[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::*)[1]		error	Malformed XPath expression	node-set /doc[1]/chapter[3]/x[1]
+ChrisTrenkamp/goxpath	chapters.xml	/doc/chapter[3]/para[2]	(following::*)[last()]		error	Malformed XPath expression	node-set /doc[1]/appendix[4]/para[3]
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	name()		different	string "{urn:p}a"	string "p:a"
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	../@*		different	node-set /doc[1]/chapter[3]/x[1]/@a	node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	following::node()[1]	following-of-attribute	panic	panic: runtime error: index out of range [1] with length 1	node-set /doc[1]/chapter[3]/x[1]/text()[1]
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	preceding::node()[1]		panic	panic: runtime error: index out of range [-1]	node-set /doc[1]/text()[3]
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	ancestor::*		different	node-set / /doc[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/x[1]	node-set /doc[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/x[1]
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	last()		different	number 0	number 1
+ChrisTrenkamp/goxpath	chapters.xml	//p:x/@p:a	self::p:a		different	node-set /doc[1]/chapter[3]/x[1]/@a	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/namespace::p	name()		different	string ""	string "p"
+ChrisTrenkamp/goxpath	chapters.xml	/doc/namespace::p	local-name()		different	string ""	string "p"
+ChrisTrenkamp/goxpath	chapters.xml	/doc/namespace::p	self::p		different	node-set /doc[1]/namespace::p	node-set
+ChrisTrenkamp/goxpath	chapters.xml	/doc/namespace::p	following::*[1]	following-of-attribute	panic	panic: runtime error: index out of range [9] with length 9	node-set /doc[1]/chapter[1]
+ChrisTrenkamp/goxpath	chapters.xml	//comment()[.='c']	following-sibling::node()		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	//comment()[.='c']	preceding-sibling::node()		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1]
+ChrisTrenkamp/goxpath	chapters.xml	//comment()[.='c']	following::node()[1]		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /doc[1]/chapter[2]/processing-instruction()[1]
+ChrisTrenkamp/goxpath	chapters.xml	//comment()[.='c']	preceding::node()[1]		panic	panic: runtime error: comparing uncomparable type xml.Comment	node-set /doc[1]/chapter[2]/para[2]/text()[1]
+ChrisTrenkamp/goxpath	chapters.xml	//comment()[.='c']	ancestor::*		different	node-set / /doc[1] /doc[1]/chapter[2]	node-set /doc[1] /doc[1]/chapter[2]
+ChrisTrenkamp/goxpath	chapters.xml	//processing-instruction('pi')	preceding-sibling::node()[1]		panic	panic: runtime error: comparing uncomparable type xml.ProcInst	node-set /doc[1]/chapter[2]/comment()[1]
+ChrisTrenkamp/goxpath	mixed.xml	/	count(/m/text())		different	number 6	number 4
+ChrisTrenkamp/goxpath	mixed.xml	/	count(/m/node())		different	number 12	number 10
+ChrisTrenkamp/goxpath	mixed.xml	/	count(//text())		different	number 11	number 8
+ChrisTrenkamp/goxpath	mixed.xml	/	/m/text()		different	node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4] /m[1]/text()[5] /m[1]/text()[6]	node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4]
+ChrisTrenkamp/goxpath	mixed.xml	/	/m/text()[last()]		different	node-set /m[1]/text()[6]	node-set /m[1]/text()[4]
+ChrisTrenkamp/goxpath	mixed.xml	/	string(/m/text()[2])		different	string " mid"	string " mid <cd> tail & A"
+ChrisTrenkamp/goxpath	mixed.xml	/	string(/m/text()[3])		different	string " <cd> "	string " "
+ChrisTrenkamp/goxpath	mixed.xml	/	string-length(/m/text()[2])		different	number 4	number 18
+ChrisTrenkamp/goxpath	mixed.xml	/	normalize-space(/m/text()[2])		different	string "mid"	string "mid <cd> tail & A"
+ChrisTrenkamp/goxpath	mixed.xml	/	(//b)[2]		error	Malformed XPath expression	node-set /m[1]/i[2]/b[1]
+ChrisTrenkamp/goxpath	mixed.xml	/	//text()[not(normalize-space())]		different	node-set /m[1]/s[5]/text()[1] /m[1]/text()[5] /m[1]/text()[6] /text()[1]	node-set /m[1]/s[5]/text()[1] /m[1]/text()[3] /m[1]/text()[4]
+ChrisTrenkamp/goxpath	mixed.xml	/	count(//text()[not(normalize-space())])		different	number 4	number 3
+ChrisTrenkamp/goxpath	mixed.xml	/	/m/d:n/p:r/@*		different	node-set /m[1]/n[6]/r[2]/@b	node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@b
+ChrisTrenkamp/goxpath	mixed.xml	/	name(/m/*[last()])		different	string "{urn:d}n"	string "n"
+ChrisTrenkamp/goxpath	mixed.xml	/	name(/m/*[last()]/*[2])		different	string "{urn:p}r"	string "p:r"
+ChrisTrenkamp/goxpath	mixed.xml	/	name(/m/*[last()]/*[2]/@*[1])		different	string "b"	string "p:b"
+ChrisTrenkamp/goxpath	mixed.xml	/	name(/m/*[last()]/*[2]/@*[2])		different	string ""	string "b"
+ChrisTrenkamp/goxpath	mixed.xml	/	/m/d:n/namespace::*		different	node-set /m[1]/n[6]/namespace::xml /m[1]/n[6]/namespace::xmlns	node-set /m[1]/n[6]/namespace:: /m[1]/n[6]/namespace::xml
+ChrisTrenkamp/goxpath	mixed.xml	/	/m/d:n/p:r/namespace::*		different	node-set /m[1]/n[6]/r[2]/namespace::p /m[1]/n[6]/r[2]/namespace::xml /m[1]/n[6]/r[2]/namespace::xmlns	node-set /m[1]/n[6]/r[2]/namespace:: /m[1]/n[6]/r[2]/namespace::p /m[1]/n[6]/r[2]/namespace::xml
+ChrisTrenkamp/goxpath	mixed.xml	/	string(/m/d:n/namespace::*[name() = ''])		different	string "http://www.w3.org/XML/1998/namespace"	string "urn:d"
+ChrisTrenkamp/goxpath	mixed.xml	/	//@*[namespace-uri() != '']		different	node-set	node-set /m[1]/n[6]/r[2]/@b
+ChrisTrenkamp/goxpath	mixed.xml	/	//*[name() = 'p:r']		different	node-set	node-set /m[1]/n[6]/r[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	number(/nums/v[5])	exponent	different	number 1000	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	number(/nums/v[8])		different	number 5	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	string(number(/nums/big))	number-format	different	string "1.2345678901234568e+29"	string "123456789012345677877719597056"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(number(/nums/small))	number-format	different	string "1e-09"	string "0.000000001"
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v = 1000	exponent	different	boolean true	boolean false
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v > 999	exponent	different	boolean true	boolean false
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[. > 2]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8]	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[. >= 9]	exponent	different	node-set /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[5]	node-set /nums[1]/v[13] /nums[1]/v[14]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[2] mod /nums/v[3]		different	number 2	number 2.5
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[3] mod /nums/v[2]		different	number -1	number -0.5
+ChrisTrenkamp/goxpath	numbers.xml	/	-/nums/v[3]		error	Malformed XPath expression	number 3
+ChrisTrenkamp/goxpath	numbers.xml	/	- /nums/v[2]		error	Malformed XPath expression	number -2.5
+ChrisTrenkamp/goxpath	numbers.xml	/	round(/nums/v[9])		different	number 0	number 1
+ChrisTrenkamp/goxpath	numbers.xml	/	1 div round(/nums/v[11])		different	number Infinity	number -Infinity
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[last() - 1]		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	node-set /nums[1]/v[15]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[position() = last() or position() = 1]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[16] /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[position() > 2 and position() < 5]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[3] /nums[1]/v[4]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v)[position() > 14]		error	Malformed XPath expression	node-set /nums[1]/v[15] /nums[1]/v[16]
+ChrisTrenkamp/goxpath	ids.xml	/	id('a')		error	Unknown function: id	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id('b')		error	Unknown function: id	node-set /list[1]/item[2]
+ChrisTrenkamp/goxpath	ids.xml	/	id('c')		error	Unknown function: id	node-set /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id('x')		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id('zz')		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id('')		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id('a b')		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[2]
+ChrisTrenkamp/goxpath	ids.xml	/	id('b a')		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[2]
+ChrisTrenkamp/goxpath	ids.xml	/	id(' a   c ')	id-whitespace	error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id('a a a')		error	Unknown function: id	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id('a zz c')		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/refs)		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/refs[1])		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/refs[2])		error	Unknown function: id	node-set /list[1]/item[2]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/item/@ref)		error	Unknown function: id	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/item)		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/item[1])		error	Unknown function: id	node-set /list[1]/item[2]
+ChrisTrenkamp/goxpath	ids.xml	/	id(1)		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id(true())		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id('a')/@id		error	Unknown function: id	node-set /list[1]/item[1]/@id
+ChrisTrenkamp/goxpath	ids.xml	/	id('b')/@ref		error	Unknown function: id	node-set /list[1]/item[2]/@ref
+ChrisTrenkamp/goxpath	ids.xml	/	id(id('b')/@ref)		error	Unknown function: id	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id('a') | id('c')		error	Unknown function: id	node-set /list[1]/item[1] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	id('c a')[1]	id-order	error	Malformed XPath expression	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id('c a')[last()]	id-order	error	Malformed XPath expression	node-set /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	count(id('a b c'))		error	Unknown function: id	number 3
+ChrisTrenkamp/goxpath	ids.xml	/	id('b')/preceding-sibling::*		error	Unknown function: id	node-set /list[1]/item[1]
+ChrisTrenkamp/goxpath	ids.xml	/	id('a')/following-sibling::item		error	Unknown function: id	node-set /list[1]/item[2] /list[1]/item[3]
+ChrisTrenkamp/goxpath	ids.xml	/	string(id('c'))		error	Unknown function: id	string "a  c"
+ChrisTrenkamp/goxpath	ids.xml	/	id('A')		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id(/list/other/@id)		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	ids.xml	/	id(/none)		error	Unknown function: id	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	.5		different	node-set	number 0.5
+ChrisTrenkamp/goxpath	numbers.xml	/	--1		different	number 0	number 1
+ChrisTrenkamp/goxpath	numbers.xml	/	---1		different	number 0	number -1
+ChrisTrenkamp/goxpath	numbers.xml	/	- 1		different	node-set	number -1
+ChrisTrenkamp/goxpath	numbers.xml	/	1 - 1		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	number 0
+ChrisTrenkamp/goxpath	numbers.xml	/	1 -1		different	number 1	number 0
+ChrisTrenkamp/goxpath	numbers.xml	/	1- 1		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	number 0
+ChrisTrenkamp/goxpath	numbers.xml	/	1-1		different	number 1	number 0
+ChrisTrenkamp/goxpath	numbers.xml	/	7.5 mod 2		different	number 1	number 1.5
+ChrisTrenkamp/goxpath	numbers.xml	/	7 mod 2.5		different	number 1	number 2
+ChrisTrenkamp/goxpath	numbers.xml	/	5 mod 0		panic	panic: runtime error: integer divide by zero	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	1e3	exponent	panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1E3	exponent	panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1.e3	exponent	panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	0x10		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 - 2 - 3		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	number -4
+ChrisTrenkamp/goxpath	numbers.xml	/	1 - (2 - 3)		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	number 2
+ChrisTrenkamp/goxpath	numbers.xml	/	- 2 * - 3		different	number NaN	number 6
+ChrisTrenkamp/goxpath	numbers.xml	/	1 --1		different	number 0	number 2
+ChrisTrenkamp/goxpath	numbers.xml	/	0 div 0 or 0		different	boolean true	boolean false
+ChrisTrenkamp/goxpath	numbers.xml	/	not(0 div 0)		different	boolean false	boolean true
+ChrisTrenkamp/goxpath	numbers.xml	/	boolean(0 div 0)		different	boolean true	boolean false
+ChrisTrenkamp/goxpath	numbers.xml	/	number('+1')		different	number 1	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	number('1e3')	exponent	different	number 1000	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	number('1E3')	exponent	different	number 1000	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	number('Infinity')		different	number Infinity	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	number('-Infinity')		different	number -Infinity	number NaN
+ChrisTrenkamp/goxpath	numbers.xml	/	string(-0)		different	string "-0"	string "0"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(123456789012)	number-format	different	string "1.23456789012e+11"	string "123456789012"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(1234567890123456)	number-format	different	string "1.234567890123456e+15"	string "1234567890123456"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(12345678901234567890)	number-format	different	string "1.2345678901234567e+19"	string "12345678901234567168"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(123456789012345678901234567890)	number-format	different	string "1.2345678901234568e+29"	string "123456789012345677877719597056"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(0.00001)		different	string "1e-05"	string "0.00001"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(0.000001)	number-format	different	string "1e-06"	string "0.000001"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(0.0000001)	number-format	different	string "1e-07"	string "0.0000001"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(0.00000000001)	number-format	different	string "1e-11"	string "0.00000000001"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(1e3)	exponent	panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	string(1000000)		different	string "1e+06"	string "1000000"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(10000000)		different	string "1e+07"	string "10000000"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(100000000000000000000)	number-format	different	string "1e+20"	string "100000000000000000000"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(1000000000000000000000)	number-format	different	string "1e+21"	string "1000000000000000000000"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(1 div 1000000000)	number-format	different	string "1e-09"	string "0.000000001"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(999999999999999)	number-format	different	string "9.99999999999999e+14"	string "999999999999999"
+ChrisTrenkamp/goxpath	numbers.xml	/	string(9999999999999999)	number-format	different	string "1e+16"	string "10000000000000000"
+ChrisTrenkamp/goxpath	numbers.xml	/	round(-1.5)		different	number -2	number -1
+ChrisTrenkamp/goxpath	numbers.xml	/	round(-2.5)		different	number -3	number -2
+ChrisTrenkamp/goxpath	numbers.xml	/	round(0.5)		different	number 0	number 1
+ChrisTrenkamp/goxpath	numbers.xml	/	1 div round(-0.5)		different	number Infinity	number -Infinity
+ChrisTrenkamp/goxpath	numbers.xml	/	1 div round(-0.4)		different	number Infinity	number -Infinity
+ChrisTrenkamp/goxpath	numbers.xml	/	1 div round(-0)		different	number Infinity	number -Infinity
+ChrisTrenkamp/goxpath	numbers.xml	/	round(4503599627370497)	number-format	different	number 4503599627370498	number 4503599627370497
+ChrisTrenkamp/goxpath	numbers.xml	/	round(-4503599627370497)	number-format	different	number -4503599627370498	number -4503599627370497
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('12345', 0.5, 1)		different	string ""	string "1"
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('12345', 2, 0.5)		different	string ""	string "2"
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('żółw', 2, 2)		different	string "\xbc\xc3"	string "ół"
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('żółw', 4)		different	string "\xb3łw"	string "w"
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('a😀b', 2, 1)		different	string "\xf0"	string "😀"
+ChrisTrenkamp/goxpath	numbers.xml	/	substring('a😀b', 3)		different	string "\x9f\x98\x80b"	string "b"
+ChrisTrenkamp/goxpath	numbers.xml	/	string-length('żółw')		different	number 7	number 4
+ChrisTrenkamp/goxpath	numbers.xml	/	string-length('a😀b')		different	number 6	number 3
+ChrisTrenkamp/goxpath	numbers.xml	/	translate('abc', 'cba', 'abc')		different	string "cbc"	string "cba"
+ChrisTrenkamp/goxpath	numbers.xml	/	translate('żółw', 'żół', 'zol')		different	string "żółw"	string "zolw"
+ChrisTrenkamp/goxpath	numbers.xml	/	translate('abc', 'b', 'ż')		different	string "aÅc"	string "ażc"
+ChrisTrenkamp/goxpath	numbers.xml	/	translate('a😀b', '😀', '!')		different	string "a😀b"	string "a!b"
+ChrisTrenkamp/goxpath	numbers.xml	/	4div2	operator-name	accepted	number 2	error
+ChrisTrenkamp/goxpath	numbers.xml	/	4 div2	operator-name	accepted	number 2	error
+ChrisTrenkamp/goxpath	numbers.xml	/	4 mod2	operator-name	accepted	number 0	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 +		accepted	number NaN	error
+ChrisTrenkamp/goxpath	numbers.xml	/	+ 1		accepted	number 2	error
+ChrisTrenkamp/goxpath	numbers.xml	/	* 1		accepted	number 1	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 *		accepted	number NaN	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 div		accepted	number NaN	error
+ChrisTrenkamp/goxpath	numbers.xml	/	div 1		accepted	number 1	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 =		accepted	boolean false	error
+ChrisTrenkamp/goxpath	numbers.xml	/	= 1		accepted	boolean true	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 == 1		accepted	boolean true	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1 <> 2		accepted	boolean false	error
+ChrisTrenkamp/goxpath	numbers.xml	/	()		accepted	node-set /	error
+ChrisTrenkamp/goxpath	numbers.xml	/	(//v)[1][1]		error	Malformed XPath expression	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums//		accepted	node-set /nums[1] /nums[1]/big[19] /nums[1]/big[19]/text()[1] /nums[1]/small[20] /nums[1]/small[20]/text()[1] /nums[1]/v[10] /nums[1]/v[10]/text()[1] /nums[1]/v[11] /nums[1]/v[11]/text()[1] /nums[1]/v[12] /nums[1]/v[12]/text()[1] /nums[1]/v[13] /nums[1]/v[13]/text()[1] /nums[1]/v[14] /nums[1]/v[14]/…	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/		accepted	node-set /nums[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	//		accepted	node-set / /nums[1] /nums[1]/big[19] /nums[1]/big[19]/text()[1] /nums[1]/small[20] /nums[1]/small[20]/text()[1] /nums[1]/v[10] /nums[1]/v[10]/text()[1] /nums[1]/v[11] /nums[1]/v[11]/text()[1] /nums[1]/v[12] /nums[1]/v[12]/text()[1] /nums[1]/v[13] /nums[1]/v[13]/text()[1] /nums[1]/v[14] /nums[1]/v[14…	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums///v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/ /v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[position () = 1]		error	Invalid node-type position	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/child:v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/...		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	...		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	.1		different	node-set	number 0.1
+ChrisTrenkamp/goxpath	numbers.xml	/	..1		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1..		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	error
+ChrisTrenkamp/goxpath	numbers.xml	/	.[1]		accepted	node-set /	error
+ChrisTrenkamp/goxpath	numbers.xml	/	..[1]		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/.[1]		accepted	node-set /nums[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[1]/..[1]		accepted	node-set /nums[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/**		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/w/@a*2		different	node-set	number 4
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/w[1]/@a*2		different	node-set	number 4
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[1] div2	operator-name	accepted	number 0.5	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[1] |		accepted	node-set / /nums[1]/v[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	| /nums/v[1]		accepted	node-set / /nums[1]/v[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v[1] | /nums/v[2])/..		different	node-set /nums[1]/v[1] /nums[1]/v[2]	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v[1] | /nums/v[2])[2]		error	Malformed XPath expression	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v)[2]		error	Malformed XPath expression	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v)/text()		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()…
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums)/v[2]		different	node-set /nums[1]	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v)[1]/text()		error	Malformed XPath expression	node-set /nums[1]/v[1]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/v)//text()		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()…
+ChrisTrenkamp/goxpath	numbers.xml	/	(1)/v		accepted	number 1	error
+ChrisTrenkamp/goxpath	numbers.xml	/	1/v		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	'a'/v		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	$first/v[1]		different	node-set /nums[1]	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	$first//v[1]		different	node-set /nums[1]	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	$first[1]		error	Malformed XPath expression	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	$first [1]		error	Malformed XPath expression	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	$first/		accepted	node-set /nums[1]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	$n -1		different	number 2	number 1
+ChrisTrenkamp/goxpath	numbers.xml	/	$n - 1		different	number 2	number 1
+ChrisTrenkamp/goxpath	numbers.xml	/	$s/x		accepted	string "b1"	error
+ChrisTrenkamp/goxpath	numbers.xml	/	$n/x		accepted	number 2	error
+ChrisTrenkamp/goxpath	numbers.xml	/	node()		error	Unknown function: node	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	text()		error	Unknown function: text	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	comment()		error	Unknown function: comment	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	processing-instruction()		error	Unknown function: processing-instruction	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	processing-instruction('a')		error	Unknown function: processing-instruction	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[text()]		error	Unknown function: text	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[not(text())]		error	Unknown function: text	node-set /nums[1]/v[7]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[node()]		error	Unknown function: node	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[text() = 'abc']		error	Unknown function: text	node-set /nums[1]/v[6]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[normalize-space(text())]		error	Unknown function: text	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/p :v	qname-whitespace	accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/p: v		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/unknown:v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/unknown:*		accepted	node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/…	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/*:v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/:v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/xml:v		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/xmlns:v		accepted	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/@xmlns:p		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/-v		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/1v		accepted	node-set	error
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/w/@*[last()]		different	node-set	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/*[position() = last()]		different	node-set	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/*[last() = position()]		different	node-set	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/*[position() = 1 or position() = last()]		different	node-set /nums[1]/v[1]	node-set /nums[1]/small[20] /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/big/preceding-sibling::v)[1]		error	Malformed XPath expression	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/big/preceding-sibling::v)[last()]		error	Malformed XPath expression	node-set /nums[1]/v[16]
+ChrisTrenkamp/goxpath	numbers.xml	/	(/nums/big/preceding::v)[1]		error	Malformed XPath expression	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/big/following::node()		different	node-set /nums[1]/small[20] /nums[1]/small[20]/text()[1] /text()[1]	node-set /nums[1]/small[20] /nums[1]/small[20]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/big/following::text()		different	node-set /nums[1]/small[20]/text()[1] /text()[1]	node-set /nums[1]/small[20]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[1]/text()/following::node()[1]		panic	panic: runtime error: comparing uncomparable type xml.CharData	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[2]/text()/preceding::node()[1]		panic	panic: runtime error: comparing uncomparable type xml.CharData	node-set /nums[1]/v[1]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[2]/text()/preceding::node()[2]		panic	panic: runtime error: comparing uncomparable type xml.CharData	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[2]/text()/preceding-sibling::node()		panic	panic: runtime error: comparing uncomparable type xml.CharData	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[2]/text()/ancestor::*		different	node-set / /nums[1] /nums[1]/v[2]	node-set /nums[1] /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//text())[3]		error	Malformed XPath expression	node-set /nums[1]/v[3]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//w/@a)[2]		error	Malformed XPath expression	node-set /nums[1]/w[18]/@a
+ChrisTrenkamp/goxpath	numbers.xml	/	(//@a)[1]		error	Malformed XPath expression	node-set /nums[1]/w[17]/@a
+ChrisTrenkamp/goxpath	numbers.xml	/	(//@*)[1]		error	Malformed XPath expression	node-set /nums[1]/w[17]/@a
+ChrisTrenkamp/goxpath	numbers.xml	/	(//@*)[last()]		error	Malformed XPath expression	node-set /nums[1]/w[18]/@b
+ChrisTrenkamp/goxpath	numbers.xml	/	//@*[last()]		different	node-set	node-set /nums[1]/w[17]/@b /nums[1]/w[18]/@b
+ChrisTrenkamp/goxpath	numbers.xml	/	//*[last()]		different	node-set	node-set /nums[1] /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//*)[last()]		error	Malformed XPath expression	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//node())[1]		error	Malformed XPath expression	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//node())[2]		error	Malformed XPath expression	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//node())[last()]		error	Malformed XPath expression	node-set /nums[1]/small[20]/text()[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	//*[not(*)][1]		different	node-set /nums[1]/v[11]	node-set /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	//*[not(*)][last()]		different	node-set /nums[1]/v[12]	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	(//*[not(*)])[last()]		error	Malformed XPath expression	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	//*[*]		different	node-set /nums[1]/v[1]	node-set /nums[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	//*[text()][last()]		error	Unknown function: text	node-set /nums[1]/small[20]
+ChrisTrenkamp/goxpath	numbers.xml	/	/nums/v[-position() = -2]		different	node-set	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[-position() = -2]		different	node-set	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	//w[-position() = -1]		different	node-set	node-set /nums[1]/w[17]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[-(position()) = -2]		different	node-set	node-set /nums[1]/v[2]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[. = 9 or position() = 1]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[14] /nums[1]/v[1]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[string-length() = last() - 14]		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[13] /nums[1]/v[15] /nums[1]/v[3] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[boolean(position() - 1)]		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[concat('', position() - 1)]		panic	panic: interface conversion: tree.Result is tree.Num, not tree.NodeSet	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[(.)[1]]		error	Missing ] at end of predicate.	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	//v[(. | ../w)[position() = 1]]		error	Missing ] at end of predicate.	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]
+ChrisTrenkamp/goxpath	numbers.xml	/	//text()[last()]		different	node-set	node-set /nums[1]/big[19]/text()[1] /nums[1]/small[20]/text()[1] /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3…
+ChrisTrenkamp/goxpath	numbers.xml	/	//node()[self::text()][3]		different	node-set /nums[1]/v[3]/text()[1]	node-set
+ChrisTrenkamp/goxpath	numbers.xml	/	(//v[. = 10])[1]		error	Malformed XPath expression	node-set /nums[1]/v[13]
+ChrisTrenkamp/goxpath	numbers.xml	/	count(//v[. > 0])	exponent	different	number 9	number 7
+ChrisTrenkamp/goxpath	numbers.xml	/	count(//*[last()])		different	number 0	number 2
+ChrisTrenkamp/goxpath	numbers.xml	/	count(//*[position() > 1])		different	number 20	number 19
+ChrisTrenkamp/goxpath	chapters.xml	/	//para[lang('en')][1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[3]/para[2]
+ChrisTrenkamp/goxpath	chapters.xml	/	//d:z[not(*)]		different	node-set	node-set /doc[1]/appendix[4]/y[2]/z[1]
+ChrisTrenkamp/goxpath	chapters.xml	/	//*[name() = 'para'][3]		different	node-set /doc[1]/chapter[2]/para[2]	node-set /doc[1]/chapter[3]/para[4]
+ChrisTrenkamp/goxpath	chapters.xml	/	//*[name() = 'para'][position() = last()]		different	node-set	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[4]
+santhosh-tekuri/xpath	chapters.xml	/	/doc/chapter[1.5]		different	node-set /doc[1]/chapter[1]	node-set
+santhosh-tekuri/xpath	chapters.xml	/	/doc/chapter[2]/@xml:lang		error	unresolved prefix: xml	node-set /doc[1]/chapter[2]/@lang
+santhosh-tekuri/xpath	chapters.xml	/	/doc/chapter[2]/@n/ancestor::*		different	node-set	node-set /doc[1] /doc[1]/chapter[2]
+santhosh-tekuri/xpath	chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	following-of-attribute	different	node-set /doc[1]/chapter[3]	node-set /doc[1]/chapter[2]/title[1]
+santhosh-tekuri/xpath	chapters.xml	/	/doc/namespace::p/following::*[1]	following-of-attribute	different	node-set	node-set /doc[1]/chapter[1]
+santhosh-tekuri/xpath	chapters.xml	/	//comment()/preceding::text()[1]		different	node-set /doc[1]/text()[5]	node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]
+santhosh-tekuri/xpath	chapters.xml	/	position()		different	number 0	number 1
+santhosh-tekuri/xpath	chapters.xml	/	namespace-uri(/doc/@xml:lang)		error	unresolved prefix: xml	string "http://www.w3.org/XML/1998/namespace"
+santhosh-tekuri/xpath	chapters.xml	/doc/chapter[2]	position()		different	number 0	number 1
+santhosh-tekuri/xpath	chapters.xml	/doc/chapter[2]	id('d')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	chapters.xml	//p:x/@p:a	following::node()[1]	following-of-attribute	different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/x[1]/text()[1]
+santhosh-tekuri/xpath	chapters.xml	//p:x/@p:a	ancestor::*		different	node-set	node-set /doc[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/x[1]
+santhosh-tekuri/xpath	chapters.xml	//p:x/@p:a	position()		different	number 0	number 1
+santhosh-tekuri/xpath	chapters.xml	/doc/namespace::p	ancestor::node()		different	node-set	node-set / /doc[1]
+santhosh-tekuri/xpath	chapters.xml	/doc/namespace::p	count(. | ../namespace::p)		different	number 2	number 1
+santhosh-tekuri/xpath	chapters.xml	/doc/namespace::p	following::*[1]	following-of-attribute	different	node-set	node-set /doc[1]/chapter[1]
+santhosh-tekuri/xpath	mixed.xml	/	/m/d:n/o/namespace::*	undeclared-default-namespace	different	node-set /m[1]/n[6]/o[1]/namespace:: /m[1]/n[6]/o[1]/namespace::xml	node-set /m[1]/n[6]/o[1]/namespace::xml
+santhosh-tekuri/xpath	mixed.xml	/	count(/m/d:n/o/namespace::*)	undeclared-default-namespace	different	number 2	number 1
+santhosh-tekuri/xpath	numbers.xml	/	sum(/nums/v[position() < 5])		different	number NaN	number 4.5
+santhosh-tekuri/xpath	numbers.xml	/	number(/nums/v[4])		different	number NaN	number 4
+santhosh-tekuri/xpath	numbers.xml	/	number(/nums/v[5])	exponent	different	number 1000	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	number(/nums/v[8])		different	number 5	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	string(number(/nums/big))	number-format	different	string "9223372036854775807"	string "123456789012345677877719597056"
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v = 1000	exponent	different	boolean true	boolean false
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v = 4		different	boolean false	boolean true
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v > 999	exponent	different	boolean true	boolean false
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[. > 2]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[5] /nums[1]/v[8]	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[. >= 9]	exponent	different	node-set /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[5]	node-set /nums[1]/v[13] /nums[1]/v[14]
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[5] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[4] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[4] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[4] + 1		different	number NaN	number 5
+santhosh-tekuri/xpath	numbers.xml	/	round(/nums/v[9])		different	number 0	number 1
+santhosh-tekuri/xpath	numbers.xml	/	1 div round(/nums/v[11])		different	number Infinity	number -Infinity
+santhosh-tekuri/xpath	ids.xml	/	id('a')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id('b')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[2]
+santhosh-tekuri/xpath	ids.xml	/	id('c')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id('x')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id('zz')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id('')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id('a b')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[2]
+santhosh-tekuri/xpath	ids.xml	/	id('b a')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[2]
+santhosh-tekuri/xpath	ids.xml	/	id(' a   c ')	id-whitespace	panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id('a a a')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id('a zz c')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/refs)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/refs[1])		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/refs[2])		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[2]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/item/@ref)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/item)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[2] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id(/list/item[1])		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[2]
+santhosh-tekuri/xpath	ids.xml	/	id(1)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id(true())		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id('a')/@id		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]/@id
+santhosh-tekuri/xpath	ids.xml	/	id('b')/@ref		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[2]/@ref
+santhosh-tekuri/xpath	ids.xml	/	id(id('b')/@ref)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id('a') | id('c')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	id('c a')[1]	id-order	panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id('c a')[last()]	id-order	panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	count(id('a b c'))		panic	panic: runtime error: invalid memory address or nil pointer dereference	number 3
+santhosh-tekuri/xpath	ids.xml	/	id('b')/preceding-sibling::*		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[1]
+santhosh-tekuri/xpath	ids.xml	/	id('a')/following-sibling::item		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set /list[1]/item[2] /list[1]/item[3]
+santhosh-tekuri/xpath	ids.xml	/	string(id('c'))		panic	panic: runtime error: invalid memory address or nil pointer dereference	string "a  c"
+santhosh-tekuri/xpath	ids.xml	/	id('A')		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id(/list/other/@id)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id(/none)		panic	panic: runtime error: invalid memory address or nil pointer dereference	node-set
+santhosh-tekuri/xpath	ids.xml	/	id('a', 'b')		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	ids.xml	/	id()		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	numbers.xml	/	--1		error	unexpected token '-' in xpath --1 at offset 1	number 1
+santhosh-tekuri/xpath	numbers.xml	/	---1		error	unexpected token '-' in xpath ---1 at offset 1	number -1
+santhosh-tekuri/xpath	numbers.xml	/	' 1 ' = 1		different	boolean false	boolean true
+santhosh-tekuri/xpath	numbers.xml	/	number(' 1 ')		different	number NaN	number 1
+santhosh-tekuri/xpath	numbers.xml	/	number('+1')		different	number 1	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	number('1e3')	exponent	different	number 1000	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	number('1E3')	exponent	different	number 1000	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	number('Infinity')		different	number Infinity	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	number('-Infinity')		different	number -Infinity	number NaN
+santhosh-tekuri/xpath	numbers.xml	/	string(12345678901234567890)	number-format	different	string "9223372036854775807"	string "12345678901234567168"
+santhosh-tekuri/xpath	numbers.xml	/	string(123456789012345678901234567890)	number-format	different	string "9223372036854775807"	string "123456789012345677877719597056"
+santhosh-tekuri/xpath	numbers.xml	/	string(100000000000000000000)	number-format	different	string "9223372036854775807"	string "100000000000000000000"
+santhosh-tekuri/xpath	numbers.xml	/	string(1000000000000000000000)	number-format	different	string "9223372036854775807"	string "1000000000000000000000"
+santhosh-tekuri/xpath	numbers.xml	/	round(0.5)		different	number 0	number 1
+santhosh-tekuri/xpath	numbers.xml	/	1 div round(-0.5)		different	number Infinity	number -Infinity
+santhosh-tekuri/xpath	numbers.xml	/	1 div round(-0.4)		different	number Infinity	number -Infinity
+santhosh-tekuri/xpath	numbers.xml	/	1 div round(-0)		different	number Infinity	number -Infinity
+santhosh-tekuri/xpath	numbers.xml	/	round(0.49999999999999994)		different	number 1	number 0
+santhosh-tekuri/xpath	numbers.xml	/	round(4503599627370497)	number-format	different	number 4503599627370498	number 4503599627370497
+santhosh-tekuri/xpath	numbers.xml	/	round(-4503599627370497)	number-format	different	number -4503599627370496	number -4503599627370497
+santhosh-tekuri/xpath	numbers.xml	/	substring('12345', -1 div 0)		different	string ""	string "12345"
+santhosh-tekuri/xpath	numbers.xml	/	substring('12345', 0.5, 1)		different	string ""	string "1"
+santhosh-tekuri/xpath	numbers.xml	/	substring('12345', 2, 0.5)		different	string ""	string "2"
+santhosh-tekuri/xpath	numbers.xml	/	4div2	operator-name	accepted	number 2	error
+santhosh-tekuri/xpath	numbers.xml	/	4 div2	operator-name	accepted	number 2	error
+santhosh-tekuri/xpath	numbers.xml	/	4 mod2	operator-name	accepted	number 0	error
+santhosh-tekuri/xpath	numbers.xml	/	1[1]		panic	panic: interface conversion: interface {} is float64, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	'a'[1]		panic	panic: interface conversion: interface {} is string, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	(1)[1]		panic	panic: interface conversion: interface {} is float64, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	.[1]		accepted	node-set /	error
+santhosh-tekuri/xpath	numbers.xml	/	..[1]		accepted	node-set	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/.[1]		accepted	node-set /nums[1]	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[1]/..[1]		accepted	node-set /nums[1]	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/v[1] div2	operator-name	accepted	number 0.5	error
+santhosh-tekuri/xpath	numbers.xml	/	(1)/v		panic	panic: interface conversion: interface {} is float64, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	$ first		accepted	node-set /nums[1]	error
+santhosh-tekuri/xpath	numbers.xml	/	$first/		accepted	node-set /nums[1]	error
+santhosh-tekuri/xpath	numbers.xml	/	$n[1]		panic	panic: interface conversion: interface {} is float64, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	$s/x		panic	panic: interface conversion: interface {} is string, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	$n/x		panic	panic: interface conversion: interface {} is float64, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	$t[1]		panic	panic: interface conversion: interface {} is bool, not []dom.Node	error
+santhosh-tekuri/xpath	numbers.xml	/	boolean()		panic	panic: runtime error: index out of range [0] with length 0	error
+santhosh-tekuri/xpath	numbers.xml	/	id()		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	numbers.xml	/	unknown()		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	numbers.xml	/	unknown(1)		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	numbers.xml	/	p:unknown()		panic	panic: runtime error: invalid memory address or nil pointer dereference	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/p :v	qname-whitespace	accepted	node-set	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/p: v		accepted	node-set	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/p:		accepted	node-set	error
+santhosh-tekuri/xpath	numbers.xml	/	/nums/xml:v		error	unresolved prefix: xml	node-set
+santhosh-tekuri/xpath	numbers.xml	/	/nums/@xml:lang		error	unresolved prefix: xml	node-set
+santhosh-tekuri/xpath	numbers.xml	/	/nums/@xml:*		error	unresolved prefix: xml	node-set
+santhosh-tekuri/xpath	numbers.xml	/	//v[number(.)]		different	node-set /nums[1]/v[1] /nums[1]/v[2]	node-set /nums[1]/v[1] /nums[1]/v[4]
+santhosh-tekuri/xpath	numbers.xml	/	count(//v[. > 0])	exponent	different	number 8	number 7
+lestrrat-go/helium	numbers.xml	/	number(/nums/v[5])	exponent	different	number 1000	number NaN
+lestrrat-go/helium	numbers.xml	/	number(/nums/v[8])		different	number 5	number NaN
+lestrrat-go/helium	numbers.xml	/	string(number(/nums/big))	number-format	different	string "1.23456789012346e+29"	string "123456789012345677877719597056"
+lestrrat-go/helium	numbers.xml	/	string(number(/nums/small))	number-format	different	string "1e-09"	string "0.000000001"
+lestrrat-go/helium	numbers.xml	/	/nums/v = 1000	exponent	different	boolean true	boolean false
+lestrrat-go/helium	numbers.xml	/	/nums/v > 999	exponent	different	boolean true	boolean false
+lestrrat-go/helium	numbers.xml	/	/nums/v[. > 2]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8]	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]
+lestrrat-go/helium	numbers.xml	/	/nums/v[. >= 9]	exponent	different	node-set /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[5]	node-set /nums[1]/v[13] /nums[1]/v[14]
+lestrrat-go/helium	numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]
+lestrrat-go/helium	numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+lestrrat-go/helium	numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+lestrrat-go/helium	ids.xml	/	id('c a')[1]	id-order	different	node-set /list[1]/item[3]	node-set /list[1]/item[1]
+lestrrat-go/helium	ids.xml	/	id('c a')[last()]	id-order	different	node-set /list[1]/item[1]	node-set /list[1]/item[3]
+lestrrat-go/helium	numbers.xml	/	1e3	exponent	accepted	number 1000	error
+lestrrat-go/helium	numbers.xml	/	1E3	exponent	accepted	number 1000	error
+lestrrat-go/helium	numbers.xml	/	1.e3	exponent	accepted	number 1000	error
+lestrrat-go/helium	numbers.xml	/	number('+1')		different	number 1	number NaN
+lestrrat-go/helium	numbers.xml	/	number('1e3')	exponent	different	number 1000	number NaN
+lestrrat-go/helium	numbers.xml	/	number('1E3')	exponent	different	number 1000	number NaN
+lestrrat-go/helium	numbers.xml	/	number('Infinity')		different	number Infinity	number NaN
+lestrrat-go/helium	numbers.xml	/	number('-Infinity')		different	number -Infinity	number NaN
+lestrrat-go/helium	numbers.xml	/	string(1 div 3)	number-format	different	string "0.3333333333333"	string "0.3333333333333333"
+lestrrat-go/helium	numbers.xml	/	string(2 div 3)	number-format	different	string "0.6666666666667"	string "0.6666666666666666"
+lestrrat-go/helium	numbers.xml	/	string(1 div 7)	number-format	different	string "0.1428571428571"	string "0.14285714285714285"
+lestrrat-go/helium	numbers.xml	/	string(123456789012)	number-format	different	string "1.23456789012e+11"	string "123456789012"
+lestrrat-go/helium	numbers.xml	/	string(1234567890123456)	number-format	different	string "1.23456789012346e+15"	string "1234567890123456"
+lestrrat-go/helium	numbers.xml	/	string(12345678901234567890)	number-format	different	string "1.23456789012346e+19"	string "12345678901234567168"
+lestrrat-go/helium	numbers.xml	/	string(123456789012345678901234567890)	number-format	different	string "1.23456789012346e+29"	string "123456789012345677877719597056"
+lestrrat-go/helium	numbers.xml	/	string(0.000001)	number-format	different	string "1e-06"	string "0.000001"
+lestrrat-go/helium	numbers.xml	/	string(0.0000001)	number-format	different	string "1e-07"	string "0.0000001"
+lestrrat-go/helium	numbers.xml	/	string(0.00000000001)	number-format	different	string "1e-11"	string "0.00000000001"
+lestrrat-go/helium	numbers.xml	/	string(0.1 + 0.2)	number-format	different	string "0.3"	string "0.30000000000000004"
+lestrrat-go/helium	numbers.xml	/	string(1.1 * 1.1)	number-format	different	string "1.21"	string "1.2100000000000002"
+lestrrat-go/helium	numbers.xml	/	string(1e3)	exponent	accepted	string "1000"	error
+lestrrat-go/helium	numbers.xml	/	string(100000000000000000000)	number-format	different	string "1e+20"	string "100000000000000000000"
+lestrrat-go/helium	numbers.xml	/	string(1000000000000000000000)	number-format	different	string "1e+21"	string "1000000000000000000000"
+lestrrat-go/helium	numbers.xml	/	string(1 div 1000000000)	number-format	different	string "1e-09"	string "0.000000001"
+lestrrat-go/helium	numbers.xml	/	string(999999999999999)	number-format	different	string "9.99999999999999e+14"	string "999999999999999"
+lestrrat-go/helium	numbers.xml	/	string(9999999999999999)	number-format	different	string "1e+16"	string "10000000000000000"
+lestrrat-go/helium	numbers.xml	/	string(3.14159265358979)		different	string "3.1415926535898"	string "3.14159265358979"
+lestrrat-go/helium	numbers.xml	/	string(3.141592653589793)		different	string "3.1415926535898"	string "3.141592653589793"
+lestrrat-go/helium	numbers.xml	/	round(0.49999999999999994)		different	number 1	number 0
+lestrrat-go/helium	numbers.xml	/	round(4503599627370497)	number-format	different	number 4503599627370498	number 4503599627370497
+lestrrat-go/helium	numbers.xml	/	round(-4503599627370497)	number-format	different	number -4503599627370496	number -4503599627370497
+lestrrat-go/helium	numbers.xml	/	/nums/child:v		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	/nums/p: v		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	/nums/unknown:v		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	/nums/unknown:*		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	/nums/xmlns:v		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	/nums/@xmlns:p		accepted	node-set	error
+lestrrat-go/helium	numbers.xml	/	count(//v[. > 0])	exponent	different	number 9	number 7
+go-nokogiri/nokogiri	chapters.xml	/	(//para)[1]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/chapter[1]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/	(//para)[last()]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/appendix[4]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/	//p:*		error	xpath: expected node test, got ""	node-set /doc[1]/chapter[3]/x[1]
+go-nokogiri/nokogiri	chapters.xml	/	//p:x/@a		different	node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	node-set /doc[1]/chapter[3]/x[1]/@a
+go-nokogiri/nokogiri	chapters.xml	/	//@p:*		error	xpath: expected node test, got ""	node-set /doc[1]/chapter[3]/x[1]/@a
+go-nokogiri/nokogiri	chapters.xml	/	//q:*		error	xpath: expected node test, got ""	node-set /doc[1]/appendix[4]/y[2]
+go-nokogiri/nokogiri	chapters.xml	/	//z		different	node-set /doc[1]/appendix[4]/y[2]/z[1]	node-set
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[1.5]		different	node-set /doc[1]/chapter[1]	node-set
+go-nokogiri/nokogiri	chapters.xml	/	(//para | //title)[1]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/chapter[1]/title[1]
+go-nokogiri/nokogiri	chapters.xml	/	(//para | //title)[last()]		different	node-set /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/appendix[4]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/	(//chapter)[2]/para | (//chapter)[1]/para		different	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[3] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[2]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/preceding::para[1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[1]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/preceding::para[last()]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/chapter[1]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/para/preceding::*[1]		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[2]/title[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/para/preceding::*[2]		different	node-set /doc[1]/chapter[1]/title[1]	node-set /doc[1]/chapter[1]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/@n/following::*[1]	following-of-attribute	different	node-set /doc[1]/chapter[3]	node-set /doc[1]/chapter[2]/title[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[2]/@n/preceding::*[1]		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[1]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::*		different	node-set	node-set /doc[1]/namespace::p /doc[1]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p		different	node-set	node-set /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::xml		different	node-set	node-set /doc[1]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[1]/namespace::*		different	node-set	node-set /doc[1]/chapter[1]/namespace::p /doc[1]/chapter[1]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	//q:y/namespace::*		different	node-set	node-set /doc[1]/appendix[4]/y[2]/namespace:: /doc[1]/appendix[4]/y[2]/namespace::p /doc[1]/appendix[4]/y[2]/namespace::q /doc[1]/appendix[4]/y[2]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	//d:z/namespace::*		different	node-set	node-set /doc[1]/appendix[4]/y[2]/z[1]/namespace:: /doc[1]/appendix[4]/y[2]/z[1]/namespace::p /doc[1]/appendix[4]/y[2]/z[1]/namespace::q /doc[1]/appendix[4]/y[2]/z[1]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	/doc/appendix/para/namespace::*		different	node-set	node-set /doc[1]/appendix[4]/para[3]/namespace::p /doc[1]/appendix[4]/para[3]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	/doc/appendix/para/namespace::p		different	node-set	node-set /doc[1]/appendix[4]/para[3]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p/parent::*		different	node-set	node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p/..		different	node-set	node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p/self::node()		different	node-set	node-set /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::*/ancestor-or-self::node()		different	node-set	node-set / /doc[1] /doc[1]/namespace::p /doc[1]/namespace::xml
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p/following::*[1]	following-of-attribute	different	node-set	node-set /doc[1]/chapter[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p/preceding::node()		different	node-set	node-set /comment()[1] /processing-instruction()[1]
+go-nokogiri/nokogiri	chapters.xml	/	/doc/chapter[1]/namespace::p | /doc/namespace::p		different	node-set	node-set /doc[1]/chapter[1]/namespace::p /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/	/doc/namespace::p | /doc/@id | /doc/chapter[1]		different	node-set /doc[1]/@id /doc[1]/chapter[1]	node-set /doc[1]/@id /doc[1]/chapter[1] /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/	//comment()/preceding::text()[1]		different	node-set /doc[1]/text()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1] /doc[1]/text()[5]
+go-nokogiri/nokogiri	chapters.xml	/	count(/doc/namespace::*)		different	number 0	number 2
+go-nokogiri/nokogiri	chapters.xml	/	count(//namespace::*)		different	number 0	number 40
+go-nokogiri/nokogiri	chapters.xml	/	name(/)		different	string "document"	string ""
+go-nokogiri/nokogiri	chapters.xml	/	name(//comment())		different	string "comment"	string ""
+go-nokogiri/nokogiri	chapters.xml	/	name(/doc/namespace::p)		different	string ""	string "p"
+go-nokogiri/nokogiri	chapters.xml	/	name(//text())		different	string "text"	string ""
+go-nokogiri/nokogiri	chapters.xml	/	name()		different	string "document"	string ""
+go-nokogiri/nokogiri	chapters.xml	/	local-name(/doc/namespace::p)		different	string ""	string "p"
+go-nokogiri/nokogiri	chapters.xml	/	local-name(/doc/namespace::xml)		different	string ""	string "xml"
+go-nokogiri/nokogiri	chapters.xml	/	namespace-uri(//p:x/@a)		different	string "urn:p"	string ""
+go-nokogiri/nokogiri	chapters.xml	/	namespace-uri(/doc/@xml:lang)		different	string ""	string "http://www.w3.org/XML/1998/namespace"
+go-nokogiri/nokogiri	chapters.xml	/	string(/doc/namespace::p)		different	string ""	string "urn:p"
+go-nokogiri/nokogiri	chapters.xml	/	string(/doc/namespace::xml)		different	string ""	string "http://www.w3.org/XML/1998/namespace"
+go-nokogiri/nokogiri	chapters.xml	/	string(//q:y/namespace::*[name()=''])		different	string ""	string "urn:d"
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[2]	id('d')		different	node-set /doc[1]	node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	preceding::*[1]		different	node-set /doc[1]/chapter[1]	node-set /doc[1]/chapter[3]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[1]		different	node-set /doc[1]/chapter[1]/para[2]	node-set /doc[1]/chapter[3]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[2]		different	node-set /doc[1]/chapter[1]/para[3]	node-set /doc[1]/chapter[2]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	preceding::para[last()]		different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[1]/para[2]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[1]		different	node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[4] /doc[1]/chapter[3]/x[1]	node-set /doc[1]/chapter[3]/x[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::* | following-sibling::*)[last()]		different	node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/para[4] /doc[1]/chapter[3]/x[1]	node-set /doc[1]/chapter[3]/para[4]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::* | preceding::*)[1]		different	node-set /doc[1] /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/x[1]	node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(ancestor::*)[1]		different	node-set /doc[1] /doc[1]/chapter[3]	node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(preceding::*)[1]		different	node-set /doc[1]/chapter[1] /doc[1]/chapter[1]/para[2] /doc[1]/chapter[1]/para[3] /doc[1]/chapter[1]/title[1] /doc[1]/chapter[2] /doc[1]/chapter[2]/para[2] /doc[1]/chapter[2]/title[1] /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/x[1]	node-set /doc[1]/chapter[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(preceding-sibling::*)[1]		different	node-set /doc[1]/chapter[3]/para[2] /doc[1]/chapter[3]/x[1]	node-set /doc[1]/chapter[3]/x[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	(following::*)[last()]		different	node-set /doc[1]/appendix[4] /doc[1]/appendix[4]/para[3] /doc[1]/appendix[4]/title[1] /doc[1]/appendix[4]/y[2] /doc[1]/appendix[4]/y[2]/z[1] /doc[1]/chapter[3]/para[4]	node-set /doc[1]/appendix[4]/para[3]
+go-nokogiri/nokogiri	chapters.xml	/doc/chapter[3]/para[2]	string(preceding::text()[1])		different	string "\n"	string "c1"
+go-nokogiri/nokogiri	chapters.xml	//p:x/@p:a	../@a | .		different	node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a	node-set /doc[1]/chapter[3]/x[1]/@a /doc[1]/chapter[3]/x[1]/@a
+go-nokogiri/nokogiri	chapters.xml	//p:x/@p:a	count(../@* | .)		different	number 3	number 2
+go-nokogiri/nokogiri	chapters.xml	//p:x/@p:a	following::node()[1]	following-of-attribute	different	node-set /doc[1]/chapter[3]/para[2]	node-set /doc[1]/chapter[3]/x[1]/text()[1]
+go-nokogiri/nokogiri	chapters.xml	//p:x/@p:a	preceding::node()[1]		different	node-set /comment()[1]	node-set /doc[1]/text()[3]
+go-nokogiri/nokogiri	chapters.xml	//p:x/@p:a	parent::x		different	node-set /doc[1]/chapter[3]/x[1]	node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	.		no-context		node-set /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	..		no-context		node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	name()		no-context		string "p"
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	local-name()		no-context		string "p"
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	namespace-uri()		no-context		string ""
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	string()		no-context		string "urn:p"
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	self::node()		no-context		node-set /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	self::*		no-context		node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	self::p		no-context		node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	parent::*		no-context		node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	parent::doc		no-context		node-set /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	ancestor::node()		no-context		node-set / /doc[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	ancestor-or-self::node()		no-context		node-set / /doc[1] /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	count(../namespace::*)		no-context		number 2
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	count(. | ../namespace::p)		no-context		number 1
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	count(. | ../chapter[1]/namespace::p)		no-context		number 2
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	following::*[1]	following-of-attribute	no-context		node-set /doc[1]/chapter[1]
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	child::node()		no-context		node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	attribute::*		no-context		node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	namespace::*		no-context		node-set
+go-nokogiri/nokogiri	chapters.xml	/doc/namespace::p	descendant-or-self::node()		no-context		node-set /doc[1]/namespace::p
+go-nokogiri/nokogiri	chapters.xml	//comment()[.='c']	name()		different	string "comment"	string ""
+go-nokogiri/nokogiri	chapters.xml	//comment()[.='c']	preceding::node()[1]		different	node-set /comment()[1]	node-set /doc[1]/chapter[2]/para[2]/text()[1]
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/text())		different	number 6	number 4
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/node())		different	number 12	number 10
+go-nokogiri/nokogiri	mixed.xml	/	count(//text())		different	number 10	number 8
+go-nokogiri/nokogiri	mixed.xml	/	/m/text()		different	node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4] /m[1]/text()[5] /m[1]/text()[6]	node-set /m[1]/text()[1] /m[1]/text()[2] /m[1]/text()[3] /m[1]/text()[4]
+go-nokogiri/nokogiri	mixed.xml	/	/m/text()[last()]		different	node-set /m[1]/text()[6]	node-set /m[1]/text()[4]
+go-nokogiri/nokogiri	mixed.xml	/	string(/m/text()[2])		different	string " mid"	string " mid <cd> tail & A"
+go-nokogiri/nokogiri	mixed.xml	/	string(/m/text()[3])		different	string " <cd> "	string " "
+go-nokogiri/nokogiri	mixed.xml	/	string-length(/m/text()[2])		different	number 4	number 18
+go-nokogiri/nokogiri	mixed.xml	/	normalize-space(/m/text()[2])		different	string "mid"	string "mid <cd> tail & A"
+go-nokogiri/nokogiri	mixed.xml	/	(//b)[2]		different	node-set	node-set /m[1]/i[2]/b[1]
+go-nokogiri/nokogiri	mixed.xml	/	//text()[not(normalize-space())]		different	node-set /m[1]/s[5]/text()[1] /m[1]/text()[5] /m[1]/text()[6]	node-set /m[1]/s[5]/text()[1] /m[1]/text()[3] /m[1]/text()[4]
+go-nokogiri/nokogiri	mixed.xml	/	/m/n		different	node-set /m[1]/n[6]	node-set
+go-nokogiri/nokogiri	mixed.xml	/	/m/d:n/p:r/@b		different	node-set /m[1]/n[6]/r[2]/@b /m[1]/n[6]/r[2]/@b	node-set /m[1]/n[6]/r[2]/@b
+go-nokogiri/nokogiri	mixed.xml	/	/m/d:n/namespace::*		different	node-set	node-set /m[1]/n[6]/namespace:: /m[1]/n[6]/namespace::xml
+go-nokogiri/nokogiri	mixed.xml	/	/m/d:n/o/namespace::*	undeclared-default-namespace	different	node-set	node-set /m[1]/n[6]/o[1]/namespace::xml
+go-nokogiri/nokogiri	mixed.xml	/	/m/d:n/p:r/namespace::*		different	node-set	node-set /m[1]/n[6]/r[2]/namespace:: /m[1]/n[6]/r[2]/namespace::p /m[1]/n[6]/r[2]/namespace::xml
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/d:n/namespace::*)		different	number 0	number 2
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/d:n/o/namespace::*)	undeclared-default-namespace	different	number 0	number 1
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/d:n/p:r/namespace::*)		different	number 0	number 3
+go-nokogiri/nokogiri	mixed.xml	/	count(/m/namespace::*)		different	number 0	number 1
+go-nokogiri/nokogiri	mixed.xml	/	string(/m/d:n/namespace::*[name() = ''])		different	string ""	string "urn:d"
+go-nokogiri/nokogiri	mixed.xml	/	/m/d:n/p:r/namespace::p/..		different	node-set	node-set /m[1]/n[6]/r[2]
+go-nokogiri/nokogiri	numbers.xml	/	number(/nums/v[5])	exponent	different	number 1000	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	number(/nums/v[8])		different	number 5	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	string(number(/nums/big))	number-format	different	string "1.2345678901234568e+29"	string "123456789012345677877719597056"
+go-nokogiri/nokogiri	numbers.xml	/	string(number(/nums/small))	number-format	different	string "1e-09"	string "0.000000001"
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v = 1000	exponent	different	boolean true	boolean false
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v > 999	exponent	different	boolean true	boolean false
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[. > 2]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8]	node-set /nums[1]/v[10] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[2] /nums[1]/v[4]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[. >= 9]	exponent	different	node-set /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[5]	node-set /nums[1]/v[13] /nums[1]/v[14]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[number(.) = number(.)]	exponent	different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[9]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[number(.) != number(.)]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[not(number(.) = number(.))]	exponent	different	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[6] /nums[1]/v[7]	node-set /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8]
+go-nokogiri/nokogiri	numbers.xml	/	1 div round(/nums/v[11])		different	number Infinity	number -Infinity
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/v)[position() > 14]		different	node-set	node-set /nums[1]/v[15] /nums[1]/v[16]
+go-nokogiri/nokogiri	ids.xml	/	id('x')		different	node-set /list[1]/other[4]	node-set
+go-nokogiri/nokogiri	ids.xml	/	id('c a')[1]	id-order	different	node-set /list[1]/item[1] /list[1]/item[3]	node-set /list[1]/item[1]
+go-nokogiri/nokogiri	ids.xml	/	id('c a')[last()]	id-order	different	node-set /list[1]/item[1] /list[1]/item[3]	node-set /list[1]/item[3]
+go-nokogiri/nokogiri	ids.xml	/	id(/list/other/@id)		different	node-set /list[1]/other[4]	node-set
+go-nokogiri/nokogiri	ids.xml	/	id('a', 'b')		accepted	node-set /list[1]/item[1]	error
+go-nokogiri/nokogiri	numbers.xml	/	number('+1')		different	number 1	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	number('1e3')	exponent	different	number 1000	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	number('1E3')	exponent	different	number 1000	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	number('Infinity')		different	number Infinity	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	number('-Infinity')		different	number -Infinity	number NaN
+go-nokogiri/nokogiri	numbers.xml	/	string(-0)		different	string "-0"	string "0"
+go-nokogiri/nokogiri	numbers.xml	/	string(12345678901234567890)	number-format	different	string "12345678901234567000"	string "12345678901234567168"
+go-nokogiri/nokogiri	numbers.xml	/	string(123456789012345678901234567890)	number-format	different	string "1.2345678901234568e+29"	string "123456789012345677877719597056"
+go-nokogiri/nokogiri	numbers.xml	/	string(0.00001)		different	string "1e-05"	string "0.00001"
+go-nokogiri/nokogiri	numbers.xml	/	string(0.000001)	number-format	different	string "1e-06"	string "0.000001"
+go-nokogiri/nokogiri	numbers.xml	/	string(0.0000001)	number-format	different	string "1e-07"	string "0.0000001"
+go-nokogiri/nokogiri	numbers.xml	/	string(0.00000000001)	number-format	different	string "1e-11"	string "0.00000000001"
+go-nokogiri/nokogiri	numbers.xml	/	string(1000000000000000000000)	number-format	different	string "1e+21"	string "1000000000000000000000"
+go-nokogiri/nokogiri	numbers.xml	/	string(1 div 1000000000)	number-format	different	string "1e-09"	string "0.000000001"
+go-nokogiri/nokogiri	numbers.xml	/	1 div round(-0.5)		different	number Infinity	number -Infinity
+go-nokogiri/nokogiri	numbers.xml	/	1 div round(-0.4)		different	number Infinity	number -Infinity
+go-nokogiri/nokogiri	numbers.xml	/	1 div round(-0)		different	number Infinity	number -Infinity
+go-nokogiri/nokogiri	numbers.xml	/	round(0.49999999999999994)		different	number 1	number 0
+go-nokogiri/nokogiri	numbers.xml	/	round(4503599627370497)	number-format	different	number 4503599627370498	number 4503599627370497
+go-nokogiri/nokogiri	numbers.xml	/	round(-4503599627370497)	number-format	different	number -4503599627370496	number -4503599627370497
+go-nokogiri/nokogiri	numbers.xml	/	concat('a')		accepted	string "a"	error
+go-nokogiri/nokogiri	numbers.xml	/	concat()		accepted	string ""	error
+go-nokogiri/nokogiri	numbers.xml	/	substring('12345', -1 div 0)		different	string ""	string "12345"
+go-nokogiri/nokogiri	numbers.xml	/	(//v)[1][1]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[1]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/child:v		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	.[1]		accepted	node-set /	error
+go-nokogiri/nokogiri	numbers.xml	/	..[1]		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/.[1]		accepted	node-set /nums[1]	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[1]/..[1]		accepted	node-set /nums[1]	error
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/v[1] | /nums/v[2])[2]		different	node-set	node-set /nums[1]/v[2]
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/v)[2]		different	node-set	node-set /nums[1]/v[2]
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/v)[1]/text()		different	node-set /nums[1]/v[10]/text()[1] /nums[1]/v[11]/text()[1] /nums[1]/v[12]/text()[1] /nums[1]/v[13]/text()[1] /nums[1]/v[14]/text()[1] /nums[1]/v[15]/text()[1] /nums[1]/v[16]/text()[1] /nums[1]/v[1]/text()[1] /nums[1]/v[2]/text()[1] /nums[1]/v[3]/text()[1] /nums[1]/v[4]/text()[1] /nums[1]/v[5]/text()…	node-set /nums[1]/v[1]/text()[1]
+go-nokogiri/nokogiri	numbers.xml	/	count(/nums, /nums)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	name(/nums, 1)		accepted	string "nums"	error
+go-nokogiri/nokogiri	numbers.xml	/	string(1, 2)		accepted	string "1"	error
+go-nokogiri/nokogiri	numbers.xml	/	number(1, 2)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	boolean(1, 2)		accepted	boolean true	error
+go-nokogiri/nokogiri	numbers.xml	/	not(1, 2)		accepted	boolean false	error
+go-nokogiri/nokogiri	numbers.xml	/	true(1)		accepted	boolean true	error
+go-nokogiri/nokogiri	numbers.xml	/	false(1)		accepted	boolean false	error
+go-nokogiri/nokogiri	numbers.xml	/	last(1)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	position(1)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	floor(1, 2)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	contains('a', 'b', 'c')		accepted	boolean false	error
+go-nokogiri/nokogiri	numbers.xml	/	substring('a', 1, 2, 3)		accepted	string "a"	error
+go-nokogiri/nokogiri	numbers.xml	/	string-length(1, 2)		accepted	number 1	error
+go-nokogiri/nokogiri	numbers.xml	/	normalize-space(1, 2)		accepted	string "1"	error
+go-nokogiri/nokogiri	numbers.xml	/	translate('a', 'b', 'c', 'd')		accepted	string "a"	error
+go-nokogiri/nokogiri	numbers.xml	/	lang('a', 'b')		accepted	boolean false	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/p:*		error	xpath: expected node test, got ""	node-set
+go-nokogiri/nokogiri	numbers.xml	/	/nums/unknown:v		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/p:		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v:		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/@xml:*		error	xpath: expected node test, got ""	node-set
+go-nokogiri/nokogiri	numbers.xml	/	/nums/xmlns:v		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	/nums/@xmlns:p		accepted	node-set	error
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/big/preceding-sibling::v)[1]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[1]
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/big/preceding-sibling::v)[last()]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[16]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/big/preceding::v[1]		different	node-set /nums[1]/v[1]	node-set /nums[1]/v[16]
+go-nokogiri/nokogiri	numbers.xml	/	(/nums/big/preceding::v)[1]		different	node-set /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9]	node-set /nums[1]/v[1]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/big/preceding::*[1]		different	node-set /nums[1]/v[1]	node-set /nums[1]/w[18]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/big/preceding::text()[1]		different	node-set /nums[1]/v[1]/text()[1]	node-set /nums[1]/v[16]/text()[1]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[2]/text()/preceding::node()[1]		different	node-set /nums[1]/v[1]	node-set /nums[1]/v[1]/text()[1]
+go-nokogiri/nokogiri	numbers.xml	/	/nums/v[2]/text()/preceding::node()[2]		different	node-set /nums[1]/v[1]/text()[1]	node-set /nums[1]/v[1]
+go-nokogiri/nokogiri	numbers.xml	/	(//text())[3]		different	node-set	node-set /nums[1]/v[3]/text()[1]
+go-nokogiri/nokogiri	numbers.xml	/	(//w/@a)[2]		different	node-set	node-set /nums[1]/w[18]/@a
+go-nokogiri/nokogiri	numbers.xml	/	(//@a)[1]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[18]/@a	node-set /nums[1]/w[17]/@a
+go-nokogiri/nokogiri	numbers.xml	/	(//@*)[1]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[17]/@a
+go-nokogiri/nokogiri	numbers.xml	/	(//@*)[last()]		different	node-set /nums[1]/w[17]/@a /nums[1]/w[17]/@b /nums[1]/w[18]/@a /nums[1]/w[18]/@b	node-set /nums[1]/w[18]/@b
+go-nokogiri/nokogiri	numbers.xml	/	(//*)[last()]		different	node-set /nums[1] /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] …	node-set /nums[1]/small[20]
+go-nokogiri/nokogiri	numbers.xml	/	(//node())[1]		different	node-set /nums[1] /nums[1]/big[19] /nums[1]/big[19]/text()[1] /nums[1]/small[20] /nums[1]/small[20]/text()[1] /nums[1]/v[10] /nums[1]/v[10]/text()[1] /nums[1]/v[11] /nums[1]/v[11]/text()[1] /nums[1]/v[12] /nums[1]/v[12]/text()[1] /nums[1]/v[13] /nums[1]/v[13]/text()[1] /nums[1]/v[14] /nums[1]/v[14]/…	node-set /nums[1]
+go-nokogiri/nokogiri	numbers.xml	/	(//node())[2]		different	node-set	node-set /nums[1]/v[1]
+go-nokogiri/nokogiri	numbers.xml	/	(//node())[last()]		different	node-set /nums[1] /nums[1]/big[19] /nums[1]/big[19]/text()[1] /nums[1]/small[20] /nums[1]/small[20]/text()[1] /nums[1]/v[10] /nums[1]/v[10]/text()[1] /nums[1]/v[11] /nums[1]/v[11]/text()[1] /nums[1]/v[12] /nums[1]/v[12]/text()[1] /nums[1]/v[13] /nums[1]/v[13]/text()[1] /nums[1]/v[14] /nums[1]/v[14]/…	node-set /nums[1]/small[20]/text()[1]
+go-nokogiri/nokogiri	numbers.xml	/	(//*[not(*)])[last()]		different	node-set /nums[1]/big[19] /nums[1]/small[20] /nums[1]/v[10] /nums[1]/v[11] /nums[1]/v[12] /nums[1]/v[13] /nums[1]/v[14] /nums[1]/v[15] /nums[1]/v[16] /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[3] /nums[1]/v[4] /nums[1]/v[5] /nums[1]/v[6] /nums[1]/v[7] /nums[1]/v[8] /nums[1]/v[9] /nums[1]/w[17] /nums[1]/…	node-set /nums[1]/small[20]
+go-nokogiri/nokogiri	numbers.xml	/	//v[number(.)]		different	node-set /nums[1]/v[1] /nums[1]/v[2] /nums[1]/v[4]	node-set /nums[1]/v[1] /nums[1]/v[4]
+go-nokogiri/nokogiri	numbers.xml	/	count(//v[. > 0])	exponent	different	number 9	number 7
+go-nokogiri/nokogiri	chapters.xml	/	//p:*[@a]		error	xpath: expected node test, got "["	node-set /doc[1]/chapter[3]/x[1]
