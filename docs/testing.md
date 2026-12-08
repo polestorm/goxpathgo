@@ -65,3 +65,29 @@ ten moduł (`70e46ec`), urzędowy arkusz faktury FA(3) z korpusu CRD i próbka `
 Na jednym rdzeniu (`-test.cpu 1`, mediana z 6): transformacja 1,65 → 1,46 ms/op, kompilacja 4,94 → 4,05 ms/op.
 Wynik goxsltgo na korpusie (FA(3), FA(2), VAT-UE(5) wobec wyroczni) jest bez zmian. Pomiar obejmuje jeden arkusz;
 porównanie `tools/compare` na 15 próbkach nie było powtarzane. Te same liczby: goxsltgo `docs/testing.md`.
+
+## Skąd bierze się czas czytania dokumentu (2026-12-08)
+
+Pytanie 8 z `docs/adr/open-questions.md`: `Parse` czyta dokument z porównania (682 367 bajtów, ok. 65 000 węzłów)
+w 8,0 ms, `lestrrat-go/helium` w 4,2 ms. Pomiar: `go test ./xpath -run '^$' -bench
+'BenchmarkParse$|BenchmarkReader$|BenchmarkFromTree$' -benchmem -count 7`, mediana (w nawiasie najmniejsza
+i największa wartość); commit `72679e5` z dodanym `BenchmarkReader`, goxmlgo v0.5.0, Mac właściciela (Apple M4,
+zasilacz), Go 1.26.6.
+
+| Pomiar | Czas | Pamięć | Alokacje |
+|---|---|---|---|
+| `BenchmarkReader`: same tokeny goxmlgo, bez budowy modelu | 5,33 ms (5,31–5,36), 128 MB/s | 0,18 MB | 10 034 |
+| `BenchmarkParse`: tokeny i model | 8,04 ms (8,00–8,15), 85 MB/s | 12,7 MB | 75 123 |
+| `BenchmarkFromTree`: model z gotowego drzewa goxmlgo | 2,63 ms (2,62–2,73) | 15,2 MB | 50 115 |
+
+Wniosek: ok. dwie trzecie czasu (5,3 ms) to czytnik `goxmlgo/xmlreader`, ok. jedna trzecia (2,7 ms) to budowa
+modelu w tym pakiecie. Sam czytnik jest wolniejszy niż całe czytanie w helium, więc poprawki w tym repozytorium
+różnicy nie zamkną. Profil czytnika (`-cpuprofile`, 5 s) jest płaski: znacznik otwierający ok. 40% czasu (w tym
+rozwiązywanie nazw i przestrzeni nazw ok. 13%, tablica nazw ok. 12%), koniec znacznika ok. 12%, tekst ok. 10%,
+dopełnianie bufora z dekodowaniem ok. 14%. Dokument ma krótkie znaczniki i teksty (ok. 15 bajtów na token), więc
+liczy się koszt na token, ok. 120 ns, a nie na bajt; na dokumentach z dłuższym tekstem goxmlgo podaje do 254 MB/s.
+
+Sprawdzone i odrzucone po stronie modelu: mniejsze bloki węzłów (128 i 32 zamiast 1024) dają czas gorszy o 5–10%;
+wyłączenie odśmiecania (`GOGC=off`) czasu nie zmienia, więc to nie odśmiecanie. Węzeł ma 176 bajtów; jego
+zmniejszenie (wspólne nazwy, brak pól dzieci w węzłach tekstu i atrybutów) mogłoby skrócić część 2,7 ms, ale
+zmienia układ danych, na którym stoją szybkie ścieżki wartościowania, więc nie przed v0.1.0 bez osobnej decyzji.

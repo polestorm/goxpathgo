@@ -11,7 +11,7 @@ właściciela 2026-12-07 (ADR 0002, w tym `BuildOptions.Opaque` dla fragmentu dr
 tymczasowe limity). goxsltgo korzysta z modułu od 2026-12-07 (krok 2 planu; szybciej niż przed przejściem, `docs/testing.md`). Wyrocznia
 `xsltproc` (krok 3): `tools/oracle`, `testdata/oracle/`, test `TestOracle`; ADR 0003 z różnicami wobec libxml2 jest
 przyjęta (2026-12-07: normy są ważniejsze niż libxml2). Benchmarki: `xpath/bench_test.go`, `docs/testing.md`. Porównanie z pięcioma
-bibliotekami XPath 1.0 w czystym Go (krok 5): `tools/compare`, `docs/methodology.md`, `docs/results/` (ADR 0005, proponowana). Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
+bibliotekami XPath 1.0 w czystym Go (krok 5): `tools/compare`, `docs/methodology.md`, `docs/results/` (ADR 0005, przyjęta 2026-12-08). Plan: `docs/roadmap.md`; pytania bez decyzji: `docs/adr/open-questions.md`.
 
 ## Jak pracujemy
 

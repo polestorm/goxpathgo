@@ -3,12 +3,14 @@ package xpath
 import (
 	"bytes"
 	"context"
+	"io"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
 
+	"github.com/polestorm/goxmlgo/xmlreader"
 	"github.com/polestorm/goxmlgo/xmltree"
 )
 
@@ -36,6 +38,24 @@ func BenchmarkParse(b *testing.B) {
 	for b.Loop() {
 		if _, err := Parse(bytes.NewReader(src), ParseOptions{}); err != nil {
 			b.Fatal(err)
+		}
+	}
+}
+
+// BenchmarkReader mierzy samo czytanie tokenów przez goxmlgo, bez budowy modelu: różnica wobec BenchmarkParse
+// to koszt tego pakietu.
+func BenchmarkReader(b *testing.B) {
+	src := benchDocument(benchItems)
+	b.SetBytes(int64(len(src)))
+	b.ReportAllocs()
+	for b.Loop() {
+		r := xmlreader.New(bytes.NewReader(src), xmlreader.Options{})
+		for {
+			if _, err := r.Next(); err == io.EOF {
+				break
+			} else if err != nil {
+				b.Fatal(err)
+			}
 		}
 	}
 }

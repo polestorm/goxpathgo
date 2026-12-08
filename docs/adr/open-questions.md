@@ -28,3 +28,13 @@
 8. **Szybkość czytania dokumentu.** W porównaniu z 2026-12-07 (`docs/results/compare.md`) `xpath.Parse` czyta
    dokument 682 kB w 8,0 ms, a `lestrrat-go/helium` w 4,2 ms. Czy to koszt czytnika goxmlgo, czy budowy modelu,
    i czy poprawiać przed v0.1.0?
+   *(2026-12-08, właściciel: zbadać przed v0.1.0. Zbadane, `docs/testing.md`, „Skąd bierze się czas czytania
+   dokumentu”: ok. 5,3 ms z 8,0 ms to czytnik goxmlgo, ok. 2,7 ms budowa modelu. Sam czytnik jest wolniejszy niż
+   całe czytanie w helium, więc różnicy nie da się zamknąć w tym repozytorium. Do decyzji zostaje pytanie 9.)*
+9. **Przyspieszenie czytnika goxmlgo.** Profil czytnika na dokumencie z porównania jest płaski (znacznik
+   otwierający ok. 40% czasu, w tym rozwiązywanie nazw i przestrzeni ok. 13% i tablica nazw ok. 12%; koniec
+   znacznika, tekst i dopełnianie bufora po 10–14%), więc nie ma jednej taniej poprawki. Czy podjąć tę pracę
+   w goxmlgo (osobne repozytorium, własne wydanie i fuzzing) przed v0.1.0 goxpathgo, czy wydać v0.1.0 z tą
+   słabością opisaną w README i wrócić do niej później?
+   *(2026-12-08, właściciel: plan na kolejną wersję. v0.1.0 wychodzi bez tej zmiany; plan w `docs/roadmap.md`,
+   „Po v0.1.0: szybsze czytanie dokumentu”. Zamknięte.)*

@@ -1,8 +1,7 @@
 # 0005 Porównanie z bibliotekami XPath 1.0 w czystym Go
 
-Status: **proponowana** · 2026-12-07 (wykonanie kroku 5 planu i kryterium z ADR 0001: „README z tabelą porównania
-z innymi bibliotekami XPath w czystym Go, metodologią i surowymi wynikami”). Do potwierdzenia przez właściciela:
-dobór kandydatów i sposób liczenia zgodności.
+Status: **przyjęta** · 2026-12-08 (właściciel: „potwierdzam”; zaproponowana 2026-12-07 jako wykonanie kroku 5 planu i kryterium z ADR 0001: „README z tabelą porównania
+z innymi bibliotekami XPath w czystym Go, metodologią i surowymi wynikami”).
 
 ## Decyzja
 

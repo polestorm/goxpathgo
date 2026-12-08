@@ -30,6 +30,7 @@ the API (with an ADR).
   bounds the time on documents with long text.
 - Comparison with five other XPath 1.0 libraries in pure Go (`tools/compare`): agreement of results on the
   oracle corpus, speed and size; method in docs/methodology.md, results in docs/results.
-- Benchmarks of building, compiling, evaluating and pattern matching (`xpath/bench_test.go`).
+- Benchmarks of building, compiling, evaluating and pattern matching (`xpath/bench_test.go`), and of the
+  goxmlgo reader alone, which takes about two thirds of the time of `Parse` (docs/testing.md).
 - Two results differ from the code as it was in goxsltgo, both towards the recommendation: `round()` just
   below a half, and `number()` of a very long string of digits (docs/provenance.md).
