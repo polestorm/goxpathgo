@@ -3,7 +3,11 @@
 All notable changes to goxpathgo. Versions follow semantic versioning; before 1.0.0 a minor version may change
 the API (with an ADR).
 
-## Unreleased
+All release tags of this repository are signed (`git tag -s`); check one with `git tag -v vX.Y.Z`.
+
+## v0.1.0 (2026-12-09)
+
+The first release.
 
 - Package `github.com/polestorm/goxpathgo/xpath`, moved from goxsltgo (`internal/xpath`, `internal/tree`;
   history in docs/provenance.md).

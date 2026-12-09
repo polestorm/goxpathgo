@@ -36,3 +36,13 @@ test binary was built with `-fuzz` (the logs start with `gathering baseline cove
 | `FuzzCompileEval` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 5 738 246 910 | 2044 | 0 |
 | `FuzzPattern` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 5 637 666 571 | 1780 | 0 |
 | `FuzzParse` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 2 118 687 396 | 1099 | 0 |
+
+## v0.1.0 (2026-12-09)
+
+Released from the commit tagged `v0.1.0` (signed tag). The code of `./xpath` is that of `d52b269`, on which the
+release campaign above ran (3 fuzzers, 24 core hours each, no failure); the commits after it change documents
+only.
+
+| Date | Commit | What | Result | How |
+|---|---|---|---|---|
+| 2026-12-09 | the release commit | unit tests with the race detector, the oracle corpus, the tests of `tools/compare` and `tools/oracle` | pass | `go test -race ./...`, `go -C tools/compare test ./...`, `go -C tools/oracle test ./...` |

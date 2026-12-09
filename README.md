@@ -79,9 +79,9 @@ default namespace (XPath 1.0): bind a prefix to the namespace of the document. R
 
 ## Status
 
-Not released. The code was moved from goxsltgo, where it was written from the recommendations
-([docs/provenance.md](docs/provenance.md)); what is left before v0.1.0 is in [docs/roadmap.md](docs/roadmap.md).
-Fuzzing of the release candidate: 72 core hours on three fuzzers (24 each, 7 h 12 min of wall clock, 13.5
+v0.1.0 (2026-12-09) is the first release; before 1.0.0 a minor version may change the API. The code was moved
+from goxsltgo, where it was written from the recommendations ([docs/provenance.md](docs/provenance.md)); what
+comes next is in [docs/roadmap.md](docs/roadmap.md). Fuzzing of the released code: 72 core hours on three fuzzers (24 each, 7 h 12 min of wall clock, 13.5
 billion executions) without a failure ([docs/test-log.md](docs/test-log.md)).
 
 ## The test corpus

@@ -1,6 +1,6 @@
 # Plan — goxpathgo
 
-Stan 2026-12-08: kroki 1–5 zrobione (ADR 0003 i 0004 przyjęte, ADR 0005 przyjęta 2026-12-08); kampania fuzzingu wydania przeszła 2026-12-08; zostaje wydanie.
+Stan 2026-12-08: kroki 1–5 zrobione (ADR 0003 i 0004 przyjęte, ADR 0005 przyjęta 2026-12-08); v0.1.0 wydane 2026-12-09.
 
 | Krok | Zakres | Stan |
 |---|---|---|
@@ -9,7 +9,7 @@ Stan 2026-12-08: kroki 1–5 zrobione (ADR 0003 i 0004 przyjęte, ADR 0005 przyj
 | 3 | **Wyrocznia**: `tools/oracle` (`xsltproc` z arkuszem-nakładką), korpus wyrażeń i dokumentów w `testdata/`, zapisane wyniki; różnice wobec libxml2 w ADR z testem | **zrobione 2026-12-07**: 1564 wyrażenia, 1486 równych `xsltproc`, 78 różnic w 9 grupach (ADR 0003, przyjęta) |
 | 4 | **Pomiar limitów i szybkości**: benchmarki budowy, kompilacji i wartościowania (`docs/testing.md`), wartości domyślne limitów z pomiaru (zastępuje ADR 0002 pkt 9) | **zrobione 2026-12-07**: benchmarki, dwie poprawki szybkości, limity z budżetu 1 s i 64 MB (ADR 0004, `docs/testing.md`) |
 | 5 | **Porównanie z bibliotekami XPath w czystym Go**: `tools/compare`, `docs/methodology.md`, surowe wyniki, tabela w README (blokuje v0.1.0) | **zrobione 2026-12-07** (ADR 0005, przyjęta 2026-12-08): pięć bibliotek, zgodność na korpusie wyroczni, szybkość, rozmiar; `docs/results/compare.md` |
-| 6 | **Kampania fuzzingu wydania** na stacjach (`FuzzCompileEval`, `FuzzPattern`, `FuzzParse`), wpis w `docs/test-log.md`; v0.1.0 z podpisanym tagiem | **kampania zrobiona 2026-12-08** na `d52b269`: 3 × 24 h rdzenia na pgx1, bez błędów; zostaje wydanie (tag na prośbę właściciela) |
+| 6 | **Kampania fuzzingu wydania** na stacjach (`FuzzCompileEval`, `FuzzPattern`, `FuzzParse`), wpis w `docs/test-log.md`; v0.1.0 z podpisanym tagiem | **kampania zrobiona 2026-12-08** na `d52b269`: 3 × 24 h rdzenia na pgx1, bez błędów; **v0.1.0 wydane 2026-12-09** (podpisany tag) |
 
 Kolejność jest zależnością: 2 potwierdza API przed 3–5; 6 na końcu, na kodzie kandydata do wydania.
 

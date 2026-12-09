@@ -4,7 +4,7 @@ Projekt: **XPath 1.0 w czystym Go** (model danych, parser, interpreter, wzorce X
 Jedno źródło XPath dla rodziny go*go. Powstał 2026-12-07 z decyzji właściciela: „chcę *xpath (XPath 1.0) osobno
 przed *xslt 0.1.0”; kod przenoszony z `goxsltgo` (`internal/xpath`, `internal/tree`).
 
-**Stan (2026-12-07):** ADR 0001 przyjęta; repozytorium prywatne `polestorm/goxpathgo` (zgoda właściciela
+**Stan (2026-12-09):** wydane v0.1.0 (podpisany tag; kampania fuzzingu 3 × 24 h rdzenia na `d52b269`, `docs/test-log.md`); następna wersja: szybsze czytanie dokumentu (`docs/roadmap.md`). ADR 0001 przyjęta; repozytorium prywatne `polestorm/goxpathgo` (zgoda właściciela
 z 2026-12-07: „zakładaj repozytorium”). Kod przeniesiony do publicznego pakietu `xpath/` (model danych, `Parse`,
 `Builder`, `FromTree`, `Compile`/`Evaluate`, `CompilePattern`, limity, kody `xpath-*`); API przyjęte przez
 właściciela 2026-12-07 (ADR 0002, w tym `BuildOptions.Opaque` dla fragmentu drzewa wyniku i celowo niewysokie,
