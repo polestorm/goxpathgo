@@ -25,3 +25,14 @@ on the fuzzing stations.
 | `FuzzCompileEval` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 283 445 | 448 | 0 |
 | `FuzzPattern` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 856 577 | 362 | 0 |
 | `FuzzParse` (`./xpath`) | owner's Mac (darwin/arm64) | 2026-12-07 | 25 s | 2 | 0.01 | 1 693 710 | 226 | 0 |
+
+Release campaign for v0.1.0 on commit `d52b269` (the code of `./xpath` is the same as at `842f29c`, plus one
+benchmark). Queued on M5 Pro and moved to pgx1 before it started; the three fuzzers ran at once, 6 processes
+each, 18 in all. On pgx1 only the 10 fast cores count, so core hours are wall clock × processes × 10/18. The
+test binary was built with `-fuzz` (the logs start with `gathering baseline coverage`), Go 1.26.6.
+
+| Fuzzer | Station | Date | Wall clock | Processes | Core hours | Execs | New inputs | Failures |
+|---|---|---|---|---|---|---|---|---|
+| `FuzzCompileEval` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 5 738 246 910 | 2044 | 0 |
+| `FuzzPattern` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 5 637 666 571 | 1780 | 0 |
+| `FuzzParse` (`./xpath`) | pgx1 (linux/arm64, GB10) | 2026-12-08 10:35–17:47 | 7 h 12 min | 6 | 24.0 | 2 118 687 396 | 1099 | 0 |
