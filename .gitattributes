@@ -1,0 +1,4 @@
+# Dane testowe i oczekiwane wyniki są porównywane co do bajta: git ich nie przekształca.
+/testdata/** -text
+/docs/results/** -text
+*.go text eol=lf
